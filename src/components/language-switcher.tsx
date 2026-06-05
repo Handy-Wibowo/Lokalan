@@ -1,0 +1,46 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useSearchParams } from "next/navigation";
+import type { Locale } from "@/lib/i18n";
+import { locales } from "@/lib/i18n";
+
+export function LanguageSwitcher({ locale }: { locale: Locale }) {
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const query = searchParams.toString();
+
+  function localizedPath(nextLocale: Locale) {
+    const parts = pathname.split("/");
+    if (parts[1] === "id" || parts[1] === "en") {
+      parts[1] = nextLocale;
+    } else {
+      parts.splice(1, 0, nextLocale);
+    }
+    const nextPath = parts.join("/") || `/${nextLocale}`;
+    return query ? `${nextPath}?${query}` : nextPath;
+  }
+
+  function hrefFor(nextLocale: Locale) {
+    const next = localizedPath(nextLocale);
+    return `/api/locale?locale=${nextLocale}&next=${encodeURIComponent(next)}`;
+  }
+
+  return (
+    <div className="grid grid-cols-2 overflow-hidden rounded-md border border-stone-300 text-xs font-semibold">
+      {locales.map((item) => (
+        <Link
+          key={item}
+          href={hrefFor(item)}
+          className={
+            item === locale
+              ? "bg-emerald-700 px-2.5 py-1.5 text-white"
+              : "bg-white px-2.5 py-1.5 text-stone-700 hover:bg-stone-100"
+          }
+        >
+          {item.toUpperCase()}
+        </Link>
+      ))}
+    </div>
+  );
+}

@@ -1,0 +1,472 @@
+const { PrismaClient } = require("@prisma/client");
+const bcrypt = require("bcryptjs");
+
+const prisma = new PrismaClient();
+
+const asset = (name) => `/assets/${name}.png`;
+
+async function main() {
+  const passwordHash = await bcrypt.hash("Password123!", 12);
+
+  await prisma.review.deleteMany();
+  await prisma.refundRequest.deleteMany();
+  await prisma.commission.deleteMany();
+  await prisma.transaction.deleteMany();
+  await prisma.orderStatusHistory.deleteMany();
+  await prisma.orderItem.deleteMany();
+  await prisma.order.deleteMany();
+  await prisma.cartItem.deleteMany();
+  await prisma.cart.deleteMany();
+  await prisma.productVerification.deleteMany();
+  await prisma.productImage.deleteMany();
+  await prisma.product.deleteMany();
+  await prisma.sellerVerification.deleteMany();
+  await prisma.seller.deleteMany();
+  await prisma.category.deleteMany();
+  await prisma.blogPost.deleteMany();
+  await prisma.commissionSetting.deleteMany();
+  await prisma.user.deleteMany();
+
+  const admin = await prisma.user.create({
+    data: {
+      name: "Admin Nusantara",
+      email: "admin@example.com",
+      passwordHash,
+      role: "ADMIN",
+    },
+  });
+
+  const buyer = await prisma.user.create({
+    data: {
+      name: "Maya Buyer",
+      email: "buyer@example.com",
+      passwordHash,
+      role: "BUYER",
+      carts: { create: {} },
+    },
+  });
+
+  const sellerUser = await prisma.user.create({
+    data: {
+      name: "Sari Artisan",
+      email: "seller@example.com",
+      passwordHash,
+      role: "SELLER",
+    },
+  });
+
+  await prisma.commissionSetting.create({
+    data: { name: "default", ratePercent: 10 },
+  });
+
+  const categories = await Promise.all([
+    prisma.category.create({
+      data: {
+        nameId: "Batik",
+        nameEn: "Batik",
+        slug: "batik",
+        descriptionId: "Kain dan produk batik dengan motif daerah.",
+        descriptionEn: "Batik textiles and products with regional patterns.",
+        imageUrl: asset("batik"),
+      },
+    }),
+    prisma.category.create({
+      data: {
+        nameId: "Anyaman",
+        nameEn: "Woven Craft",
+        slug: "woven-craft",
+        descriptionId: "Tas, wadah, dan dekorasi dari serat alam.",
+        descriptionEn: "Bags, vessels, and decor made with natural fibers.",
+        imageUrl: asset("woven-bag"),
+      },
+    }),
+    prisma.category.create({
+      data: {
+        nameId: "Ukiran Kayu",
+        nameEn: "Wood Carving",
+        slug: "wood-carving",
+        descriptionId: "Ukiran dekoratif dari perajin lokal.",
+        descriptionEn: "Decorative carvings by local artisans.",
+        imageUrl: asset("wood-carving"),
+      },
+    }),
+    prisma.category.create({
+      data: {
+        nameId: "Keramik",
+        nameEn: "Ceramic",
+        slug: "ceramic",
+        descriptionId: "Keramik fungsional dan dekoratif.",
+        descriptionEn: "Functional and decorative ceramics.",
+        imageUrl: asset("ceramic"),
+      },
+    }),
+    prisma.category.create({
+      data: {
+        nameId: "Aksesori Handmade",
+        nameEn: "Handmade Accessories",
+        slug: "handmade-accessories",
+        descriptionId: "Aksesori kecil buatan tangan dengan detail lokal.",
+        descriptionEn: "Small handmade accessories with local detail.",
+        imageUrl: asset("accessories"),
+      },
+    }),
+  ]);
+
+  const [batik, woven, wood, ceramic, accessories] = categories;
+
+  const sellers = await Promise.all([
+    prisma.seller.create({
+      data: {
+        userId: sellerUser.id,
+        storeName: "Rupa Rasa Craft",
+        artisanName: "Sari Lestari",
+        slug: "rupa-rasa-craft",
+        location: "Yogyakarta, Indonesia",
+        originRegion: "Yogyakarta",
+        descriptionId:
+          "Studio keluarga yang membuat batik, suvenir, dan aksesori dengan motif klasik Yogyakarta.",
+        descriptionEn:
+          "A family studio creating batik, souvenirs, and accessories with classic Yogyakarta motifs.",
+        logoUrl: asset("artisan-rupa-rasa"),
+        verificationStatus: "APPROVED",
+        verifications: {
+          create: {
+            status: "APPROVED",
+            notes: "Demo verified seller.",
+            reviewedById: admin.id,
+            reviewedAt: new Date(),
+          },
+        },
+      },
+    }),
+    prisma.seller.create({
+      data: {
+        user: {
+          create: {
+            name: "Made Artisan",
+            email: "made@example.com",
+            passwordHash,
+            role: "SELLER",
+          },
+        },
+        storeName: "Taksu Kayu Bali",
+        artisanName: "Made Wirawan",
+        slug: "taksu-kayu-bali",
+        location: "Gianyar, Bali",
+        originRegion: "Bali",
+        descriptionId:
+          "Bengkel kecil yang mengolah kayu lokal menjadi dekorasi rumah dan suvenir khas Bali.",
+        descriptionEn:
+          "A small workshop turning local wood into home decor and Balinese souvenirs.",
+        logoUrl: asset("artisan-taksu"),
+        verificationStatus: "APPROVED",
+      },
+    }),
+    prisma.seller.create({
+      data: {
+        user: {
+          create: {
+            name: "Ayu Artisan",
+            email: "ayu@example.com",
+            passwordHash,
+            role: "SELLER",
+          },
+        },
+        storeName: "Lombok Tenun Studio",
+        artisanName: "Ayu Prameswari",
+        slug: "lombok-tenun-studio",
+        location: "Sukarara, Lombok",
+        originRegion: "Nusa Tenggara Barat",
+        descriptionId:
+          "Kelompok UMKM perempuan yang membuat tas anyaman dan kain tenun untuk pasar modern.",
+        descriptionEn:
+          "A women-led UMKM group making woven bags and textiles for modern buyers.",
+        logoUrl: asset("artisan-lombok"),
+        verificationStatus: "PENDING",
+      },
+    }),
+  ]);
+
+  const productData = [
+    {
+      seller: sellers[0],
+      category: batik,
+      nameId: "Batik Parang Klasik",
+      nameEn: "Classic Parang Batik",
+      slug: "batik-parang-klasik",
+      descriptionId: "Kain batik tulis dengan motif parang dan warna sogan.",
+      descriptionEn: "Hand-drawn batik cloth with parang motif and sogan tones.",
+      price: 450000,
+      materialId: "Katun primisima",
+      materialEn: "Primisima cotton",
+      size: "200 x 110 cm",
+      stock: 12,
+      originRegion: "Yogyakarta",
+      culturalStoryId:
+        "Motif parang melambangkan keteguhan dan kesinambungan. Produk ini dibuat bertahap melalui pencantingan dan pewarnaan tradisional.",
+      culturalStoryEn:
+        "The parang motif symbolizes resilience and continuity. This piece is made through staged hand-waxing and traditional dyeing.",
+      image: "batik",
+      rating: 4.8,
+    },
+    {
+      seller: sellers[2],
+      category: woven,
+      nameId: "Tas Anyaman Lombok",
+      nameEn: "Lombok Woven Bag",
+      slug: "tas-anyaman-lombok",
+      descriptionId: "Tas tangan anyaman serat alam dengan pegangan kulit sintetis.",
+      descriptionEn: "Natural-fiber woven handbag with synthetic leather handle.",
+      price: 280000,
+      materialId: "Ketak dan serat alam",
+      materialEn: "Ketak and natural fiber",
+      size: "28 x 18 x 12 cm",
+      stock: 18,
+      originRegion: "Lombok",
+      culturalStoryId:
+        "Anyaman ketak Lombok dikenal kuat dan ringan. Pola dibuat manual oleh kelompok perajin perempuan di desa.",
+      culturalStoryEn:
+        "Lombok ketak weaving is known for being sturdy and light. The pattern is handmade by village women artisans.",
+      image: "woven-bag",
+      rating: 4.6,
+    },
+    {
+      seller: sellers[1],
+      category: wood,
+      nameId: "Ukiran Kayu Barong",
+      nameEn: "Barong Wood Carving",
+      slug: "ukiran-kayu-barong",
+      descriptionId: "Panel ukiran kayu dekoratif dengan inspirasi wajah Barong.",
+      descriptionEn: "Decorative carved wood panel inspired by the Barong face.",
+      price: 650000,
+      materialId: "Kayu suar",
+      materialEn: "Suar wood",
+      size: "40 x 30 cm",
+      stock: 7,
+      originRegion: "Bali",
+      culturalStoryId:
+        "Barong adalah simbol penjaga dalam budaya Bali. Setiap panel dipahat dan dihaluskan secara manual.",
+      culturalStoryEn:
+        "Barong is a guardian symbol in Balinese culture. Each panel is carved and finished by hand.",
+      image: "wood-carving",
+      rating: 4.9,
+    },
+    {
+      seller: sellers[0],
+      category: ceramic,
+      nameId: "Cangkir Keramik Gerabah",
+      nameEn: "Earthenware Ceramic Cup",
+      slug: "cangkir-keramik-gerabah",
+      descriptionId: "Cangkir keramik berglasir lembut untuk kopi atau teh.",
+      descriptionEn: "Soft-glazed ceramic cup for coffee or tea.",
+      price: 120000,
+      materialId: "Tanah liat bakar",
+      materialEn: "Fired clay",
+      size: "300 ml",
+      stock: 24,
+      originRegion: "Kasongan",
+      culturalStoryId:
+        "Kasongan dikenal sebagai sentra gerabah Yogyakarta. Bentuk cangkir ini menjaga karakter tanah lokal.",
+      culturalStoryEn:
+        "Kasongan is known as a Yogyakarta earthenware center. This cup keeps the character of local clay.",
+      image: "ceramic",
+      rating: 4.4,
+    },
+    {
+      seller: sellers[0],
+      category: accessories,
+      nameId: "Gelang Manik Nusantara",
+      nameEn: "Nusantara Beaded Bracelet",
+      slug: "gelang-manik-nusantara",
+      descriptionId: "Gelang manik handmade dengan palet warna kain tradisional.",
+      descriptionEn: "Handmade beaded bracelet with a traditional textile palette.",
+      price: 85000,
+      materialId: "Manik kaca dan tali nilon",
+      materialEn: "Glass beads and nylon cord",
+      size: "Adjustable",
+      stock: 40,
+      originRegion: "Jawa Tengah",
+      culturalStoryId:
+        "Palet warna terinspirasi dari pasar tradisional dan kain daerah, cocok sebagai suvenir ringan.",
+      culturalStoryEn:
+        "The colors are inspired by traditional markets and regional textiles, ideal as a lightweight souvenir.",
+      image: "accessories",
+      rating: 4.5,
+    },
+    {
+      seller: sellers[1],
+      category: wood,
+      nameId: "Souvenir Kayu Pulau Dewata",
+      nameEn: "Island Wood Souvenir",
+      slug: "souvenir-kayu-pulau-dewata",
+      descriptionId: "Miniatur dekoratif dari kayu lokal dengan finishing natural.",
+      descriptionEn: "Decorative miniature made from local wood with natural finish.",
+      price: 175000,
+      materialId: "Kayu lokal",
+      materialEn: "Local wood",
+      size: "18 x 10 cm",
+      stock: 15,
+      originRegion: "Bali",
+      culturalStoryId:
+        "Dibuat sebagai kenang-kenangan daerah yang ringan dibawa wisatawan dan tetap bernilai budaya.",
+      culturalStoryEn:
+        "Created as a travel-friendly regional keepsake that still carries cultural value.",
+      image: "souvenir",
+      rating: 4.3,
+    },
+  ];
+
+  const createdProducts = [];
+  for (const item of productData) {
+    const product = await prisma.product.create({
+      data: {
+        sellerId: item.seller.id,
+        categoryId: item.category.id,
+        nameId: item.nameId,
+        nameEn: item.nameEn,
+        slug: item.slug,
+        descriptionId: item.descriptionId,
+        descriptionEn: item.descriptionEn,
+        price: item.price,
+        materialId: item.materialId,
+        materialEn: item.materialEn,
+        size: item.size,
+        stock: item.stock,
+        originRegion: item.originRegion,
+        culturalStoryId: item.culturalStoryId,
+        culturalStoryEn: item.culturalStoryEn,
+        verificationStatus: "APPROVED",
+        isVerifiedProduct: true,
+        isHandmade: true,
+        isLocalProduct: true,
+        averageRating: item.rating,
+        images: {
+          create: {
+            url: asset(item.image),
+            altId: item.nameId,
+            altEn: item.nameEn,
+            sortOrder: 0,
+          },
+        },
+        verifications: {
+          create: {
+            status: "APPROVED",
+            notes: "Seeded demo product verification.",
+            reviewedById: admin.id,
+            reviewedAt: new Date(),
+          },
+        },
+      },
+      include: { images: true },
+    });
+    createdProducts.push(product);
+  }
+
+  await prisma.blogPost.createMany({
+    data: [
+      {
+        titleId: "Mengapa Cerita Produk Lokal Penting",
+        titleEn: "Why Local Product Stories Matter",
+        slug: "why-local-product-stories-matter",
+        excerptId: "Placeholder artikel SEO tentang nilai budaya produk lokal.",
+        excerptEn: "SEO placeholder article about cultural value in local products.",
+        contentId: "Konten blog lengkap direncanakan setelah MVP.",
+        contentEn: "Full blog content is planned after the MVP.",
+        status: "PUBLISHED",
+        publishedAt: new Date(),
+      },
+      {
+        titleId: "Panduan Membeli Kerajinan Autentik",
+        titleEn: "Guide to Buying Authentic Handicrafts",
+        slug: "guide-to-buying-authentic-handicrafts",
+        excerptId: "Placeholder panduan pembeli untuk verifikasi dan cerita asal.",
+        excerptEn: "Buyer guide placeholder for verification and origin stories.",
+        contentId: "Konten blog lengkap direncanakan setelah MVP.",
+        contentEn: "Full blog content is planned after the MVP.",
+        status: "DRAFT",
+      },
+    ],
+  });
+
+  const firstProduct = createdProducts[0];
+  const order = await prisma.order.create({
+    data: {
+      buyerId: buyer.id,
+      sellerId: sellers[0].id,
+      shippingName: "Maya Buyer",
+      shippingPhone: "+628123456789",
+      shippingAddress: "Jl. Demo Nusantara No. 1",
+      shippingCity: "Jakarta",
+      shippingCountry: "Indonesia",
+      shippingOption: "Mock regular shipping",
+      voucherCode: "LOKAL10",
+      subtotal: firstProduct.price,
+      shippingFee: 25000,
+      discount: 10000,
+      total: firstProduct.price + 25000 - 10000,
+      status: "COMPLETED",
+      items: {
+        create: {
+          productId: firstProduct.id,
+          productNameId: firstProduct.nameId,
+          productNameEn: firstProduct.nameEn,
+          productImageUrl: firstProduct.images[0]?.url,
+          unitPrice: firstProduct.price,
+          quantity: 1,
+          total: firstProduct.price,
+        },
+      },
+      statusHistory: {
+        createMany: {
+          data: [
+            { toStatus: "WAITING_PAYMENT", changedById: buyer.id, note: "Demo order created." },
+            { fromStatus: "WAITING_PAYMENT", toStatus: "PAID", changedById: buyer.id, note: "Mock payment paid instantly." },
+            { fromStatus: "PAID", toStatus: "PROCESSING", changedById: sellerUser.id, note: "Seller processed demo order." },
+            { fromStatus: "PROCESSING", toStatus: "SHIPPED", changedById: sellerUser.id, note: "Mock shipment created." },
+            { fromStatus: "SHIPPED", toStatus: "COMPLETED", changedById: buyer.id, note: "Demo completion." },
+          ],
+        },
+      },
+      transaction: {
+        create: {
+          paymentMethod: "Mock bank transfer",
+          mockReference: "MOCK-DEMO-0001",
+          status: "PAID",
+          amount: firstProduct.price + 25000 - 10000,
+          paidAt: new Date(),
+        },
+      },
+      commission: {
+        create: {
+          ratePercent: 10,
+          amount: Math.round((firstProduct.price + 25000 - 10000) * 0.1),
+        },
+      },
+    },
+    include: { items: true },
+  });
+
+  await prisma.review.create({
+    data: {
+      productId: firstProduct.id,
+      orderId: order.id,
+      orderItemId: order.items[0].id,
+      buyerId: buyer.id,
+      rating: 5,
+      comment:
+        "Kainnya indah dan cerita budayanya membantu saya memahami motifnya.",
+      moderationStatus: "APPROVED",
+    },
+  });
+
+  console.log("Seed complete. Demo accounts use password: Password123!");
+}
+
+main()
+  .catch((error) => {
+    console.error(error);
+    process.exit(1);
+  })
+  .finally(async () => {
+    await prisma.$disconnect();
+  });

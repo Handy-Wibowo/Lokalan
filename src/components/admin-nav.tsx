@@ -1,0 +1,26 @@
+import Link from "next/link";
+import type { Locale } from "@/lib/i18n";
+import { withLocale } from "@/lib/i18n";
+
+export function AdminNav({ locale }: { locale: Locale }) {
+  const links = [
+    ["/admin/dashboard", "Dashboard"],
+    ["/admin/users", locale === "id" ? "Pengguna" : "Users"],
+    ["/admin/sellers", "Sellers"],
+    ["/admin/products", locale === "id" ? "Produk" : "Products"],
+    ["/admin/categories", locale === "id" ? "Kategori" : "Categories"],
+    ["/admin/orders", locale === "id" ? "Pesanan" : "Orders"],
+    ["/admin/reviews", locale === "id" ? "Ulasan" : "Reviews"],
+    ["/admin/commissions", locale === "id" ? "Komisi" : "Commissions"],
+    ["/admin/reports", locale === "id" ? "Laporan" : "Reports"],
+  ];
+  return (
+    <nav className="mb-6 flex flex-wrap gap-2">
+      {links.map(([href, label]) => (
+        <Link key={href} className="btn-secondary" href={withLocale(locale, href)}>
+          {label}
+        </Link>
+      ))}
+    </nav>
+  );
+}

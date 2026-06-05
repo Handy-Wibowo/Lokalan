@@ -1,0 +1,164 @@
+"use server";
+
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { z } from "zod";
+import type { OrderStatus } from "@prisma/client";
+import { getSession } from "@/lib/auth";
+import type { Locale } from "@/lib/i18n";
+import { prisma } from "@/lib/prisma";
+import { slugify } from "@/lib/slug";
+import { defaultProductImage } from "@/lib/urls";
+
+const productSchema = z.object({
+  locale: z.enum(["id", "en"]),
+  productId: z.string().optional(),
+  categoryId: z.string().min(1),
+  nameId: z.string().min(2),
+  nameEn: z.string().min(2),
+  descriptionId: z.string().min(10),
+  descriptionEn: z.string().min(10),
+  price: z.coerce.number().int().min(1000),
+  materialId: z.string().min(2),
+  materialEn: z.string().min(2),
+  size: z.string().min(1),
+  stock: z.coerce.number().int().min(0),
+  originRegion: z.string().min(2),
+  culturalStoryId: z.string().min(10),
+  culturalStoryEn: z.string().min(10),
+  imageUrl: z.string().optional(),
+});
+
+async function requireSeller(locale: Locale) {
+  const session = await getSession();
+  if (!session?.user?.id) redirect(`/${locale}/login`);
+  if (session.user.role !== "SELLER") redirect(`/${locale}`);
+
+  const seller = await prisma.seller.findUnique({
+    where: { userId: session.user.id },
+  });
+  if (!seller) redirect(`/${locale}/seller/register`);
+  return { user: session.user, seller };
+}
+
+export async function saveProduct(formData: FormData) {
+  const parsed = productSchema.parse(Object.fromEntries(formData));
+  const { seller } = await requireSeller(parsed.locale);
+  const imageUrl = parsed.imageUrl?.trim() || defaultProductImage;
+
+  if (parsed.productId) {
+    const product = await prisma.product.findFirst({
+      where: { id: parsed.productId, sellerId: seller.id },
+    });
+    if (!product) redirect(`/${parsed.locale}/seller/products`);
+
+    await prisma.product.update({
+      where: { id: product.id },
+      data: {
+        categoryId: parsed.categoryId,
+        nameId: parsed.nameId,
+        nameEn: parsed.nameEn,
+        descriptionId: parsed.descriptionId,
+        descriptionEn: parsed.descriptionEn,
+        price: parsed.price,
+        materialId: parsed.materialId,
+        materialEn: parsed.materialEn,
+        size: parsed.size,
+        stock: parsed.stock,
+        originRegion: parsed.originRegion,
+        culturalStoryId: parsed.culturalStoryId,
+        culturalStoryEn: parsed.culturalStoryEn,
+        verificationStatus: "PENDING",
+        isVerifiedProduct: false,
+        images: {
+          deleteMany: {},
+          create: {
+            url: imageUrl,
+            altId: parsed.nameId,
+            altEn: parsed.nameEn,
+            sortOrder: 0,
+          },
+        },
+      },
+    });
+  } else {
+    await prisma.product.create({
+      data: {
+        sellerId: seller.id,
+        categoryId: parsed.categoryId,
+        nameId: parsed.nameId,
+        nameEn: parsed.nameEn,
+        slug: `${slugify(parsed.nameEn || parsed.nameId)}-${Date.now().toString(36)}`,
+        descriptionId: parsed.descriptionId,
+        descriptionEn: parsed.descriptionEn,
+        price: parsed.price,
+        materialId: parsed.materialId,
+        materialEn: parsed.materialEn,
+        size: parsed.size,
+        stock: parsed.stock,
+        originRegion: parsed.originRegion,
+        culturalStoryId: parsed.culturalStoryId,
+        culturalStoryEn: parsed.culturalStoryEn,
+        verificationStatus: "PENDING",
+        isVerifiedProduct: false,
+        isHandmade: true,
+        isLocalProduct: true,
+        images: {
+          create: {
+            url: imageUrl,
+            altId: parsed.nameId,
+            altEn: parsed.nameEn,
+            sortOrder: 0,
+          },
+        },
+        verifications: {
+          create: {
+            status: "PENDING",
+            notes: "Seller submitted product for admin verification.",
+          },
+        },
+      },
+    });
+  }
+
+  revalidatePath(`/${parsed.locale}/seller/products`);
+  redirect(`/${parsed.locale}/seller/products`);
+}
+
+export async function deleteSellerProduct(formData: FormData) {
+  const locale = String(formData.get("locale")) === "en" ? "en" : "id";
+  const productId = String(formData.get("productId"));
+  const { seller } = await requireSeller(locale);
+  await prisma.product.updateMany({
+    where: { id: productId, sellerId: seller.id },
+    data: { isActive: false },
+  });
+  revalidatePath(`/${locale}/seller/products`);
+}
+
+export async function updateSellerOrderStatus(formData: FormData) {
+  const locale = String(formData.get("locale")) === "en" ? "en" : "id";
+  const orderId = String(formData.get("orderId"));
+  const status = String(formData.get("status")) as OrderStatus;
+  const { user, seller } = await requireSeller(locale);
+  const order = await prisma.order.findFirst({ where: { id: orderId, sellerId: seller.id } });
+  if (!order) redirect(`/${locale}/seller/orders`);
+
+  // Status history keeps order tracking auditable for buyer, seller, and admin views.
+  await prisma.order.update({
+    where: { id: order.id },
+    data: {
+      status,
+      statusHistory: {
+        create: {
+          fromStatus: order.status,
+          toStatus: status,
+          changedById: user.id,
+          note: "Seller updated order status.",
+        },
+      },
+    },
+  });
+  revalidatePath(`/${locale}/seller/orders`);
+  revalidatePath(`/${locale}/orders/${order.id}`);
+}

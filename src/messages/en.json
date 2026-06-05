@@ -1,0 +1,84 @@
+{
+  "brand": "PasarKriya",
+  "tagline": "Verified Indonesian local handicraft marketplace.",
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "artisans": "Artisans",
+    "articles": "Culture Stories",
+    "cart": "Cart",
+    "orders": "Orders",
+    "seller": "Seller",
+    "admin": "Admin",
+    "login": "Log in",
+    "register": "Register",
+    "logout": "Log out"
+  },
+  "home": {
+    "heroTitle": "Indonesian local crafts, with the stories of where they come from.",
+    "heroSubtitle": "Discover authentic batik, woven craft, wood carving, ceramics, and souvenirs from local artisans/UMKM with product verification and safe mock transactions.",
+    "browse": "Browse Products",
+    "sell": "Become a Seller",
+    "featuredProducts": "Featured Products",
+    "categories": "Categories",
+    "featuredArtisans": "Featured Artisans",
+    "platformIntro": "PasarKriya helps buyers understand cultural value, origin region, and authenticity before purchasing."
+  },
+  "common": {
+    "search": "Search",
+    "filter": "Filter",
+    "reset": "Reset",
+    "price": "Price",
+    "category": "Category",
+    "origin": "Origin Region",
+    "rating": "Rating",
+    "verified": "Verified",
+    "stock": "Stock",
+    "material": "Material",
+    "size": "Size",
+    "story": "Cultural Story",
+    "reviews": "Reviews",
+    "addToCart": "Add to Cart",
+    "buyNow": "Buy Now",
+    "save": "Save",
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "status": "Status",
+    "total": "Total",
+    "empty": "No data yet.",
+    "mock": "Mock"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "name": "Name",
+    "buyerRegister": "Buyer Registration",
+    "sellerRegister": "Seller/UMKM Registration",
+    "loginTitle": "Log in to PasarKriya",
+    "demoHint": "Demo: buyer@example.com, seller@example.com, admin@example.com / Password123!"
+  },
+  "cart": {
+    "title": "Cart",
+    "checkout": "Checkout",
+    "summary": "Summary"
+  },
+  "checkout": {
+    "title": "Mock Checkout",
+    "address": "Shipping Address",
+    "shipping": "Shipping Option",
+    "payment": "Payment Method",
+    "voucher": "Voucher/Promo",
+    "placeOrder": "Create Mock Order"
+  },
+  "dashboard": {
+    "sellerTitle": "Seller Dashboard",
+    "adminTitle": "Admin Dashboard",
+    "products": "Products",
+    "orders": "Orders",
+    "revenue": "Revenue",
+    "commission": "Commission",
+    "users": "Users",
+    "sellers": "Sellers"
+  }
+}

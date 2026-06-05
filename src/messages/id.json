@@ -1,0 +1,84 @@
+{
+  "brand": "PasarKriya",
+  "tagline": "Marketplace kerajinan lokal Indonesia yang terverifikasi.",
+  "nav": {
+    "home": "Beranda",
+    "products": "Produk",
+    "artisans": "Perajin",
+    "articles": "Cerita Budaya",
+    "cart": "Keranjang",
+    "orders": "Pesanan",
+    "seller": "Seller",
+    "admin": "Admin",
+    "login": "Masuk",
+    "register": "Daftar",
+    "logout": "Keluar"
+  },
+  "home": {
+    "heroTitle": "Kerajinan lokal Indonesia, lengkap dengan cerita asalnya.",
+    "heroSubtitle": "Temukan batik, anyaman, ukiran, keramik, dan suvenir autentik dari perajin/UMKM lokal dengan verifikasi produk dan transaksi aman.",
+    "browse": "Jelajahi Produk",
+    "sell": "Daftar Jadi Seller",
+    "featuredProducts": "Produk Pilihan",
+    "categories": "Kategori",
+    "featuredArtisans": "Perajin Pilihan",
+    "platformIntro": "PasarKriya membantu pembeli memahami nilai budaya, asal daerah, dan keaslian produk sebelum bertransaksi."
+  },
+  "common": {
+    "search": "Cari",
+    "filter": "Filter",
+    "reset": "Reset",
+    "price": "Harga",
+    "category": "Kategori",
+    "origin": "Asal Daerah",
+    "rating": "Rating",
+    "verified": "Terverifikasi",
+    "stock": "Stok",
+    "material": "Material",
+    "size": "Ukuran",
+    "story": "Cerita Budaya",
+    "reviews": "Ulasan",
+    "addToCart": "Tambah ke Keranjang",
+    "buyNow": "Beli Sekarang",
+    "save": "Simpan",
+    "create": "Buat",
+    "edit": "Edit",
+    "delete": "Hapus",
+    "status": "Status",
+    "total": "Total",
+    "empty": "Belum ada data.",
+    "mock": "Mock"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "name": "Nama",
+    "buyerRegister": "Daftar Pembeli",
+    "sellerRegister": "Daftar Seller/UMKM",
+    "loginTitle": "Masuk ke PasarKriya",
+    "demoHint": "Demo: buyer@example.com, seller@example.com, admin@example.com / Password123!"
+  },
+  "cart": {
+    "title": "Keranjang",
+    "checkout": "Checkout",
+    "summary": "Ringkasan"
+  },
+  "checkout": {
+    "title": "Checkout Mock",
+    "address": "Alamat Pengiriman",
+    "shipping": "Opsi Pengiriman",
+    "payment": "Metode Pembayaran",
+    "voucher": "Voucher/Promo",
+    "placeOrder": "Buat Pesanan Mock"
+  },
+  "dashboard": {
+    "sellerTitle": "Dashboard Seller",
+    "adminTitle": "Dashboard Admin",
+    "products": "Produk",
+    "orders": "Pesanan",
+    "revenue": "Pendapatan",
+    "commission": "Komisi",
+    "users": "Pengguna",
+    "sellers": "Seller"
+  }
+}

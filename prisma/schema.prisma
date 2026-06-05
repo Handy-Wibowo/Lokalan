@@ -1,0 +1,326 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  BUYER
+  SELLER
+  ADMIN
+}
+
+enum VerificationStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum OrderStatus {
+  WAITING_PAYMENT
+  PAID
+  PROCESSING
+  SHIPPED
+  COMPLETED
+  CANCELLED
+}
+
+enum TransactionStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum RefundStatus {
+  OPEN
+  REVIEWING
+  RESOLVED
+  REJECTED
+}
+
+enum BlogStatus {
+  DRAFT
+  PUBLISHED
+}
+
+model User {
+  id                       String                @id @default(cuid())
+  name                     String
+  email                    String                @unique
+  passwordHash             String
+  role                     Role                  @default(BUYER)
+  phone                    String?
+  image                    String?
+  seller                   Seller?
+  carts                    Cart[]
+  orders                   Order[]               @relation("BuyerOrders")
+  reviews                  Review[]
+  refundRequests           RefundRequest[]
+  statusChanges            OrderStatusHistory[]  @relation("StatusChangedBy")
+  sellerVerificationReads  SellerVerification[]  @relation("SellerVerificationReviewer")
+  productVerificationReads ProductVerification[] @relation("ProductVerificationReviewer")
+  createdAt                DateTime              @default(now())
+  updatedAt                DateTime              @updatedAt
+}
+
+model Seller {
+  id                 String               @id @default(cuid())
+  userId             String               @unique
+  user               User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+  storeName          String
+  artisanName        String
+  slug               String               @unique
+  location           String
+  originRegion       String
+  descriptionId      String
+  descriptionEn      String
+  logoUrl            String?
+  verificationStatus VerificationStatus   @default(PENDING)
+  products           Product[]
+  orders             Order[]
+  verifications      SellerVerification[]
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+}
+
+model SellerVerification {
+  id           String             @id @default(cuid())
+  sellerId     String
+  seller       Seller             @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  status       VerificationStatus @default(PENDING)
+  notes        String?
+  reviewedById String?
+  reviewedBy   User?              @relation("SellerVerificationReviewer", fields: [reviewedById], references: [id])
+  reviewedAt   DateTime?
+  createdAt    DateTime           @default(now())
+}
+
+model Category {
+  id            String    @id @default(cuid())
+  nameId        String
+  nameEn        String
+  slug          String    @unique
+  descriptionId String
+  descriptionEn String
+  imageUrl      String?
+  products      Product[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Product {
+  id                 String                @id @default(cuid())
+  sellerId           String
+  seller             Seller                @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  categoryId         String
+  category           Category              @relation(fields: [categoryId], references: [id])
+  nameId             String
+  nameEn             String
+  slug               String                @unique
+  descriptionId      String
+  descriptionEn      String
+  price              Int
+  materialId         String
+  materialEn         String
+  size               String
+  stock              Int
+  originRegion       String
+  culturalStoryId    String
+  culturalStoryEn    String
+  verificationStatus VerificationStatus    @default(PENDING)
+  isVerifiedProduct  Boolean               @default(false)
+  isHandmade         Boolean               @default(true)
+  isLocalProduct     Boolean               @default(true)
+  averageRating      Float                 @default(0)
+  isActive           Boolean               @default(true)
+  images             ProductImage[]
+  cartItems          CartItem[]
+  orderItems         OrderItem[]
+  verifications      ProductVerification[]
+  reviews            Review[]
+  createdAt          DateTime              @default(now())
+  updatedAt          DateTime              @updatedAt
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  altId     String
+  altEn     String
+  sortOrder Int     @default(0)
+}
+
+model Cart {
+  id        String     @id @default(cuid())
+  buyerId   String
+  buyer     User       @relation(fields: [buyerId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@unique([buyerId])
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  cartId    String
+  cart      Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id])
+  quantity  Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([cartId, productId])
+}
+
+model Order {
+  id              String               @id @default(cuid())
+  buyerId         String
+  buyer           User                 @relation("BuyerOrders", fields: [buyerId], references: [id])
+  sellerId        String
+  seller          Seller               @relation(fields: [sellerId], references: [id])
+  shippingName    String
+  shippingPhone   String
+  shippingAddress String
+  shippingCity    String
+  shippingCountry String               @default("Indonesia")
+  shippingOption  String               @default("Mock regular shipping")
+  voucherCode     String?
+  subtotal        Int
+  shippingFee     Int
+  discount        Int                  @default(0)
+  total           Int
+  status          OrderStatus          @default(WAITING_PAYMENT)
+  items           OrderItem[]
+  statusHistory   OrderStatusHistory[]
+  transaction     Transaction?
+  commission      Commission?
+  reviews         Review[]
+  refundRequests  RefundRequest[]
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+}
+
+model OrderItem {
+  id              String  @id @default(cuid())
+  orderId         String
+  order           Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId       String
+  product         Product @relation(fields: [productId], references: [id])
+  productNameId   String
+  productNameEn   String
+  productImageUrl String?
+  unitPrice       Int
+  quantity        Int
+  total           Int
+  review          Review?
+}
+
+model OrderStatusHistory {
+  id          String       @id @default(cuid())
+  orderId     String
+  order       Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  fromStatus  OrderStatus?
+  toStatus    OrderStatus
+  changedById String?
+  changedBy   User?        @relation("StatusChangedBy", fields: [changedById], references: [id])
+  note        String?
+  createdAt   DateTime     @default(now())
+}
+
+model Transaction {
+  id            String            @id @default(cuid())
+  orderId       String            @unique
+  order         Order             @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  paymentMethod String
+  mockReference String
+  status        TransactionStatus @default(PENDING)
+  amount        Int
+  paidAt        DateTime?
+  createdAt     DateTime          @default(now())
+}
+
+model Commission {
+  id          String   @id @default(cuid())
+  orderId     String   @unique
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  ratePercent Float
+  amount      Int
+  createdAt   DateTime @default(now())
+}
+
+model CommissionSetting {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  ratePercent Float    @default(10)
+  updatedAt   DateTime @updatedAt
+}
+
+model Review {
+  id               String       @id @default(cuid())
+  productId        String
+  product          Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderId          String
+  order            Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderItemId      String       @unique
+  orderItem        OrderItem    @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  buyerId          String
+  buyer            User         @relation(fields: [buyerId], references: [id])
+  rating           Int
+  comment          String
+  moderationStatus ReviewStatus @default(APPROVED)
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+}
+
+model ProductVerification {
+  id           String             @id @default(cuid())
+  productId    String
+  product      Product            @relation(fields: [productId], references: [id], onDelete: Cascade)
+  status       VerificationStatus @default(PENDING)
+  notes        String?
+  reviewedById String?
+  reviewedBy   User?              @relation("ProductVerificationReviewer", fields: [reviewedById], references: [id])
+  reviewedAt   DateTime?
+  createdAt    DateTime           @default(now())
+}
+
+model RefundRequest {
+  id        String       @id @default(cuid())
+  orderId   String
+  order     Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  buyerId   String
+  buyer     User         @relation(fields: [buyerId], references: [id])
+  reason    String
+  status    RefundStatus @default(OPEN)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+}
+
+model BlogPost {
+  id          String     @id @default(cuid())
+  titleId     String
+  titleEn     String
+  slug        String     @unique
+  excerptId   String
+  excerptEn   String
+  contentId   String
+  contentEn   String
+  status      BlogStatus @default(DRAFT)
+  publishedAt DateTime?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}

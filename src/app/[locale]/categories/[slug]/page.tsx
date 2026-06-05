@@ -1,0 +1,43 @@
+import { notFound } from "next/navigation";
+import { ProductCard } from "@/components/product-card";
+import { EmptyState, PageShell, SectionHeader } from "@/components/ui";
+import { getDictionary, getLocaleFromParams, localize } from "@/lib/i18n";
+import { prisma } from "@/lib/prisma";
+
+export default async function CategoryPage({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}) {
+  const route = await params;
+  const locale = await getLocaleFromParams(Promise.resolve({ locale: route.locale }));
+  const dict = getDictionary(locale);
+  const category = await prisma.category.findUnique({
+    where: { slug: route.slug },
+    include: {
+      products: {
+        where: { isActive: true },
+        include: { seller: true, images: { orderBy: { sortOrder: "asc" } } },
+      },
+    },
+  });
+  if (!category) notFound();
+
+  return (
+    <PageShell>
+      <SectionHeader
+        title={localize(locale, category, "name")}
+        description={localize(locale, category, "description")}
+      />
+      {category.products.length ? (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {category.products.map((product) => (
+            <ProductCard key={product.id} product={product} locale={locale} />
+          ))}
+        </div>
+      ) : (
+        <EmptyState message={dict.common.empty} />
+      )}
+    </PageShell>
+  );
+}
