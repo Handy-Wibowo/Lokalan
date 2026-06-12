@@ -1,12 +1,12 @@
 # Lokalan
 
-Lokalan is a bilingual MVP marketplace for Indonesian local handicrafts. It connects local artisans/UMKM with domestic and international buyers while highlighting product authenticity, origin region, cultural stories, and verification badges.
+Lokalan is a bilingual academic marketplace prototype for the **Pengembangan Startup Digital** course. It demonstrates how Indonesian artisans/UMKM can reach buyers while highlighting product authenticity, origin region, cultural stories, and verification badges.
 
 Default locale is Indonesian at `/id`; English is available at `/en` through the quick `ID / EN` switcher.
 
-## Startup Concept
+## Academic Prototype
 
-The platform focuses on authentic Indonesian handicrafts such as batik, woven bags, wood carvings, ceramics, handmade accessories, and local souvenirs. The MVP keeps payment and shipping integrations as mock flows while preserving a structure that can later connect to real payment gateways and logistics APIs.
+Lokalan is designed for local demonstration and coursework evaluation, not for production commerce. Payment, shipping, transaction references, commissions, refunds, notifications, and other external-service behavior use mock or seeded data. No real money is transferred and no payment, logistics, email, SMS, or cloud provider is contacted.
 
 ## Main MVP Features
 
@@ -32,11 +32,27 @@ The platform focuses on authentic Indonesian handicrafts such as batik, woven ba
 
 ## Installation
 
+Requirements:
+
+- Node.js 22 LTS recommended; minimum Node.js `20.9.0`
+- npm `10` or newer, included with Node.js
+- Git and a modern browser
+
+React, Next.js, Auth.js, Prisma, Tailwind CSS, and the SQLite client are project dependencies. Do not install them globally or one by one.
+
 ```bash
-npm install
+git clone https://github.com/Handy-Wibowo/Lokalan.git
+cd Lokalan
+npm ci
 ```
 
-Create `.env` from `.env.example` if needed. A local `.env` is already present for this workspace.
+On Windows PowerShell, create the local environment file:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Complete beginner instructions and troubleshooting are available in [docs/INSTALLATION_GUIDE.md](docs/INSTALLATION_GUIDE.md).
 
 ## Run Locally
 
@@ -48,6 +64,8 @@ npm run dev
 The launcher uses `http://127.0.0.1:3010` by default. If port `3010` is unavailable, it automatically falls back to `http://127.0.0.1:3001`. `/` redirects to `/id`.
 
 All internal links use relative routes, and logout returns to the active origin so authentication redirects stay on the selected Lokalan port.
+
+SQLite does not require MySQL, XAMPP, or a separate database server. `npm run db:reset` creates the local database at `prisma/dev.db`.
 
 ## Seed Demo Data
 

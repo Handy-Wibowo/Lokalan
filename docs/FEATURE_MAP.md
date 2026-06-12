@@ -20,6 +20,7 @@
 | Seller verification | `/admin/sellers` | admin actions | sellers, seller_verifications | Admin | Done |
 | Category management | `/admin/categories` | admin actions | categories | Admin | Done |
 | Commission management | `/admin/commissions` | admin action | commission_settings, commissions | Admin | Done |
-| Review moderation | `/admin/reviews` | display only | reviews | Admin | Planned |
-| Complaint/refund workflow | n/a | placeholder model only | refund_requests | Buyer/Admin | Planned |
-| Real payment/logistics | n/a | mock placeholders | transactions/orders | All | Planned |
+| Review moderation actions | `/admin/reviews` | display exists; actions not implemented | reviews | Admin | Planned |
+| Mock complaint/refund workflow | n/a | placeholder model only | refund_requests | Buyer/Admin | Planned |
+| Real payment/logistics providers | n/a | intentionally replaced by mock flows | transactions/orders | All | Out of Academic Scope |
+| Cloud upload/email/SMS/chat providers | n/a | local or seeded placeholders only | n/a | All | Out of Academic Scope |

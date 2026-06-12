@@ -1,6 +1,8 @@
 # Roadmap
 
-## MVP
+Lokalan is an academic, local-first prototype. The roadmap prioritizes demonstrable workflows, collaboration, and presentation readiness. External production integrations are not a graduation requirement for this project.
+
+## Milestone 1 - Core Prototype
 
 - Bilingual public marketplace.
 - Buyer auth, cart, mock checkout, order history, invoice.
@@ -8,17 +10,27 @@
 - Admin dashboard, seller/product verification, category management, commission settings, basic reports.
 - Seed data and concise project documentation.
 
-## Post-MVP
+## Milestone 2 - Business Simulation
 
 - Buyer review submission after completed orders.
 - Review moderation actions.
-- Complaint/refund workflow.
-- Real payment gateway.
-- Real logistics API.
-- Product image uploads.
-- Buyer-seller chat.
-- Loyalty points and promo engine.
-- Blog SEO publishing workflow.
-- Multi-language expansion beyond Indonesian/English.
-- B2B quotation requests.
-- Premium stores and featured product advertising.
+- Mock complaint/refund request and admin decision flow.
+- Mock shipping status and tracking reference.
+- Demonstration commission and report improvements.
+- Seller profile editing and dashboard filters.
+
+## Milestone 3 - Collaboration And Presentation
+
+- Beginner installation guide and clean-clone verification.
+- Responsive and accessibility checks.
+- Loading, empty, validation, and error-state improvements.
+- Automated smoke tests for the main buyer, seller, admin, `/id`, and `/en` flows.
+- Repeatable database reset and presentation scenario.
+
+## Out Of Academic Scope
+
+- Real payment gateway, banking, settlement, or webhook integration.
+- Real logistics API, courier booking, or live parcel tracking.
+- Production cloud uploads, transactional email/SMS, or buyer-seller chat service.
+- Production loyalty, advertising, B2B quotation, multi-currency settlement, analytics, or legal compliance.
+- Production scaling, monitoring, and security certification.

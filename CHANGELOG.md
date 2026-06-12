@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-06-13
+
+### Changed
+
+- Reframed Lokalan as a local-first academic prototype for the Pengembangan Startup Digital course.
+- Replaced production integration plans with permanent mock/local service boundaries.
+- Added beginner collaboration and installation documentation.
+- Added Node/npm version requirements and a tracked safe `.env.example`.
+
 ## 2026-06-12
 
 ### Fixed
@@ -37,4 +46,5 @@
 ### Notes
 
 - Payment and shipping are mock integrations.
-- Review submission, refund handling, real payment, and real logistics remain planned.
+- Review submission and mock refund handling remain planned academic-demo features.
+- Real payment, logistics, cloud, messaging, and other production providers are out of academic scope.

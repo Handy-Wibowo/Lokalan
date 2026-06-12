@@ -16,6 +16,8 @@ Checkout creates orders grouped by seller. Each order receives:
 - `Transaction` with status `PAID`
 - `Commission` calculated from the default commission setting
 
+These records demonstrate marketplace business logic only. They do not contact a bank, payment gateway, courier, or other external provider.
+
 ## Order Statuses
 
 `WAITING_PAYMENT`, `PAID`, `PROCESSING`, `SHIPPED`, `COMPLETED`, `CANCELLED`.
@@ -27,3 +29,7 @@ Seller views incoming orders and can update status. Each update writes `OrderSta
 ## Review Flow
 
 Seed data includes a completed-order review. Buyer review submission after completion is planned for a later milestone.
+
+## Academic Boundary
+
+Payment status, shipping fees, tracking references, refunds, and commissions remain local simulations. Real provider SDKs, API keys, webhooks, money movement, courier booking, and parcel tracking are out of scope.

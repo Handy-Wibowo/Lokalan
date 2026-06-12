@@ -22,4 +22,5 @@ Protected pages call `requireUser(locale, roles)` from `src/lib/permissions.ts`.
 
 - Do not expose admin or seller mutations without role checks.
 - Keep passwords hashed with bcrypt.
-- Keep payment and shipping mock-only until real providers are intentionally added.
+- Keep payment, shipping, refund, and external-service flows mock-only for the academic prototype.
+- Do not add production provider credentials, SDKs, webhooks, or real-money behavior.

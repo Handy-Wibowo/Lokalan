@@ -32,5 +32,7 @@ Main schema lives in `prisma/schema.prisma`.
 - `Commission`: stored commission per order.
 - `CommissionSetting`: default marketplace commission rate.
 - `Review`: product review linked to buyer, order, and order item.
-- `RefundRequest`: placeholder for complaint/refund flow.
-- `BlogPost`: bilingual placeholder article model for future SEO content.
+- `RefundRequest`: placeholder for a local complaint/refund simulation; no money is returned.
+- `BlogPost`: bilingual placeholder article model for demonstration content.
+
+All payment, shipping, commission, and refund records are local academic-demo data. The schema does not imply a connection to production providers.

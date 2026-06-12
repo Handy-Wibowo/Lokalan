@@ -2,7 +2,7 @@
 
 ## Project Goal
 
-Build and maintain a bilingual MVP marketplace for Indonesian local handicrafts. The app should make products easy to buy while emphasizing authenticity, verification, origin region, artisan identity, and cultural product stories.
+Build and maintain a bilingual academic marketplace prototype for the Pengembangan Startup Digital course. The app demonstrates buyer, seller, and admin workflows while emphasizing authenticity, verification, origin region, artisan identity, and cultural product stories.
 
 ## Current Architecture
 
@@ -26,7 +26,9 @@ Build and maintain a bilingual MVP marketplace for Indonesian local handicrafts.
 - Read `README.md`, `AI_CONTEXT.md`, `docs/FEATURE_MAP.md`, and `docs/DATABASE_SCHEMA.md` first.
 - Keep `/id` and `/en` routes working together.
 - Do not mark docs features as Done unless the feature exists.
-- Payment and shipping are mock integrations for now.
+- Treat localhost with reproducible seed data as the primary delivery target.
+- Payment, shipping, refunds, notifications, uploads, chat, and other external-service flows are permanently mock or local for this academic project.
+- Do not add production provider SDKs, API credentials, webhooks, real-money movement, or production integration plans.
 - Do not hardcode port `3000`; redirects must remain relative or use the current browser origin.
 - Preserve role-based access checks on protected pages and server actions.
 - Update docs after meaningful code, schema, route, or feature changes.
@@ -38,3 +40,4 @@ Build and maintain a bilingual MVP marketplace for Indonesian local handicrafts.
 - Language switcher preserving the current page.
 - Seller product CRUD and admin product verification.
 - Buyer cart, mock checkout, order creation, status history, transaction, and commission records.
+- Clean installation through `npm ci`, `.env.example`, and `npm run db:reset`.
