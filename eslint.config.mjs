@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "prisma/seed.js",
     "scripts/reset-db.js",
+    "scripts/run-next.js",
   ]),
 ]);
 

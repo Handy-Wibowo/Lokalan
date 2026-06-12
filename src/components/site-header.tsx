@@ -15,7 +15,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
         <div className="flex items-center justify-between gap-4">
           <Link href={withLocale(locale)} className="flex items-center gap-3">
             <span className="grid size-10 place-items-center rounded-md bg-emerald-800 text-lg font-black text-white">
-              PK
+              LO
             </span>
             <span>
               <span className="block text-base font-black tracking-tight text-stone-950">

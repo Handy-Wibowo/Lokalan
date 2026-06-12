@@ -2,7 +2,7 @@
 
 ## Startup Concept
 
-PasarKriya is a digital marketplace connecting Indonesian local artisans/UMKM with domestic and international buyers. Products are presented not only as marketplace items but also as cultural objects with origin region, artisan profile, authenticity signals, and cultural story.
+Lokalan is a digital marketplace connecting Indonesian local artisans/UMKM with domestic and international buyers. Products are presented not only as marketplace items but also as cultural objects with origin region, artisan profile, authenticity signals, and cultural story.
 
 ## BMC Summary
 

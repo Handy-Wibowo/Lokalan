@@ -29,7 +29,7 @@ export default async function InvoicePage({
       <Card className="p-6">
         <div className="flex flex-col gap-4 border-b border-stone-200 pb-6 md:flex-row md:justify-between">
           <div>
-            <h2 className="text-2xl font-black text-stone-950">PasarKriya</h2>
+            <h2 className="text-2xl font-black text-stone-950">Lokalan</h2>
             <p className="text-sm text-stone-600">Mock invoice for MVP demo.</p>
           </div>
           <div className="text-sm text-stone-600 md:text-right">

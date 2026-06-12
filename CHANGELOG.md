@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-06-12
+
+### Fixed
+
+- Made development and production launchers prefer port `3010` with automatic fallback to `3001`.
+- Removed the stale port `3000` Auth.js URL and made logout return to the active Lokalan origin.
+
+## 2026-06-09
+
+### Changed
+
+- Renamed the marketplace brand to Lokalan across the UI, metadata, invoice, package name, and documentation.
+
 ## 2026-06-05
 
 ### Added

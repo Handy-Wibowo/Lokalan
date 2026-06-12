@@ -1,5 +1,5 @@
 {
-  "brand": "PasarKriya",
+  "brand": "Lokalan",
   "tagline": "Marketplace kerajinan lokal Indonesia yang terverifikasi.",
   "nav": {
     "home": "Beranda",
@@ -22,7 +22,7 @@
     "featuredProducts": "Produk Pilihan",
     "categories": "Kategori",
     "featuredArtisans": "Perajin Pilihan",
-    "platformIntro": "PasarKriya membantu pembeli memahami nilai budaya, asal daerah, dan keaslian produk sebelum bertransaksi."
+    "platformIntro": "Lokalan membantu pembeli memahami nilai budaya, asal daerah, dan keaslian produk sebelum bertransaksi."
   },
   "common": {
     "search": "Cari",
@@ -55,7 +55,7 @@
     "name": "Nama",
     "buyerRegister": "Daftar Pembeli",
     "sellerRegister": "Daftar Seller/UMKM",
-    "loginTitle": "Masuk ke PasarKriya",
+    "loginTitle": "Masuk ke Lokalan",
     "demoHint": "Demo: buyer@example.com, seller@example.com, admin@example.com / Password123!"
   },
   "cart": {

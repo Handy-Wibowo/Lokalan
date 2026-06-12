@@ -1,6 +1,6 @@
-# PasarKriya
+# Lokalan
 
-PasarKriya is a bilingual MVP marketplace for Indonesian local handicrafts. It connects local artisans/UMKM with domestic and international buyers while highlighting product authenticity, origin region, cultural stories, and verification badges.
+Lokalan is a bilingual MVP marketplace for Indonesian local handicrafts. It connects local artisans/UMKM with domestic and international buyers while highlighting product authenticity, origin region, cultural stories, and verification badges.
 
 Default locale is Indonesian at `/id`; English is available at `/en` through the quick `ID / EN` switcher.
 
@@ -45,7 +45,9 @@ npm run db:reset
 npm run dev
 ```
 
-Open `http://localhost:3000`. `/` redirects to `/id`.
+The launcher uses `http://127.0.0.1:3010` by default. If port `3010` is unavailable, it automatically falls back to `http://127.0.0.1:3001`. `/` redirects to `/id`.
+
+All internal links use relative routes, and logout returns to the active origin so authentication redirects stay on the selected Lokalan port.
 
 ## Seed Demo Data
 

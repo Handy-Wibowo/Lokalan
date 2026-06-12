@@ -20,7 +20,7 @@ export default async function LocaleLayout({
       {children}
       <footer className="border-t border-stone-200 bg-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-6 text-sm text-stone-500 lg:px-6">
-          <p className="font-bold text-stone-800">PasarKriya</p>
+          <p className="font-bold text-stone-800">Lokalan</p>
           <p>
             {locale === "id"
               ? "MVP marketplace bilingual untuk kerajinan lokal Indonesia. Pembayaran dan pengiriman masih mock."

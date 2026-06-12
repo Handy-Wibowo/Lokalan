@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "PasarKriya",
+  title: "Lokalan",
   description:
     "Bilingual MVP marketplace for verified Indonesian local handicrafts.",
 };

@@ -1,5 +1,5 @@
 {
-  "brand": "PasarKriya",
+  "brand": "Lokalan",
   "tagline": "Verified Indonesian local handicraft marketplace.",
   "nav": {
     "home": "Home",
@@ -22,7 +22,7 @@
     "featuredProducts": "Featured Products",
     "categories": "Categories",
     "featuredArtisans": "Featured Artisans",
-    "platformIntro": "PasarKriya helps buyers understand cultural value, origin region, and authenticity before purchasing."
+    "platformIntro": "Lokalan helps buyers understand cultural value, origin region, and authenticity before purchasing."
   },
   "common": {
     "search": "Search",
@@ -55,7 +55,7 @@
     "name": "Name",
     "buyerRegister": "Buyer Registration",
     "sellerRegister": "Seller/UMKM Registration",
-    "loginTitle": "Log in to PasarKriya",
+    "loginTitle": "Log in to Lokalan",
     "demoHint": "Demo: buyer@example.com, seller@example.com, admin@example.com / Password123!"
   },
   "cart": {

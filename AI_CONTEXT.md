@@ -13,6 +13,7 @@ Build and maintain a bilingual MVP marketplace for Indonesian local handicrafts.
 - Database bootstrap: `prisma/init.sql`, `npm run db:reset`.
 - Auth: `next-auth` credentials, JWT sessions, role stored on session.
 - Mutations: server actions under `src/features`.
+- Runtime ports: `npm run dev` and `npm start` prefer `3010`, then fall back to `3001`; the launcher sets `NEXTAUTH_URL` to the selected origin.
 
 ## User Roles
 
@@ -26,6 +27,7 @@ Build and maintain a bilingual MVP marketplace for Indonesian local handicrafts.
 - Keep `/id` and `/en` routes working together.
 - Do not mark docs features as Done unless the feature exists.
 - Payment and shipping are mock integrations for now.
+- Do not hardcode port `3000`; redirects must remain relative or use the current browser origin.
 - Preserve role-based access checks on protected pages and server actions.
 - Update docs after meaningful code, schema, route, or feature changes.
 - Add comments only for important business logic such as auth, order flow, verification, and commission calculation.
