@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Seller } from "@prisma/client";
 import { VerificationBadge } from "@/components/ui";
 import { localize, type Locale, withLocale } from "@/lib/i18n";
@@ -14,9 +15,11 @@ export function ArtisanCard({
   return (
     <article className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm">
       <div className="flex items-start gap-4">
-        <img
+        <Image
           src={seller.logoUrl ?? defaultSellerLogo}
           alt={seller.storeName}
+          width={64}
+          height={64}
           className="size-16 rounded-lg object-cover"
         />
         <div className="min-w-0 flex-1">

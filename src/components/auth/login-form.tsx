@@ -46,7 +46,7 @@ export function LoginForm({
         {labels.password}
         <input className="form-input" type="password" name="password" required />
       </label>
-      {error ? <p className="rounded-md bg-rose-50 p-3 text-sm font-semibold text-rose-700">{error}</p> : null}
+      {error ? <p className="rounded-md bg-rose-50 p-3 text-sm font-semibold text-rose-700" role="alert" aria-live="assertive">{error}</p> : null}
       <button className="btn-primary w-full" type="submit" disabled={isPending}>
         {isPending ? "..." : labels.login}
       </button>

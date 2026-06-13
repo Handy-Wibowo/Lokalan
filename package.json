@@ -12,6 +12,11 @@
     "start": "node scripts/run-next.js start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm run lint && npm run build",
+    "test:e2e:install": "playwright install chromium",
+    "test:e2e": "node scripts/run-e2e.mjs",
+    "test:e2e:headed": "node scripts/run-e2e.mjs --headed",
+    "db:reset:test": "node scripts/reset-test-db.mjs",
     "db:generate": "prisma generate",
     "db:schema": "prisma db execute --file prisma/init.sql --schema prisma/schema.prisma",
     "db:push": "npm run db:schema",
@@ -31,6 +36,8 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.11.3",
+    "@playwright/test": "^1.60.0",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

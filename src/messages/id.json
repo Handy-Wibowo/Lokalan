@@ -44,6 +44,8 @@
     "create": "Buat",
     "edit": "Edit",
     "delete": "Hapus",
+    "saving": "Menyimpan...",
+    "processing": "Memproses...",
     "status": "Status",
     "total": "Total",
     "empty": "Belum ada data.",

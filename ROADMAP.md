@@ -21,10 +21,11 @@ Lokalan is an academic, local-first prototype. The roadmap prioritizes demonstra
 
 ## Milestone 3 - Collaboration And Presentation
 
-- Beginner installation guide and clean-clone verification.
-- Responsive and accessibility checks.
-- Loading, empty, validation, and error-state improvements.
-- Automated smoke tests for the main buyer, seller, admin, `/id`, and `/en` flows.
+- Beginner installation guide and clean-clone verification. Done.
+- Responsive checks at mobile, tablet, and desktop sizes. Done.
+- Accessibility audit for public, buyer, seller, and admin pages. Done.
+- Bilingual loading, not-found, error, empty, and pending-submit states. Done.
+- Automated Playwright smoke tests for buyer, seller, admin, `/id`, and `/en`. Done.
 - Repeatable database reset and presentation scenario. Done.
 
 ## Out Of Academic Scope

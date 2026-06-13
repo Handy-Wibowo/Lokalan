@@ -44,6 +44,8 @@
     "create": "Create",
     "edit": "Edit",
     "delete": "Delete",
+    "saving": "Saving...",
+    "processing": "Processing...",
     "status": "Status",
     "total": "Total",
     "empty": "No data yet.",

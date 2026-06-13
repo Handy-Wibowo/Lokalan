@@ -11,7 +11,7 @@ export function PageShell({
   className?: string;
 }) {
   return (
-    <main className={clsx("mx-auto w-full max-w-7xl px-4 py-8 lg:px-6", className)}>
+    <main id="main-content" tabIndex={-1} className={clsx("mx-auto w-full max-w-7xl px-4 py-8 lg:px-6", className)}>
       {children}
     </main>
   );
@@ -117,7 +117,11 @@ export function StatCard({
 
 export function EmptyState({ message }: { message: string }) {
   return (
-    <div className="rounded-lg border border-dashed border-stone-300 bg-stone-50 p-8 text-center text-sm text-stone-600">
+    <div
+      className="rounded-lg border border-dashed border-stone-300 bg-stone-50 p-8 text-center text-sm text-stone-600"
+      role="status"
+      aria-live="polite"
+    >
       {message}
     </div>
   );

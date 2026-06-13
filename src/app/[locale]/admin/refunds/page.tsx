@@ -1,4 +1,5 @@
 import { AdminNav } from "@/components/admin-nav";
+import { SubmitButton } from "@/components/submit-button";
 import { Badge, Card, EmptyState, PageShell, SectionHeader } from "@/components/ui";
 import { updateRefundStatus } from "@/features/admin/actions";
 import { formatCurrency, formatDate, refundStatusLabel } from "@/lib/format";
@@ -39,7 +40,8 @@ export default async function AdminRefundsPage({
       {refunds.length ? (
         <div className="space-y-4">
           {refunds.map((refund) => (
-            <Card key={refund.id} className="p-5">
+            <div key={refund.id} data-refund-id={refund.id}>
+            <Card className="p-5">
               <div className="grid gap-5 lg:grid-cols-[1fr_360px]">
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
@@ -77,7 +79,12 @@ export default async function AdminRefundsPage({
                   <form action={updateRefundStatus} className="space-y-3">
                     <input type="hidden" name="locale" value={locale} />
                     <input type="hidden" name="refundId" value={refund.id} />
-                    <select className="form-select" name="status" defaultValue={refund.status === "OPEN" ? "REVIEWING" : "RESOLVED"}>
+                    <select
+                      className="form-select"
+                      name="status"
+                      defaultValue={refund.status === "OPEN" ? "REVIEWING" : "RESOLVED"}
+                      aria-label={locale === "id" ? "Status refund" : "Refund status"}
+                    >
                       {refund.status === "OPEN" ? (
                         <option value="REVIEWING">{locale === "id" ? "Tinjau" : "Review"}</option>
                       ) : (
@@ -90,12 +97,14 @@ export default async function AdminRefundsPage({
                       name="adminNote"
                       maxLength={1000}
                       placeholder={dict.postPurchase.adminNote}
+                      aria-label={dict.postPurchase.adminNote}
                     />
-                    <button className="btn-primary" type="submit">{dict.common.save}</button>
+                    <SubmitButton className="btn-primary" pendingLabel={dict.common.saving}>{dict.common.save}</SubmitButton>
                   </form>
                 ) : null}
               </div>
             </Card>
+            </div>
           ))}
         </div>
       ) : (

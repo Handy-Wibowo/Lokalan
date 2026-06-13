@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import { ProductCard } from "@/components/product-card";
 import { Card, PageShell, SectionHeader, VerificationBadge } from "@/components/ui";
 import { getLocaleFromParams, localize } from "@/lib/i18n";
@@ -28,9 +29,11 @@ export default async function ArtisanPage({
     <PageShell>
       <Card className="mb-8 p-6">
         <div className="flex flex-col gap-5 md:flex-row md:items-center">
-          <img
+          <Image
             src={seller.logoUrl ?? defaultSellerLogo}
             alt={seller.storeName}
+            width={112}
+            height={112}
             className="size-28 rounded-lg object-cover"
           />
           <div>

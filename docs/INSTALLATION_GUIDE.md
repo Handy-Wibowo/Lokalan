@@ -156,14 +156,34 @@ Peringatan: reset database menghapus perubahan data yang dibuat melalui website.
 ## 10. Pemeriksaan Sebelum Membagikan Perubahan
 
 ```powershell
-npm run typecheck
-npm run lint
-npm run build
+npm run verify
 ```
 
-Warning lint lama terkait elemen gambar boleh dicatat, tetapi error harus diperbaiki sebelum perubahan dibagikan.
+Perintah ini menjalankan typecheck, lint, dan production build. Seluruh tahap harus selesai tanpa error sebelum perubahan dibagikan.
 
-## 11. Troubleshooting
+## 11. Menjalankan Test Otomatis
+
+Instal browser Chromium khusus Playwright satu kali:
+
+```powershell
+npm run test:e2e:install
+```
+
+Jalankan seluruh test:
+
+```powershell
+npm run test:e2e
+```
+
+Test menggunakan `prisma/test.db`, bukan database demo `prisma/dev.db`. Data test selalu di-reset otomatis. Runner memilih port `3010`, lalu `3001`, dan menutup server test setelah selesai.
+
+Untuk melihat browser selama test:
+
+```powershell
+npm run test:e2e:headed
+```
+
+## 12. Troubleshooting
 
 ### `git`, `node`, atau `npm` tidak dikenali
 
@@ -220,6 +240,23 @@ netstat -ano | Select-String ":3010|:3001"
 ### Login demo gagal
 
 Reset database dengan `npm run db:reset`, lalu gunakan kembali akun demo dan password yang tercantum di atas.
+
+### Instalasi Chromium Playwright gagal atau timeout
+
+Pastikan internet dapat mengakses CDN Playwright, tutup proses instalasi lama, lalu ulangi:
+
+```powershell
+npm run test:e2e:install
+```
+
+Jika komputer sudah memiliki Chromium/Chrome yang kompatibel, test dapat diarahkan ke executable lokal:
+
+```powershell
+$env:PLAYWRIGHT_EXECUTABLE_PATH="C:\path\ke\chrome.exe"
+npm run test:e2e
+```
+
+Variabel tersebut hanya berlaku pada terminal aktif dan tidak perlu dimasukkan ke `.env`.
 
 ## Catatan macOS dan Linux
 

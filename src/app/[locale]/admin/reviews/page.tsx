@@ -1,4 +1,5 @@
 import { AdminNav } from "@/components/admin-nav";
+import { SubmitButton } from "@/components/submit-button";
 import { moderateReview } from "@/features/admin/actions";
 import { Badge, Card, EmptyState, PageShell, SectionHeader } from "@/components/ui";
 import { reviewStatusLabel } from "@/lib/format";
@@ -23,7 +24,8 @@ export default async function AdminReviewsPage({ params }: { params: Promise<{ l
       />
       {reviews.length ? <div className="grid gap-4 md:grid-cols-2">
         {reviews.map((review) => (
-          <Card key={review.id} className="p-5">
+          <div key={review.id} data-review-id={review.id}>
+          <Card className="p-5">
             <div className="flex flex-wrap items-center gap-2">
               <p className="font-black text-amber-600">{"★".repeat(review.rating)}</p>
               <Badge
@@ -44,13 +46,19 @@ export default async function AdminReviewsPage({ params }: { params: Promise<{ l
             <form action={moderateReview} className="mt-4 flex gap-2">
               <input type="hidden" name="locale" value={locale} />
               <input type="hidden" name="reviewId" value={review.id} />
-              <select className="form-select flex-1" name="status" defaultValue={review.moderationStatus === "PENDING" ? "APPROVED" : review.moderationStatus}>
+              <select
+                className="form-select flex-1"
+                name="status"
+                defaultValue={review.moderationStatus === "PENDING" ? "APPROVED" : review.moderationStatus}
+                aria-label={locale === "id" ? "Status moderasi ulasan" : "Review moderation status"}
+              >
                 <option value="APPROVED">{locale === "id" ? "Setujui" : "Approve"}</option>
                 <option value="REJECTED">{locale === "id" ? "Tolak" : "Reject"}</option>
               </select>
-              <button className="btn-secondary" type="submit">{dict.common.save}</button>
+              <SubmitButton className="btn-secondary" pendingLabel={dict.common.saving}>{dict.common.save}</SubmitButton>
             </form>
           </Card>
+          </div>
         ))}
       </div> : <EmptyState message={dict.common.empty} />}
     </PageShell>

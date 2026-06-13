@@ -12,6 +12,11 @@
 - Added constrained seller order transitions and mock tracking numbers.
 - Added buyer complaint/refund requests and admin mock refund decisions.
 - Added seeded post-purchase scenarios and a repeatable presentation guide.
+- Added Playwright and Axe coverage for locale, auth roles, mock checkout, seller tracking, review moderation, refund resolution, accessibility, and responsive layouts.
+- Added isolated `prisma/test.db` setup with automatic `3010`/`3001` E2E port selection.
+- Added bilingual loading, error, not-found, and pending-submit states.
+- Improved keyboard focus, skip navigation, document language updates, mobile role navigation, and Next.js image handling.
+- Added a combined `npm run verify` command and clean-clone verification workflow.
 
 ## 2026-06-12
 

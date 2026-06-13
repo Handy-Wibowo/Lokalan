@@ -9,6 +9,17 @@ npm run dev
 
 Gunakan password `Password123!` untuk seluruh akun demo.
 
+## Checklist Sebelum Presentasi
+
+1. Jalankan `npm ci` jika dependency baru saja diperbarui.
+2. Jalankan `npm run db:reset` untuk mengembalikan skenario seed.
+3. Jalankan `npm run verify`.
+4. Jalankan `npm run test:e2e` dan pastikan tujuh test lulus.
+5. Jalankan `npm run dev`, lalu catat apakah URL menggunakan port `3010` atau fallback `3001`.
+6. Uji login buyer, seller, dan admin.
+7. Uji switch `ID / EN` pada halaman produk.
+8. Tutup aplikasi lain yang dapat menampilkan notifikasi atau memakai kedua port Lokalan.
+
 ## 1. Pembukaan Publik
 
 1. Buka `/id`, lalu tunjukkan homepage, produk, asal daerah, badge verifikasi, dan cerita budaya.

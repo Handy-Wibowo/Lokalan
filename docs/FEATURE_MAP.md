@@ -24,5 +24,6 @@
 | Review moderation actions | `/admin/reviews` | admin actions | reviews, products | Admin | Done |
 | Mock complaint/refund workflow | `/orders/[id]`, `/admin/refunds` | order/admin actions | refund_requests, transactions, commissions | Buyer/Admin | Done |
 | Mock shipping tracking | `/orders/[id]`, `/seller/orders`, `/admin/orders` | seller actions | orders, status history | Buyer/Seller/Admin | Done |
+| Presentation readiness | public and protected routes | Playwright, Axe, route states | isolated `prisma/test.db` | All | Done |
 | Real payment/logistics providers | n/a | intentionally replaced by mock flows | transactions/orders | All | Out of Academic Scope |
 | Cloud upload/email/SMS/chat providers | n/a | local or seeded placeholders only | n/a | All | Out of Academic Scope |

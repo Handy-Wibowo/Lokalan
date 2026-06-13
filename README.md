@@ -85,9 +85,13 @@ Demo accounts:
 ## Testing And Checks
 
 ```bash
-npm run typecheck
-npm run lint
-npm run build
+npm run verify
+npm run test:e2e:install
+npm run test:e2e
 ```
+
+`npm run verify` runs typecheck, lint, and a production build. The E2E launcher uses an isolated `prisma/test.db`, selects port `3010` or fallback `3001`, starts Next.js in Windows-compatible Webpack mode, and resets its test data before every run.
+
+Use `npm run test:e2e:headed` to watch the Chromium tests. If a compatible local browser executable must be used because the Playwright CDN is unavailable, set `PLAYWRIGHT_EXECUTABLE_PATH` before running the tests.
 
 Note: `npm run db:push` is mapped to the SQL bootstrap because Prisma `db push` had a local schema-engine issue in this Windows workspace. Use `npm run db:reset` for a fresh local database.

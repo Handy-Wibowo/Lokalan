@@ -1,6 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { addToCart } from "@/features/cart/actions";
+import { SubmitButton } from "@/components/submit-button";
 import { Badge, Card, PageShell, VerificationBadge } from "@/components/ui";
 import { formatCurrency } from "@/lib/format";
 import { getDictionary, getLocaleFromParams, localize, withLocale } from "@/lib/i18n";
@@ -38,8 +40,8 @@ export default async function ProductDetailPage({
   return (
     <PageShell>
       <div className="grid gap-8 lg:grid-cols-[1.1fr_.9fr]">
-        <div>
-          <img src={image} alt={name} className="aspect-[4/3] w-full rounded-lg object-cover shadow-sm" />
+        <div className="relative aspect-[4/3] w-full">
+          <Image src={image} alt={name} fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="rounded-lg object-cover shadow-sm" />
         </div>
         <div className="space-y-5">
           <div className="flex flex-wrap gap-2">
@@ -71,18 +73,26 @@ export default async function ProductDetailPage({
             <form action={addToCart} className="flex gap-2">
               <input type="hidden" name="locale" value={locale} />
               <input type="hidden" name="productId" value={product.id} />
-              <input className="form-input w-20" type="number" name="quantity" min="1" max={product.stock} defaultValue="1" />
-              <button className="btn-primary" type="submit">
+              <input
+                className="form-input w-20"
+                type="number"
+                name="quantity"
+                min="1"
+                max={product.stock}
+                defaultValue="1"
+                aria-label={locale === "id" ? "Jumlah produk" : "Product quantity"}
+              />
+              <SubmitButton className="btn-primary" pendingLabel={dict.common.processing}>
                 {dict.common.addToCart}
-              </button>
+              </SubmitButton>
             </form>
             <form action={addToCart}>
               <input type="hidden" name="locale" value={locale} />
               <input type="hidden" name="productId" value={product.id} />
               <input type="hidden" name="quantity" value="1" />
-              <button className="btn-secondary" type="submit">
+              <SubmitButton className="btn-secondary" pendingLabel={dict.common.processing}>
                 {dict.common.buyNow}
-              </button>
+              </SubmitButton>
             </form>
           </div>
 

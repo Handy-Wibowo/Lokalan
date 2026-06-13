@@ -14,6 +14,7 @@ Build and maintain a bilingual academic marketplace prototype for the Pengembang
 - Auth: `next-auth` credentials, JWT sessions, role stored on session.
 - Mutations: server actions under `src/features`.
 - Runtime ports: `npm run dev` and `npm start` prefer `3010`, then fall back to `3001`; the launcher sets `NEXTAUTH_URL` to the selected origin.
+- Browser tests: Playwright + Axe under `tests/e2e`, using isolated `prisma/test.db`, one worker, and Webpack dev mode for Windows path compatibility.
 
 ## User Roles
 
@@ -42,3 +43,4 @@ Build and maintain a bilingual academic marketplace prototype for the Pengembang
 - Buyer cart, mock checkout, order creation, status history, transaction, and commission records.
 - Post-purchase review moderation, mock tracking, and mock refund handling.
 - Clean installation through `npm ci`, `.env.example`, and `npm run db:reset`.
+- `npm run verify` and `npm run test:e2e` presentation-readiness checks.

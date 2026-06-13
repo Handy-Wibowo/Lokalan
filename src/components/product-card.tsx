@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Product, ProductImage, Seller } from "@prisma/client";
 import { Badge, VerificationBadge } from "@/components/ui";
 import { formatCurrency } from "@/lib/format";
@@ -24,7 +25,9 @@ export function ProductCard({
   return (
     <article className="overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
       <Link href={withLocale(locale, `/products/${product.slug}`)}>
-        <img src={image} alt={name} className="aspect-[4/3] w-full object-cover" />
+        <div className="relative aspect-[4/3] w-full">
+          <Image src={image} alt={name} fill loading="eager" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+        </div>
       </Link>
       <div className="space-y-3 p-4">
         <div className="flex flex-wrap gap-2">

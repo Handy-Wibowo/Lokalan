@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { SiteHeader } from "@/components/site-header";
+import { DocumentLanguage } from "@/components/document-language";
 import { isLocale, type Locale } from "@/lib/i18n";
 
 export default async function LocaleLayout({
@@ -16,6 +17,10 @@ export default async function LocaleLayout({
 
   return (
     <div className="min-h-screen bg-stone-50 text-stone-950">
+      <DocumentLanguage />
+      <a className="skip-link" href="#main-content">
+        {locale === "id" ? "Lewati ke konten utama" : "Skip to main content"}
+      </a>
       <SiteHeader locale={locale as Locale} />
       {children}
       <footer className="border-t border-stone-200 bg-white">

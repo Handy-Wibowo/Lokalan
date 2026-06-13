@@ -1,7 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { submitRefundRequest, submitReview } from "@/features/orders/actions";
 import { Badge, Card, PageShell, SectionHeader, StatusBadge } from "@/components/ui";
+import { SubmitButton } from "@/components/submit-button";
 import {
   formatCurrency,
   formatDate,
@@ -62,7 +64,7 @@ export default async function OrderDetailPage({
                 <div key={item.id} className="py-4">
                   <div className="flex gap-4">
                   {item.productImageUrl ? (
-                    <img src={item.productImageUrl} alt={localize(locale, item.product, "name")} className="size-20 rounded-lg object-cover" />
+                    <Image src={item.productImageUrl} alt={localize(locale, item.product, "name")} width={80} height={80} className="size-20 rounded-lg object-cover" />
                   ) : null}
                   <div className="flex-1">
                     <p className="font-bold text-stone-950">{localize(locale, item.product, "name")}</p>
@@ -97,7 +99,7 @@ export default async function OrderDetailPage({
                       <p className="font-black text-stone-950">{dict.postPurchase.writeReview}</p>
                       <label className="block text-sm font-semibold text-stone-700">
                         {dict.common.rating}
-                        <select className="form-select mt-1" name="rating" defaultValue="5" required>
+                        <select className="form-select mt-1" name="rating" defaultValue="5" required aria-label={dict.common.rating}>
                           {[5, 4, 3, 2, 1].map((rating) => (
                             <option key={rating} value={rating}>{rating} / 5</option>
                           ))}
@@ -109,10 +111,11 @@ export default async function OrderDetailPage({
                         minLength={10}
                         maxLength={500}
                         placeholder={dict.postPurchase.reviewComment}
+                        aria-label={dict.postPurchase.reviewComment}
                         required
                       />
                       <p className="text-xs text-stone-500">{dict.postPurchase.reviewPending}</p>
-                      <button className="btn-primary" type="submit">{dict.postPurchase.submitReview}</button>
+                      <SubmitButton className="btn-primary" pendingLabel={dict.common.processing}>{dict.postPurchase.submitReview}</SubmitButton>
                     </form>
                   ) : null}
                 </div>
@@ -172,10 +175,11 @@ export default async function OrderDetailPage({
                   minLength={20}
                   maxLength={1000}
                   placeholder={dict.postPurchase.refundReason}
+                  aria-label={dict.postPurchase.refundReason}
                   required
                 />
                 <p className="text-xs text-stone-500">{dict.postPurchase.refundNotice}</p>
-                <button className="btn-secondary" type="submit">{dict.postPurchase.submitRefund}</button>
+                <SubmitButton className="btn-secondary" pendingLabel={dict.common.processing}>{dict.postPurchase.submitRefund}</SubmitButton>
               </form>
             ) : (
               <p className="mt-3 text-sm text-stone-600">{dict.common.empty}</p>

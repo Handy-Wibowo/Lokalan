@@ -27,7 +27,10 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
           <LanguageSwitcher locale={locale} />
         </div>
 
-        <nav className="flex flex-wrap items-center gap-2 text-sm">
+        <nav
+          className="flex flex-wrap items-center gap-2 text-sm"
+          aria-label={locale === "id" ? "Navigasi utama" : "Main navigation"}
+        >
           <Link className="nav-link" href={withLocale(locale, "/products")}>
             {dict.nav.products}
           </Link>
