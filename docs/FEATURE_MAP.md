@@ -12,10 +12,11 @@
 | Mock checkout | `/checkout` | checkout action | orders, order_items, transactions, commissions | Buyer | Done |
 | Orders and invoice | `/orders`, `/orders/[id]`, `/invoice` | order pages | orders, status history | Buyer | Done |
 | Seller registration | `/seller/register` | auth actions | users, sellers, seller_verifications | Seller | Done |
-| Seller dashboard/report | `/seller/dashboard`, `/seller/reports` | `SellerNav`, stats | products, orders | Seller | Done |
+| Seller profile editing | `/seller/profile` | `SellerProfileForm`, seller action | sellers, seller_verifications | Seller | Done |
+| Seller dashboard/report | `/seller/dashboard`, `/seller/reports` | filters, accessible charts, metrics | products, orders, transactions, commissions | Seller | Done |
 | Seller product CRUD | `/seller/products` | `ProductForm`, seller actions | products, product_images, product_verifications | Seller | Done |
 | Seller order management | `/seller/orders` | seller order action | orders, status history | Seller | Done |
-| Admin dashboard/report | `/admin/dashboard`, `/admin/reports` | `AdminNav`, stats | users, sellers, products, orders, commissions | Admin | Done |
+| Admin dashboard/report | `/admin/dashboard`, `/admin/reports` | filters, accessible charts, metrics | users, sellers, products, orders, transactions, commissions | Admin | Done |
 | Product verification/badges | `/admin/products` | admin actions | products, product_verifications | Admin | Done |
 | Seller verification | `/admin/sellers` | admin actions | sellers, seller_verifications | Admin | Done |
 | Category management | `/admin/categories` | admin actions | categories | Admin | Done |

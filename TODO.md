@@ -1,10 +1,5 @@
 # TODO
 
-## Medium Priority
-
-- Add seller profile edit form.
-- Add richer dashboard charts and report filters.
-
 ## Low Priority
 
 - Add SEO metadata per product/category/article.
@@ -19,6 +14,14 @@
 - Added bilingual loading, error, not-found, empty, and pending-submit states.
 - Audited `390x844`, `768x1024`, and `1440x900` layouts.
 - Verified installation, database reset, checks, and E2E from a clean temporary copy.
+
+## Completed Milestone 4
+
+- Added bilingual seller profile editing and admin reverification.
+- Added shared seller/admin analytics with period and order-status filters.
+- Added accessible sales-trend and order-status charts without a chart dependency.
+- Added deterministic 2/12/22/45-day order seeds and a historical mock refund.
+- Preserved authenticated sessions when switching locale across local hostnames and ports.
 
 ## Out Of Academic Scope
 

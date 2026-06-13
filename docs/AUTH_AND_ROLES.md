@@ -8,7 +8,7 @@ Can access `/cart`, `/checkout`, `/orders`, `/orders/[id]`, and `/orders/[id]/in
 
 ## Seller
 
-Can access `/seller/dashboard`, `/seller/profile`, `/seller/products`, `/seller/orders`, `/seller/reviews`, and `/seller/reports`. Seller actions are scoped to the logged-in seller profile. Order status transitions are constrained, and `SHIPPED` requires a mock tracking number.
+Can access `/seller/dashboard`, `/seller/profile`, `/seller/products`, `/seller/orders`, `/seller/reviews`, and `/seller/reports`. Seller actions are scoped to the logged-in seller profile. Public profile edits keep the existing slug but reset verification to `PENDING` until an admin reviews the profile again. Order status transitions are constrained, and `SHIPPED` requires a mock tracking number.
 
 ## Admin
 

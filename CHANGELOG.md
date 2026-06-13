@@ -17,6 +17,12 @@
 - Added bilingual loading, error, not-found, and pending-submit states.
 - Improved keyboard focus, skip navigation, document language updates, mobile role navigation, and Next.js image handling.
 - Added a combined `npm run verify` command and clean-clone verification workflow.
+- Added bilingual seller profile editing with automatic admin reverification.
+- Added seller/admin analytics for paid mock sales, commissions, net revenue, refunds, trends, and order statuses.
+- Added 7-day, 30-day, all-time, and order-status URL filters that survive language switching.
+- Distributed seeded orders across reporting periods and added a resolved historical mock refund.
+- Fixed protected-page language switching to preserve the active hostname, port, query, and Auth.js session.
+- Isolated the E2E Webpack development cache from prior Turbopack development runs.
 
 ## 2026-06-12
 

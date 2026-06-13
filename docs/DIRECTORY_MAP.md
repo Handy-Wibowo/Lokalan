@@ -4,13 +4,13 @@
 - `src/app/[locale]`: bilingual routed UI for `/id` and `/en`.
 - `src/app/api/auth/[...nextauth]`: Auth.js route handler.
 - `src/app/api/locale`: language switch cookie redirect.
-- `src/components`: shared UI, navigation, product/artisan cards, forms.
+- `src/components`: shared UI, navigation, product/artisan cards, forms, and accessible analytics views.
 - `src/features`: server actions grouped by auth, cart, checkout, seller, and admin.
-- `src/lib`: Prisma client, auth config, permissions, i18n, formatting, slug and URL helpers.
+- `src/lib`: Prisma client, auth config, permissions, i18n, formatting, analytics, slug and URL helpers.
 - `src/messages`: Indonesian and English UI dictionaries.
 - `src/types`: NextAuth TypeScript session/JWT augmentation.
 - `prisma/schema.prisma`: database schema.
-- `prisma/seed.js`: demo accounts, products, sellers, orders, and reviews.
+- `prisma/seed.js`: demo accounts, products, sellers, reviews, and dated order/refund scenarios.
 - `prisma/init.sql`: SQL bootstrap used by `npm run db:reset`.
 - `public/assets`: generated demo bitmap assets.
 - `docs`: implementation and product documentation.

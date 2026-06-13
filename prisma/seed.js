@@ -4,6 +4,12 @@ const bcrypt = require("bcryptjs");
 const prisma = new PrismaClient();
 
 const asset = (name) => `/assets/${name}.png`;
+const daysAgo = (days, hour = 10) => {
+  const date = new Date();
+  date.setHours(hour, 0, 0, 0);
+  date.setDate(date.getDate() - days);
+  return date;
+};
 
 async function main() {
   const passwordHash = await bcrypt.hash("Password123!", 12);
@@ -389,6 +395,7 @@ async function main() {
   });
 
   const firstProduct = createdProducts[0];
+  const recentOrderDate = daysAgo(2);
   const order = await prisma.order.create({
     data: {
       buyerId: buyer.id,
@@ -406,7 +413,8 @@ async function main() {
       total: firstProduct.price + 25000 - 10000,
       status: "COMPLETED",
       trackingNumber: "LOKAL-DEMO-0001",
-      shippedAt: new Date(),
+      shippedAt: recentOrderDate,
+      createdAt: recentOrderDate,
       items: {
         create: {
           productId: firstProduct.id,
@@ -435,13 +443,15 @@ async function main() {
           mockReference: "MOCK-DEMO-0001",
           status: "PAID",
           amount: firstProduct.price + 25000 - 10000,
-          paidAt: new Date(),
+          paidAt: recentOrderDate,
+          createdAt: recentOrderDate,
         },
       },
       commission: {
         create: {
           ratePercent: 10,
           amount: Math.round((firstProduct.price + 25000 - 10000) * 0.1),
+          createdAt: recentOrderDate,
         },
       },
     },
@@ -467,6 +477,7 @@ async function main() {
   });
 
   const reviewProduct = createdProducts[3];
+  const reviewOrderDate = daysAgo(12);
   await prisma.order.create({
     data: {
       buyerId: buyer.id,
@@ -483,7 +494,8 @@ async function main() {
       total: reviewProduct.price + 45000,
       status: "COMPLETED",
       trackingNumber: "LOKAL-DEMO-0002",
-      shippedAt: new Date(),
+      shippedAt: reviewOrderDate,
+      createdAt: reviewOrderDate,
       items: {
         create: {
           productId: reviewProduct.id,
@@ -512,19 +524,22 @@ async function main() {
           mockReference: "MOCK-DEMO-0002",
           status: "PAID",
           amount: reviewProduct.price + 45000,
-          paidAt: new Date(),
+          paidAt: reviewOrderDate,
+          createdAt: reviewOrderDate,
         },
       },
       commission: {
         create: {
           ratePercent: 10,
           amount: Math.round((reviewProduct.price + 45000) * 0.1),
+          createdAt: reviewOrderDate,
         },
       },
     },
   });
 
   const refundProduct = createdProducts[4];
+  const shippedOrderDate = daysAgo(22);
   await prisma.order.create({
     data: {
       buyerId: buyer.id,
@@ -541,7 +556,8 @@ async function main() {
       total: refundProduct.price + 25000,
       status: "SHIPPED",
       trackingNumber: "LOKAL-DEMO-0003",
-      shippedAt: new Date(),
+      shippedAt: shippedOrderDate,
+      createdAt: shippedOrderDate,
       items: {
         create: {
           productId: refundProduct.id,
@@ -569,13 +585,88 @@ async function main() {
           mockReference: "MOCK-DEMO-0003",
           status: "PAID",
           amount: refundProduct.price + 25000,
-          paidAt: new Date(),
+          paidAt: shippedOrderDate,
+          createdAt: shippedOrderDate,
         },
       },
       commission: {
         create: {
           ratePercent: 10,
           amount: Math.round((refundProduct.price + 25000) * 0.1),
+          createdAt: shippedOrderDate,
+        },
+      },
+    },
+  });
+
+  const refundedOrderDate = daysAgo(45);
+  const refundedTotal = firstProduct.price + 25000;
+  await prisma.order.create({
+    data: {
+      buyerId: buyer.id,
+      sellerId: sellers[0].id,
+      shippingName: "Maya Buyer",
+      shippingPhone: "+628123456789",
+      shippingAddress: "Jl. Demo Nusantara No. 1",
+      shippingCity: "Jakarta",
+      shippingCountry: "Indonesia",
+      shippingOption: "Mock regular shipping",
+      subtotal: firstProduct.price,
+      shippingFee: 25000,
+      discount: 0,
+      total: refundedTotal,
+      status: "COMPLETED",
+      trackingNumber: "LOKAL-DEMO-REFUND",
+      shippedAt: refundedOrderDate,
+      createdAt: refundedOrderDate,
+      items: {
+        create: {
+          productId: firstProduct.id,
+          productNameId: firstProduct.nameId,
+          productNameEn: firstProduct.nameEn,
+          productImageUrl: firstProduct.images[0]?.url,
+          unitPrice: firstProduct.price,
+          quantity: 1,
+          total: firstProduct.price,
+        },
+      },
+      statusHistory: {
+        createMany: {
+          data: [
+            { toStatus: "WAITING_PAYMENT", changedById: buyer.id, note: "Historical refund demo created." },
+            { fromStatus: "WAITING_PAYMENT", toStatus: "PAID", changedById: buyer.id, note: "Historical mock payment." },
+            { fromStatus: "PAID", toStatus: "PROCESSING", changedById: sellerUser.id, note: "Historical order processed." },
+            { fromStatus: "PROCESSING", toStatus: "SHIPPED", changedById: sellerUser.id, note: "Historical mock shipment." },
+            { fromStatus: "SHIPPED", toStatus: "COMPLETED", changedById: buyer.id, note: "Historical order completed." },
+          ],
+        },
+      },
+      transaction: {
+        create: {
+          paymentMethod: "Mock bank transfer",
+          mockReference: "MOCK-DEMO-REFUNDED",
+          status: "REFUNDED",
+          amount: refundedTotal,
+          paidAt: refundedOrderDate,
+          createdAt: refundedOrderDate,
+        },
+      },
+      commission: {
+        create: {
+          ratePercent: 10,
+          amount: 0,
+          createdAt: refundedOrderDate,
+        },
+      },
+      refundRequests: {
+        create: {
+          buyerId: buyer.id,
+          reason: "Simulasi refund lama untuk memperlihatkan laporan semua waktu.",
+          status: "RESOLVED",
+          adminNote: "Refund mock historis selesai.",
+          reviewedById: admin.id,
+          reviewedAt: refundedOrderDate,
+          createdAt: refundedOrderDate,
         },
       },
     },

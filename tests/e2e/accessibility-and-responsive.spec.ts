@@ -15,6 +15,8 @@ test("public and role dashboards have no serious accessibility violations", asyn
   await login(page, "seller@example.com");
   await page.goto("/id/seller/dashboard");
   await expectNoSeriousA11yViolations(page);
+  await page.goto("/id/seller/profile");
+  await expectNoSeriousA11yViolations(page);
 
   await login(page, "admin@example.com");
   await page.goto("/id/admin/dashboard");
@@ -41,12 +43,22 @@ test("key pages do not overflow the document at presentation viewports", async (
 
   await page.setViewportSize(viewports[0]);
   await login(page, "seller@example.com");
-  await page.goto("/id/seller/orders");
+  await page.goto("/id/seller/reports?range=all&status=ALL");
   await waitForHydration(page);
   await expect(page.getByRole("navigation", { name: "Navigasi seller" })).toBeVisible();
+  const sellerDimensions = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+  expect(sellerDimensions.scrollWidth).toBeLessThanOrEqual(sellerDimensions.clientWidth);
 
   await login(page, "admin@example.com");
-  await page.goto("/id/admin/refunds");
+  await page.goto("/id/admin/dashboard?range=all&status=ALL");
   await waitForHydration(page);
   await expect(page.getByRole("navigation", { name: "Navigasi admin" })).toBeVisible();
+  const adminDimensions = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+  }));
+  expect(adminDimensions.scrollWidth).toBeLessThanOrEqual(adminDimensions.clientWidth);
 });

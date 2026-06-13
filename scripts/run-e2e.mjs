@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import fs from "node:fs";
 import net from "node:net";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -57,6 +58,10 @@ async function main() {
   }
 
   await run(process.execPath, [path.join(projectRoot, "scripts", "reset-test-db.mjs")], process.env);
+  fs.rmSync(path.join(projectRoot, ".next", "dev"), {
+    recursive: true,
+    force: true,
+  });
 
   const appUrl = `http://${host}:${port}`;
   const env = {

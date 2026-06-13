@@ -94,5 +94,14 @@
     "commission": "Commission",
     "users": "Users",
     "sellers": "Sellers"
+  },
+  "analytics": {
+    "grossSales": "Mock Gross Sales",
+    "netRevenue": "Mock Net Revenue",
+    "refunds": "Mock Refunds",
+    "salesTrend": "Sales Trend",
+    "orderStatus": "Order Status Distribution",
+    "filteredOrders": "Filtered Orders",
+    "activeProducts": "Active Products"
   }
 }

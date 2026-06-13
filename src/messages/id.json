@@ -94,5 +94,14 @@
     "commission": "Komisi",
     "users": "Pengguna",
     "sellers": "Seller"
+  },
+  "analytics": {
+    "grossSales": "Penjualan Bruto Mock",
+    "netRevenue": "Pendapatan Bersih Mock",
+    "refunds": "Refund Mock",
+    "salesTrend": "Tren Penjualan",
+    "orderStatus": "Distribusi Status Pesanan",
+    "filteredOrders": "Pesanan dalam Filter",
+    "activeProducts": "Produk Aktif"
   }
 }

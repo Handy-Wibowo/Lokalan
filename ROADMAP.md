@@ -17,7 +17,7 @@ Lokalan is an academic, local-first prototype. The roadmap prioritizes demonstra
 - Mock complaint/refund request and admin decision flow. Done.
 - Mock shipping status and tracking reference. Done.
 - Demonstration refund impact on transactions and commissions. Done.
-- Seller profile editing and dashboard filters.
+- Seller profile editing and dashboard filters. Done in Milestone 4.
 
 ## Milestone 3 - Collaboration And Presentation
 
@@ -27,6 +27,15 @@ Lokalan is an academic, local-first prototype. The roadmap prioritizes demonstra
 - Bilingual loading, not-found, error, empty, and pending-submit states. Done.
 - Automated Playwright smoke tests for buyer, seller, admin, `/id`, and `/en`. Done.
 - Repeatable database reset and presentation scenario. Done.
+
+## Milestone 4 - Seller Profile And Demo Analytics
+
+- Bilingual seller profile editing with local logo paths. Done.
+- Profile changes retain the public slug and require admin reverification. Done.
+- Seller/admin filters for 7 days, 30 days, all time, and order status. Done.
+- Accessible mock sales, commission, net revenue, refund, trend, and status views. Done.
+- Deterministic seeded orders across reporting periods. Done.
+- Authenticated language switching that preserves query, hostname, port, and session. Done.
 
 ## Out Of Academic Scope
 

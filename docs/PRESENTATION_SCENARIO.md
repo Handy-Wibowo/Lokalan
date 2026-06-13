@@ -14,7 +14,7 @@ Gunakan password `Password123!` untuk seluruh akun demo.
 1. Jalankan `npm ci` jika dependency baru saja diperbarui.
 2. Jalankan `npm run db:reset` untuk mengembalikan skenario seed.
 3. Jalankan `npm run verify`.
-4. Jalankan `npm run test:e2e` dan pastikan tujuh test lulus.
+4. Jalankan `npm run test:e2e` dan pastikan sembilan test lulus.
 5. Jalankan `npm run dev`, lalu catat apakah URL menggunakan port `3010` atau fallback `3001`.
 6. Uji login buyer, seller, dan admin.
 7. Uji switch `ID / EN` pada halaman produk.
@@ -50,13 +50,25 @@ Gunakan password `Password123!` untuk seluruh akun demo.
 ## 4. Alur Seller
 
 1. Logout, lalu login sebagai `seller@example.com`.
-2. Buka Seller → Pesanan.
-3. Gunakan pesanan baru dari checkout jika ingin mendemonstrasikan transisi:
+2. Buka Seller → Profil, ubah nama toko atau deskripsi, lalu simpan.
+3. Tunjukkan bahwa slug publik tetap sama dan badge menjadi `PENDING` sampai admin menyetujui ulang.
+4. Buka Seller → Laporan dan bandingkan filter 7 hari, 30 hari, serta semua waktu.
+5. Gunakan filter status untuk menunjukkan bahwa transaksi `REFUNDED` tidak masuk penjualan bruto.
+6. Buka Seller → Pesanan.
+7. Gunakan pesanan baru dari checkout jika ingin mendemonstrasikan transisi:
    `PAID` → `PROCESSING` → `SHIPPED` → `COMPLETED`.
-4. Saat memilih `SHIPPED`, masukkan nomor resi mock minimal 6 karakter.
-5. Buka Seller → Ulasan dan tunjukkan bahwa hanya ulasan approved yang terlihat.
+8. Saat memilih `SHIPPED`, masukkan nomor resi mock minimal 6 karakter.
+9. Buka Seller → Ulasan dan tunjukkan bahwa hanya ulasan approved yang terlihat.
 
-## 5. Penutup
+## 5. Analitik Admin
+
+1. Login kembali sebagai `admin@example.com`.
+2. Buka Admin → Sellers dan setujui ulang profil seller yang baru diedit.
+3. Buka Admin → Dashboard atau Laporan.
+4. Tunjukkan GMV mock, komisi, pendapatan bersih, refund, tren penjualan, dan distribusi status.
+5. Ganti ke English dan tunjukkan bahwa filter serta sesi login tetap dipertahankan.
+
+## 6. Penutup
 
 Sampaikan bahwa Lokalan membuktikan konsep bisnis marketplace kerajinan lokal melalui:
 

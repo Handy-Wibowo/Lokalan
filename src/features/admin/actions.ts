@@ -50,7 +50,7 @@ export async function verifySeller(formData: FormData) {
   const sellerId = String(formData.get("sellerId"));
   const status = String(formData.get("status")) as VerificationStatus;
 
-  await prisma.seller.update({
+  const seller = await prisma.seller.update({
     where: { id: sellerId },
     data: {
       verificationStatus: status,
@@ -64,7 +64,11 @@ export async function verifySeller(formData: FormData) {
       },
     },
   });
-  revalidatePath(`/${locale}/admin/sellers`);
+  for (const currentLocale of ["id", "en"] as const) {
+    revalidatePath(`/${currentLocale}/admin/sellers`);
+    revalidatePath(`/${currentLocale}/seller/profile`);
+    revalidatePath(`/${currentLocale}/artisans/${seller.slug}`);
+  }
 }
 
 const categorySchema = z.object({
