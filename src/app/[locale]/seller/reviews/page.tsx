@@ -10,7 +10,10 @@ export default async function SellerReviewsPage({ params }: { params: Promise<{ 
   const user = await requireUser(locale, ["SELLER"]);
   const seller = await prisma.seller.findUnique({ where: { userId: user.id } });
   const reviews = await prisma.review.findMany({
-    where: { product: { sellerId: seller?.id } },
+    where: {
+      moderationStatus: "APPROVED",
+      product: { sellerId: seller?.id },
+    },
     include: { buyer: true, product: true },
     orderBy: { createdAt: "desc" },
   });

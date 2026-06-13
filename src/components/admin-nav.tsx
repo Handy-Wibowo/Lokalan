@@ -11,6 +11,7 @@ export function AdminNav({ locale }: { locale: Locale }) {
     ["/admin/categories", locale === "id" ? "Kategori" : "Categories"],
     ["/admin/orders", locale === "id" ? "Pesanan" : "Orders"],
     ["/admin/reviews", locale === "id" ? "Ulasan" : "Reviews"],
+    ["/admin/refunds", locale === "id" ? "Refund" : "Refunds"],
     ["/admin/commissions", locale === "id" ? "Komisi" : "Commissions"],
     ["/admin/reports", locale === "id" ? "Laporan" : "Reports"],
   ];

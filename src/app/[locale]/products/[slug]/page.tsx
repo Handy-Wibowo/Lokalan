@@ -21,7 +21,12 @@ export default async function ProductDetailPage({
       category: true,
       seller: true,
       images: { orderBy: { sortOrder: "asc" } },
-      reviews: { include: { buyer: true }, orderBy: { createdAt: "desc" }, take: 6 },
+      reviews: {
+        where: { moderationStatus: "APPROVED" },
+        include: { buyer: true },
+        orderBy: { createdAt: "desc" },
+        take: 6,
+      },
     },
   });
 

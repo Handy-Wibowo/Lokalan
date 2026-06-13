@@ -66,6 +66,7 @@ model User {
   orders                   Order[]               @relation("BuyerOrders")
   reviews                  Review[]
   refundRequests           RefundRequest[]
+  refundReviews            RefundRequest[]       @relation("RefundReviewedBy")
   statusChanges            OrderStatusHistory[]  @relation("StatusChangedBy")
   sellerVerificationReads  SellerVerification[]  @relation("SellerVerificationReviewer")
   productVerificationReads ProductVerification[] @relation("ProductVerificationReviewer")
@@ -204,6 +205,8 @@ model Order {
   discount        Int                  @default(0)
   total           Int
   status          OrderStatus          @default(WAITING_PAYMENT)
+  trackingNumber  String?
+  shippedAt       DateTime?
   items           OrderItem[]
   statusHistory   OrderStatusHistory[]
   transaction     Transaction?
@@ -281,7 +284,7 @@ model Review {
   buyer            User         @relation(fields: [buyerId], references: [id])
   rating           Int
   comment          String
-  moderationStatus ReviewStatus @default(APPROVED)
+  moderationStatus ReviewStatus @default(PENDING)
   createdAt        DateTime     @default(now())
   updatedAt        DateTime     @updatedAt
 }
@@ -299,15 +302,19 @@ model ProductVerification {
 }
 
 model RefundRequest {
-  id        String       @id @default(cuid())
-  orderId   String
-  order     Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  buyerId   String
-  buyer     User         @relation(fields: [buyerId], references: [id])
-  reason    String
-  status    RefundStatus @default(OPEN)
-  createdAt DateTime     @default(now())
-  updatedAt DateTime     @updatedAt
+  id           String       @id @default(cuid())
+  orderId      String       @unique
+  order        Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  buyerId      String
+  buyer        User         @relation(fields: [buyerId], references: [id])
+  reason       String
+  status       RefundStatus @default(OPEN)
+  adminNote    String?
+  reviewedById String?
+  reviewedBy   User?        @relation("RefundReviewedBy", fields: [reviewedById], references: [id])
+  reviewedAt   DateTime?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
 }
 
 model BlogPost {

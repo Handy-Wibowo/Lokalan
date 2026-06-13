@@ -71,6 +71,18 @@
     "voucher": "Voucher/Promo",
     "placeOrder": "Create Mock Order"
   },
+  "postPurchase": {
+    "tracking": "Mock Tracking Number",
+    "writeReview": "Write a Review",
+    "reviewComment": "Tell us about your experience with this product.",
+    "submitReview": "Submit Review",
+    "reviewPending": "The review becomes public after admin approval.",
+    "refundTitle": "Complaint / Mock Refund",
+    "refundReason": "Describe the reason for your request.",
+    "submitRefund": "Submit Mock Refund",
+    "refundNotice": "This request is a simulation and does not return real money.",
+    "adminNote": "Admin Note"
+  },
   "dashboard": {
     "sellerTitle": "Seller Dashboard",
     "adminTitle": "Admin Dashboard",

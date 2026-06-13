@@ -12,11 +12,11 @@ Lokalan is an academic, local-first prototype. The roadmap prioritizes demonstra
 
 ## Milestone 2 - Business Simulation
 
-- Buyer review submission after completed orders.
-- Review moderation actions.
-- Mock complaint/refund request and admin decision flow.
-- Mock shipping status and tracking reference.
-- Demonstration commission and report improvements.
+- Buyer review submission after completed orders. Done.
+- Review moderation actions and approved-only public display. Done.
+- Mock complaint/refund request and admin decision flow. Done.
+- Mock shipping status and tracking reference. Done.
+- Demonstration refund impact on transactions and commissions. Done.
 - Seller profile editing and dashboard filters.
 
 ## Milestone 3 - Collaboration And Presentation
@@ -25,7 +25,7 @@ Lokalan is an academic, local-first prototype. The roadmap prioritizes demonstra
 - Responsive and accessibility checks.
 - Loading, empty, validation, and error-state improvements.
 - Automated smoke tests for the main buyer, seller, admin, `/id`, and `/en` flows.
-- Repeatable database reset and presentation scenario.
+- Repeatable database reset and presentation scenario. Done.
 
 ## Out Of Academic Scope
 

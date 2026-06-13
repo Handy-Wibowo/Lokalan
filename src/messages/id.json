@@ -71,6 +71,18 @@
     "voucher": "Voucher/Promo",
     "placeOrder": "Buat Pesanan Mock"
   },
+  "postPurchase": {
+    "tracking": "Nomor Resi Mock",
+    "writeReview": "Tulis Ulasan",
+    "reviewComment": "Ceritakan pengalaman Anda dengan produk ini.",
+    "submitReview": "Kirim Ulasan",
+    "reviewPending": "Ulasan akan tampil setelah disetujui admin.",
+    "refundTitle": "Keluhan / Refund Mock",
+    "refundReason": "Jelaskan alasan pengajuan secara lengkap.",
+    "submitRefund": "Ajukan Refund Mock",
+    "refundNotice": "Pengajuan ini hanya simulasi dan tidak mengembalikan uang nyata.",
+    "adminNote": "Catatan Admin"
+  },
   "dashboard": {
     "sellerTitle": "Dashboard Seller",
     "adminTitle": "Dashboard Admin",

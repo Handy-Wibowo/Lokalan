@@ -2,18 +2,13 @@
 
 ## High Priority
 
-- Add buyer review submission after order completion.
-- Add full review moderation actions.
-- Add mock complaint/refund screens and admin handling.
-- Add the presentation scenario and clean-clone checklist.
+- Improve responsive behavior, accessibility, and empty/error/loading states.
+- Add automated e2e smoke tests.
 
 ## Medium Priority
 
-- Add automated e2e smoke tests.
 - Add seller profile edit form.
 - Add richer dashboard charts and report filters.
-- Improve responsive behavior, accessibility, and empty/error/loading states.
-- Add mock tracking references to the order demonstration.
 
 ## Low Priority
 

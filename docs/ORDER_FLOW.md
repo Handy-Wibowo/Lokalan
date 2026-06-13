@@ -24,11 +24,29 @@ These records demonstrate marketplace business logic only. They do not contact a
 
 ## Seller Flow
 
-Seller views incoming orders and can update status. Each update writes `OrderStatusHistory`.
+Seller views incoming orders and follows these transitions:
+
+- `PAID` to `PROCESSING` or `CANCELLED`
+- `PROCESSING` to `SHIPPED` or `CANCELLED`
+- `SHIPPED` to `COMPLETED`
+
+Changing to `SHIPPED` requires a 6-40 character mock tracking number and records `shippedAt`. Each update writes `OrderStatusHistory`.
 
 ## Review Flow
 
-Seed data includes a completed-order review. Buyer review submission after completion is planned for a later milestone.
+- A buyer can submit one review per order item only when the order is `COMPLETED`.
+- Rating is 1-5 and the comment is 10-500 characters.
+- New reviews are `PENDING`.
+- Admin changes the status to `APPROVED` or `REJECTED`.
+- Only approved reviews appear publicly and contribute to `Product.averageRating`.
+
+## Mock Refund Flow
+
+- A buyer can submit one request per order with status `PAID`, `PROCESSING`, `SHIPPED`, or `COMPLETED`.
+- The reason is 20-1000 characters.
+- Admin moves the request through `REVIEWING`, `RESOLVED`, or `REJECTED`.
+- Resolving a request changes the mock transaction to `REFUNDED` and the stored commission amount to `0`.
+- No bank, gateway, courier, or real money is involved.
 
 ## Academic Boundary
 

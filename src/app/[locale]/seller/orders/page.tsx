@@ -7,7 +7,11 @@ import { getDictionary, getLocaleFromParams, withLocale } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 
-const statuses = ["PAID", "PROCESSING", "SHIPPED", "COMPLETED", "CANCELLED"];
+const nextStatuses = {
+  PAID: ["PROCESSING", "CANCELLED"],
+  PROCESSING: ["SHIPPED", "CANCELLED"],
+  SHIPPED: ["COMPLETED"],
+} as const;
 
 export default async function SellerOrdersPage({ params }: { params: Promise<{ locale: string }> }) {
   const locale = await getLocaleFromParams(params);
@@ -39,15 +43,29 @@ export default async function SellerOrdersPage({ params }: { params: Promise<{ l
                     #{order.id.slice(-8)} · {order.buyer.name}
                   </Link>
                   <p className="mt-1 text-sm text-stone-600">{order.items.length} item · {formatCurrency(order.total)}</p>
+                  {order.trackingNumber ? (
+                    <p className="mt-1 text-sm font-semibold text-emerald-800">
+                      {locale === "id" ? "Resi mock" : "Mock tracking"}: {order.trackingNumber}
+                    </p>
+                  ) : null}
                 </div>
-                <form action={updateSellerOrderStatus} className="flex flex-wrap gap-2">
+                {nextStatuses[order.status as keyof typeof nextStatuses]?.length ? <form action={updateSellerOrderStatus} className="flex flex-wrap gap-2">
                   <input type="hidden" name="locale" value={locale} />
                   <input type="hidden" name="orderId" value={order.id} />
-                  <select className="form-select w-44" name="status" defaultValue={order.status}>
-                    {statuses.map((status) => <option key={status} value={status}>{status}</option>)}
+                  <select className="form-select w-44" name="status">
+                    {nextStatuses[order.status as keyof typeof nextStatuses].map((status) => <option key={status} value={status}>{status}</option>)}
                   </select>
+                  {order.status === "PROCESSING" ? (
+                    <input
+                      className="form-input w-52"
+                      name="trackingNumber"
+                      minLength={6}
+                      maxLength={40}
+                      placeholder={locale === "id" ? "Resi jika dikirim" : "Tracking when shipped"}
+                    />
+                  ) : null}
                   <button className="btn-secondary" type="submit">{dict.common.save}</button>
-                </form>
+                </form> : null}
               </div>
             </Card>
           ))}

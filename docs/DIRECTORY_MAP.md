@@ -15,5 +15,6 @@
 - `public/assets`: generated demo bitmap assets.
 - `docs`: implementation and product documentation.
 - `docs/INSTALLATION_GUIDE.md`: beginner Windows setup, run, update, reset, and troubleshooting guide.
+- `docs/PRESENTATION_SCENARIO.md`: repeatable buyer, seller, and admin demonstration sequence.
 - `scripts/reset-db.js`: local SQLite reset helper.
 - `scripts/run-next.js`: selects port `3010` or fallback `3001` and starts Next.js.

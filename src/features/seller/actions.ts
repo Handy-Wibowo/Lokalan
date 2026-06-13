@@ -140,25 +140,47 @@ export async function updateSellerOrderStatus(formData: FormData) {
   const locale = String(formData.get("locale")) === "en" ? "en" : "id";
   const orderId = String(formData.get("orderId"));
   const status = String(formData.get("status")) as OrderStatus;
+  const trackingNumber = String(formData.get("trackingNumber") ?? "").trim();
   const { user, seller } = await requireSeller(locale);
   const order = await prisma.order.findFirst({ where: { id: orderId, sellerId: seller.id } });
   if (!order) redirect(`/${locale}/seller/orders`);
+
+  const transitions: Partial<Record<OrderStatus, OrderStatus[]>> = {
+    PAID: ["PROCESSING", "CANCELLED"],
+    PROCESSING: ["SHIPPED", "CANCELLED"],
+    SHIPPED: ["COMPLETED"],
+  };
+  if (!transitions[order.status]?.includes(status)) {
+    revalidatePath(`/${locale}/seller/orders/${order.id}`);
+    return;
+  }
+  if (status === "SHIPPED" && (trackingNumber.length < 6 || trackingNumber.length > 40)) {
+    revalidatePath(`/${locale}/seller/orders/${order.id}`);
+    return;
+  }
 
   // Status history keeps order tracking auditable for buyer, seller, and admin views.
   await prisma.order.update({
     where: { id: order.id },
     data: {
       status,
+      trackingNumber: status === "SHIPPED" ? trackingNumber : order.trackingNumber,
+      shippedAt: status === "SHIPPED" ? new Date() : order.shippedAt,
       statusHistory: {
         create: {
           fromStatus: order.status,
           toStatus: status,
           changedById: user.id,
-          note: "Seller updated order status.",
+          note:
+            status === "SHIPPED"
+              ? `Mock shipment created with tracking ${trackingNumber}.`
+              : "Seller updated order status.",
         },
       },
     },
   });
   revalidatePath(`/${locale}/seller/orders`);
+  revalidatePath(`/${locale}/seller/orders/${order.id}`);
   revalidatePath(`/${locale}/orders/${order.id}`);
+  revalidatePath(`/${locale}/admin/orders`);
 }

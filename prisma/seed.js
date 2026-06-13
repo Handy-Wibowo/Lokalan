@@ -339,7 +339,7 @@ async function main() {
         isVerifiedProduct: true,
         isHandmade: true,
         isLocalProduct: true,
-        averageRating: item.rating,
+        averageRating: 0,
         images: {
           create: {
             url: asset(item.image),
@@ -405,6 +405,8 @@ async function main() {
       discount: 10000,
       total: firstProduct.price + 25000 - 10000,
       status: "COMPLETED",
+      trackingNumber: "LOKAL-DEMO-0001",
+      shippedAt: new Date(),
       items: {
         create: {
           productId: firstProduct.id,
@@ -456,6 +458,126 @@ async function main() {
       comment:
         "Kainnya indah dan cerita budayanya membantu saya memahami motifnya.",
       moderationStatus: "APPROVED",
+    },
+  });
+
+  await prisma.product.update({
+    where: { id: firstProduct.id },
+    data: { averageRating: 5 },
+  });
+
+  const reviewProduct = createdProducts[3];
+  await prisma.order.create({
+    data: {
+      buyerId: buyer.id,
+      sellerId: sellers[0].id,
+      shippingName: "Maya Buyer",
+      shippingPhone: "+628123456789",
+      shippingAddress: "Jl. Demo Nusantara No. 1",
+      shippingCity: "Jakarta",
+      shippingCountry: "Indonesia",
+      shippingOption: "Mock express shipping",
+      subtotal: reviewProduct.price,
+      shippingFee: 45000,
+      discount: 0,
+      total: reviewProduct.price + 45000,
+      status: "COMPLETED",
+      trackingNumber: "LOKAL-DEMO-0002",
+      shippedAt: new Date(),
+      items: {
+        create: {
+          productId: reviewProduct.id,
+          productNameId: reviewProduct.nameId,
+          productNameEn: reviewProduct.nameEn,
+          productImageUrl: reviewProduct.images[0]?.url,
+          unitPrice: reviewProduct.price,
+          quantity: 1,
+          total: reviewProduct.price,
+        },
+      },
+      statusHistory: {
+        createMany: {
+          data: [
+            { toStatus: "WAITING_PAYMENT", changedById: buyer.id, note: "Review demo order created." },
+            { fromStatus: "WAITING_PAYMENT", toStatus: "PAID", changedById: buyer.id, note: "Mock payment paid instantly." },
+            { fromStatus: "PAID", toStatus: "PROCESSING", changedById: sellerUser.id, note: "Seller processed review demo order." },
+            { fromStatus: "PROCESSING", toStatus: "SHIPPED", changedById: sellerUser.id, note: "Mock shipment LOKAL-DEMO-0002 created." },
+            { fromStatus: "SHIPPED", toStatus: "COMPLETED", changedById: buyer.id, note: "Order completed and ready for review." },
+          ],
+        },
+      },
+      transaction: {
+        create: {
+          paymentMethod: "Mock e-wallet",
+          mockReference: "MOCK-DEMO-0002",
+          status: "PAID",
+          amount: reviewProduct.price + 45000,
+          paidAt: new Date(),
+        },
+      },
+      commission: {
+        create: {
+          ratePercent: 10,
+          amount: Math.round((reviewProduct.price + 45000) * 0.1),
+        },
+      },
+    },
+  });
+
+  const refundProduct = createdProducts[4];
+  await prisma.order.create({
+    data: {
+      buyerId: buyer.id,
+      sellerId: sellers[0].id,
+      shippingName: "Maya Buyer",
+      shippingPhone: "+628123456789",
+      shippingAddress: "Jl. Demo Nusantara No. 1",
+      shippingCity: "Jakarta",
+      shippingCountry: "Indonesia",
+      shippingOption: "Mock regular shipping",
+      subtotal: refundProduct.price,
+      shippingFee: 25000,
+      discount: 0,
+      total: refundProduct.price + 25000,
+      status: "SHIPPED",
+      trackingNumber: "LOKAL-DEMO-0003",
+      shippedAt: new Date(),
+      items: {
+        create: {
+          productId: refundProduct.id,
+          productNameId: refundProduct.nameId,
+          productNameEn: refundProduct.nameEn,
+          productImageUrl: refundProduct.images[0]?.url,
+          unitPrice: refundProduct.price,
+          quantity: 1,
+          total: refundProduct.price,
+        },
+      },
+      statusHistory: {
+        createMany: {
+          data: [
+            { toStatus: "WAITING_PAYMENT", changedById: buyer.id, note: "Refund demo order created." },
+            { fromStatus: "WAITING_PAYMENT", toStatus: "PAID", changedById: buyer.id, note: "Mock payment paid instantly." },
+            { fromStatus: "PAID", toStatus: "PROCESSING", changedById: sellerUser.id, note: "Seller processed refund demo order." },
+            { fromStatus: "PROCESSING", toStatus: "SHIPPED", changedById: sellerUser.id, note: "Mock shipment LOKAL-DEMO-0003 created." },
+          ],
+        },
+      },
+      transaction: {
+        create: {
+          paymentMethod: "Mock bank transfer",
+          mockReference: "MOCK-DEMO-0003",
+          status: "PAID",
+          amount: refundProduct.price + 25000,
+          paidAt: new Date(),
+        },
+      },
+      commission: {
+        create: {
+          ratePercent: 10,
+          amount: Math.round((refundProduct.price + 25000) * 0.1),
+        },
+      },
     },
   });
 

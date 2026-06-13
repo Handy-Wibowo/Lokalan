@@ -16,7 +16,11 @@ Product edits by sellers reset verification to pending.
 
 ## Review Moderation
 
-Admin can view reviews at `/admin/reviews`. Local moderation actions are planned for the business-simulation milestone.
+Admin can approve or reject reviews at `/admin/reviews`. Only approved reviews are public, and each decision recalculates the product average rating.
+
+## Mock Refund Handling
+
+Admin opens `/admin/refunds`, reviews the buyer reason, writes an optional note, and chooses `REVIEWING`, `RESOLVED`, or `REJECTED`. A resolved request marks the local transaction as refunded and sets the demonstration commission to zero.
 
 ## Commission Management
 

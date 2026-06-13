@@ -8,6 +8,10 @@
 - Replaced production integration plans with permanent mock/local service boundaries.
 - Added beginner collaboration and installation documentation.
 - Added Node/npm version requirements and a tracked safe `.env.example`.
+- Added buyer review submission, admin review moderation, and approved-only public reviews.
+- Added constrained seller order transitions and mock tracking numbers.
+- Added buyer complaint/refund requests and admin mock refund decisions.
+- Added seeded post-purchase scenarios and a repeatable presentation guide.
 
 ## 2026-06-12
 

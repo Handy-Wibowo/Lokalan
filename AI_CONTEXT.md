@@ -17,9 +17,9 @@ Build and maintain a bilingual academic marketplace prototype for the Pengembang
 
 ## User Roles
 
-- `BUYER`: cart, checkout, orders, invoices.
-- `SELLER`: own dashboard, products, orders, reviews, reports.
-- `ADMIN`: marketplace management, verification, categories, commissions, reports.
+- `BUYER`: cart, checkout, orders, invoices, reviews, mock refund requests.
+- `SELLER`: own dashboard, products, orders, tracking, reviews, reports.
+- `ADMIN`: marketplace management, verification, review moderation, mock refunds, categories, commissions, reports.
 
 ## Important Rules For AI Assistants
 
@@ -40,4 +40,5 @@ Build and maintain a bilingual academic marketplace prototype for the Pengembang
 - Language switcher preserving the current page.
 - Seller product CRUD and admin product verification.
 - Buyer cart, mock checkout, order creation, status history, transaction, and commission records.
+- Post-purchase review moderation, mock tracking, and mock refund handling.
 - Clean installation through `npm ci`, `.env.example`, and `npm run db:reset`.

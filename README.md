@@ -11,9 +11,9 @@ Lokalan is designed for local demonstration and coursework evaluation, not for p
 ## Main MVP Features
 
 - Public homepage, product catalog, product filters, product detail, artisan profile, category pages, articles placeholder, privacy, and terms.
-- Buyer registration/login, cart, mock checkout, mock payment, order history, order tracking, and invoice page.
-- Seller registration/login, seller dashboard, profile page, product CRUD with bilingual public fields, incoming orders, status updates, reviews, and simple report.
-- Admin login, dashboard, user/seller/product/category/order/review/commission/report pages, seller verification, product verification, and badge assignment.
+- Buyer registration/login, cart, mock checkout/payment, order tracking, invoice, moderated reviews, and mock complaint/refund requests.
+- Seller registration/login, seller dashboard, profile page, product CRUD with bilingual public fields, constrained order status updates, mock tracking, reviews, and simple report.
+- Admin login, dashboard, user/seller/product/category/order/review/refund/commission/report pages, verification, review moderation, and mock refund decisions.
 - Role-based access control with password hashing.
 
 ## User Roles

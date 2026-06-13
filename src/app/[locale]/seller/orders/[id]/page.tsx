@@ -45,6 +45,11 @@ export default async function SellerOrderDetailPage({
           <p>{order.buyer.name}</p>
           <p>{order.shippingPhone}</p>
           <p>{order.shippingAddress}, {order.shippingCity}</p>
+          {order.trackingNumber ? (
+            <p className="mt-3 font-bold text-emerald-800">
+              {locale === "id" ? "Resi mock" : "Mock tracking"}: {order.trackingNumber}
+            </p>
+          ) : null}
           <p className="mt-4 text-lg font-black text-emerald-800">{formatCurrency(order.total)}</p>
           <h2 className="mt-5 font-black text-stone-950">History</h2>
           {order.statusHistory.map((history) => (
