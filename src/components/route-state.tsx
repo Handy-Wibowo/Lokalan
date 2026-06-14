@@ -17,7 +17,7 @@ export function RouteLoadingState() {
         </p>
         <div className="mt-5 grid gap-4 md:grid-cols-3" aria-hidden="true">
           {[0, 1, 2].map((item) => (
-            <div key={item} className="h-36 animate-pulse rounded-lg bg-stone-200" />
+            <div key={item} className="h-36 animate-pulse rounded-xl bg-stone-200" />
           ))}
         </div>
       </div>
@@ -29,7 +29,7 @@ export function RouteErrorState({ retry }: { retry: () => void }) {
   const locale = useRouteLocale();
   return (
     <main id="main-content" className="mx-auto min-h-[55vh] w-full max-w-3xl px-4 py-16 text-center">
-      <h1 className="text-2xl font-black text-stone-950">
+      <h1 className="text-2xl font-extrabold text-stone-950">
         {locale === "id" ? "Halaman tidak dapat dimuat" : "The page could not be loaded"}
       </h1>
       <p className="mt-3 text-stone-600">
@@ -48,8 +48,8 @@ export function RouteNotFoundState() {
   const locale = useRouteLocale();
   return (
     <main id="main-content" className="mx-auto min-h-[55vh] w-full max-w-3xl px-4 py-16 text-center">
-      <p className="text-sm font-black text-emerald-800">404</p>
-      <h1 className="mt-2 text-2xl font-black text-stone-950">
+      <p className="text-sm font-extrabold text-emerald-800">404</p>
+      <h1 className="mt-2 text-2xl font-extrabold text-stone-950">
         {locale === "id" ? "Halaman tidak ditemukan" : "Page not found"}
       </h1>
       <p className="mt-3 text-stone-600">

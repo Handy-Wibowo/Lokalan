@@ -62,12 +62,12 @@ export default async function ProductDetailPage({
   const image = product.images[0]?.url ?? defaultProductImage;
 
   return (
-    <PageShell>
-      <div className="grid gap-8 lg:grid-cols-[1.1fr_.9fr]">
-        <div className="relative aspect-[4/3] w-full">
-          <Image src={image} alt={name} fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="rounded-lg object-cover shadow-sm" />
+    <PageShell className="space-y-12">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(22rem,.8fr)] lg:gap-12">
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-100">
+          <Image src={image} alt={name} fill priority sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
         </div>
-        <div className="space-y-5">
+        <div className="space-y-6 lg:sticky lg:top-24 lg:h-fit">
           <div className="flex flex-wrap gap-2">
             <VerificationBadge status={product.verificationStatus} />
             {product.isHandmade ? <Badge tone="amber">Handmade</Badge> : null}
@@ -75,62 +75,71 @@ export default async function ProductDetailPage({
           </div>
           <div>
             <p className="text-sm font-bold text-emerald-800">
-              {localize(locale, product.category, "name")} · {product.originRegion}
+              {localize(locale, product.category, "name")} - {product.originRegion}
             </p>
-            <h1 className="mt-2 text-3xl font-black tracking-tight text-stone-950 md:text-4xl">
+            <h1 className="mt-2 text-3xl font-extrabold leading-tight text-stone-950 md:text-4xl">
               {name}
             </h1>
-            <p className="mt-3 text-2xl font-black text-emerald-800">
+            <p className="mt-3 text-2xl font-extrabold text-emerald-800">
               {formatCurrency(product.price)}
             </p>
           </div>
           <p className="leading-7 text-stone-700">{localize(locale, product, "description")}</p>
 
-          <div className="grid gap-3 rounded-lg border border-stone-200 bg-white p-4 text-sm sm:grid-cols-2">
-            <p><strong>{dict.common.material}:</strong> {localize(locale, product, "material")}</p>
-            <p><strong>{dict.common.size}:</strong> {product.size}</p>
-            <p><strong>{dict.common.stock}:</strong> {product.stock}</p>
-            <p><strong>{dict.common.rating}:</strong> ★ {product.averageRating.toFixed(1)}</p>
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-stone-200 py-5 text-sm">
+            <div>
+              <dt className="text-stone-500">{dict.common.material}</dt>
+              <dd className="mt-1 font-bold text-stone-950">{localize(locale, product, "material")}</dd>
+            </div>
+            <div>
+              <dt className="text-stone-500">{dict.common.size}</dt>
+              <dd className="mt-1 font-bold text-stone-950">{product.size}</dd>
+            </div>
+            <div>
+              <dt className="text-stone-500">{dict.common.stock}</dt>
+              <dd className="mt-1 font-bold text-stone-950">{product.stock}</dd>
+            </div>
+            <div>
+              <dt className="text-stone-500">{dict.common.rating}</dt>
+              <dd className="mt-1 font-bold text-stone-950">★ {product.averageRating.toFixed(1)}</dd>
+            </div>
+          </dl>
+
+          <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <form action={addToCart} className="flex flex-1 gap-2">
+                <input type="hidden" name="locale" value={locale} />
+                <input type="hidden" name="productId" value={product.id} />
+                <input
+                  className="form-input w-20"
+                  type="number"
+                  name="quantity"
+                  min="1"
+                  max={product.stock}
+                  defaultValue="1"
+                  aria-label={locale === "id" ? "Jumlah produk" : "Product quantity"}
+                />
+                <SubmitButton className="btn-primary flex-1" pendingLabel={dict.common.processing}>
+                  {dict.common.addToCart}
+                </SubmitButton>
+              </form>
+              <form action={addToCart}>
+                <input type="hidden" name="locale" value={locale} />
+                <input type="hidden" name="productId" value={product.id} />
+                <input type="hidden" name="quantity" value="1" />
+                <SubmitButton className="btn-secondary w-full" pendingLabel={dict.common.processing}>
+                  {dict.common.buyNow}
+                </SubmitButton>
+              </form>
+            </div>
           </div>
 
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <form action={addToCart} className="flex gap-2">
-              <input type="hidden" name="locale" value={locale} />
-              <input type="hidden" name="productId" value={product.id} />
-              <input
-                className="form-input w-20"
-                type="number"
-                name="quantity"
-                min="1"
-                max={product.stock}
-                defaultValue="1"
-                aria-label={locale === "id" ? "Jumlah produk" : "Product quantity"}
-              />
-              <SubmitButton className="btn-primary" pendingLabel={dict.common.processing}>
-                {dict.common.addToCart}
-              </SubmitButton>
-            </form>
-            <form action={addToCart}>
-              <input type="hidden" name="locale" value={locale} />
-              <input type="hidden" name="productId" value={product.id} />
-              <input type="hidden" name="quantity" value="1" />
-              <SubmitButton className="btn-secondary" pendingLabel={dict.common.processing}>
-                {dict.common.buyNow}
-              </SubmitButton>
-            </form>
-          </div>
-
-          <Card className="p-5">
-            <h2 className="font-black text-stone-950">{dict.common.story}</h2>
-            <p className="mt-2 leading-7 text-stone-700">{localize(locale, product, "culturalStory")}</p>
-          </Card>
-
-          <Card className="p-5">
-            <h2 className="font-black text-stone-950">
+          <div className="border-t border-stone-200 pt-5">
+            <h2 className="font-extrabold text-stone-950">
               {locale === "id" ? "Profil Seller" : "Seller Profile"}
             </h2>
             <p className="mt-2 font-semibold text-stone-700">
-              {product.seller.storeName} · {product.seller.artisanName}
+              {product.seller.storeName} - {product.seller.artisanName}
             </p>
             <p className="mt-1 text-sm text-stone-600">{product.seller.location}</p>
             <Link
@@ -139,17 +148,24 @@ export default async function ProductDetailPage({
             >
               {locale === "id" ? "Lihat profil perajin" : "View artisan profile"}
             </Link>
-          </Card>
+          </div>
         </div>
       </div>
 
-      <section className="mt-10">
-        <h2 className="mb-4 text-2xl font-black text-stone-950">{dict.common.reviews}</h2>
+      <section className="grid gap-6 border-y border-stone-200 py-10 lg:grid-cols-[minmax(12rem,.45fr)_minmax(0,1fr)] lg:gap-12">
+        <h2 className="text-2xl font-extrabold text-stone-950">{dict.common.story}</h2>
+        <p className="max-w-3xl text-base leading-8 text-stone-700">
+          {localize(locale, product, "culturalStory")}
+        </p>
+      </section>
+
+      <section>
+        <h2 className="mb-5 text-2xl font-extrabold text-stone-950">{dict.common.reviews}</h2>
         <div className="grid gap-4 md:grid-cols-2">
           {product.reviews.length ? (
             product.reviews.map((review) => (
               <Card key={review.id} className="p-5">
-                <p className="font-black text-amber-600">{"★".repeat(review.rating)}</p>
+                <p className="font-extrabold text-amber-600">{"★".repeat(review.rating)}</p>
                 <p className="mt-2 text-sm leading-6 text-stone-700">{review.comment}</p>
                 <p className="mt-3 text-xs font-bold text-stone-500">{review.buyer.name}</p>
               </Card>

@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { updateSellerOrderStatus } from "@/features/seller/actions";
-import { SellerNav } from "@/components/seller-nav";
+import { RoleShell } from "@/components/role-shell";
 import { SubmitButton } from "@/components/submit-button";
-import { Card, EmptyState, PageShell, SectionHeader, StatusBadge } from "@/components/ui";
+import { Card, EmptyState, SectionHeader, StatusBadge } from "@/components/ui";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { getDictionary, getLocaleFromParams, withLocale } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
@@ -27,8 +27,7 @@ export default async function SellerOrdersPage({ params }: { params: Promise<{ l
   });
 
   return (
-    <PageShell>
-      <SellerNav locale={locale} />
+    <RoleShell locale={locale} role="seller">
       <SectionHeader title={locale === "id" ? "Pesanan Masuk" : "Incoming Orders"} />
       {orders.length ? (
         <div className="space-y-4">
@@ -81,6 +80,6 @@ export default async function SellerOrdersPage({ params }: { params: Promise<{ l
       ) : (
         <EmptyState message={dict.common.empty} />
       )}
-    </PageShell>
+    </RoleShell>
   );
 }

@@ -1,6 +1,6 @@
 import { updateCommissionRate } from "@/features/admin/actions";
-import { AdminNav } from "@/components/admin-nav";
-import { Card, PageShell, SectionHeader, StatCard } from "@/components/ui";
+import { RoleShell } from "@/components/role-shell";
+import { Card, SectionHeader, StatCard } from "@/components/ui";
 import { formatCurrency } from "@/lib/format";
 import { getLocaleFromParams } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
@@ -14,8 +14,7 @@ export default async function AdminCommissionsPage({ params }: { params: Promise
     prisma.commission.aggregate({ _sum: { amount: true } }),
   ]);
   return (
-    <PageShell>
-      <AdminNav locale={locale} />
+    <RoleShell locale={locale} role="admin">
       <SectionHeader title={locale === "id" ? "Komisi Transaksi" : "Transaction Commission"} />
       <div className="grid gap-6 md:grid-cols-2">
         <StatCard label={locale === "id" ? "Total Komisi" : "Total Commission"} value={formatCurrency(commission._sum.amount ?? 0)} />
@@ -28,6 +27,6 @@ export default async function AdminCommissionsPage({ params }: { params: Promise
           </form>
         </Card>
       </div>
-    </PageShell>
+    </RoleShell>
   );
 }

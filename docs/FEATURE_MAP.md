@@ -10,6 +10,8 @@
 | Cultural articles | `/[locale]/articles`, `/[locale]/articles/[slug]` | article list/detail, `next/image` | blog_posts | Public | Done |
 | Bilingual public metadata | homepage, catalog, product, category, artisan, article routes | `localizedMetadata` | public content models | Public | Done |
 | Local role notifications | `/[locale]/notifications` | notification helper, header bell/count | existing orders/reviews/refunds/verifications | Buyer/Seller/Admin | Done |
+| Modern Nusantara frontend | all UI routes | `SiteHeader`, `RoleShell`, `CatalogFilters`, shared UI, semantic tokens | n/a | All | Done |
+| System light/dark theme | all UI routes | CSS `prefers-color-scheme`, semantic color tokens | n/a | All | Done |
 | Buyer auth | `/login`, `/register` | `LoginForm`, auth actions | users, carts | Buyer | Done |
 | Cart | `/cart` | cart actions | carts, cart_items | Buyer | Done |
 | Mock checkout | `/checkout` | checkout action | orders, order_items, transactions, commissions | Buyer | Done |
@@ -28,6 +30,6 @@
 | Review moderation actions | `/admin/reviews` | admin actions | reviews, products | Admin | Done |
 | Mock complaint/refund workflow | `/orders/[id]`, `/admin/refunds` | order/admin actions | refund_requests, transactions, commissions | Buyer/Admin | Done |
 | Mock shipping tracking | `/orders/[id]`, `/seller/orders`, `/admin/orders` | seller actions | orders, status history | Buyer/Seller/Admin | Done |
-| Presentation readiness | public and protected routes | Playwright, Axe, route states | isolated `prisma/test.db` | All | Done |
+| Presentation readiness | public and protected routes | Playwright, Axe light/dark checks, route states | isolated `prisma/test.db` | All | Done |
 | Real payment/logistics providers | n/a | intentionally replaced by mock flows | transactions/orders | All | Out of Academic Scope |
 | Cloud upload/email/SMS/chat providers | n/a | local or seeded placeholders only | n/a | All | Out of Academic Scope |

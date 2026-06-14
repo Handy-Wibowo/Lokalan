@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-06-14
+
+### Changed
+
+- Added `PRODUCT.md` and `DESIGN.md` as the product and Modern Nusantara visual-system references.
+- Replaced the previous visual foundation with semantic light/dark tokens and Plus Jakarta Sans.
+- Refined the Lokalan wordmark, public header, mobile menu, notification count, language switcher, and shared UI controls.
+- Reworked the homepage, catalog, product, artisan, category, article, cart, checkout, and order experiences with responsive editorial hierarchy.
+- Added task-focused seller/admin shells with desktop sidebars and mobile role navigation.
+- Standardized forms, buttons, badges, stats, loading, error, not-found, empty, and pending states.
+- Added reduced-motion handling, stronger focus visibility, responsive filter disclosure, and light/dark accessibility coverage.
+- Disabled streaming metadata so localized SEO tags remain visible to HTML-only crawlers and Lighthouse.
+- Stabilized the Playwright launcher by running each E2E specification with a fresh test database and Next.js server.
+- Verified typecheck, lint, production build, 12 E2E scenarios, Axe, and presentation viewport coverage.
+
 ## 2026-06-13
 
 ### Changed

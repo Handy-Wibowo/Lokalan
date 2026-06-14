@@ -53,8 +53,8 @@ export default async function CategoryPage({
       />
       {category.products.length ? (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {category.products.map((product) => (
-            <ProductCard key={product.id} product={product} locale={locale} />
+          {category.products.map((product, index) => (
+            <ProductCard key={product.id} product={product} locale={locale} priority={index === 0} />
           ))}
         </div>
       ) : (

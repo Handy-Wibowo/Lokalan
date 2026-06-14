@@ -1,5 +1,5 @@
-import { SellerNav } from "@/components/seller-nav";
-import { Card, EmptyState, PageShell, SectionHeader } from "@/components/ui";
+import { RoleShell } from "@/components/role-shell";
+import { Card, EmptyState, SectionHeader } from "@/components/ui";
 import { getDictionary, getLocaleFromParams, localize } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
@@ -18,8 +18,7 @@ export default async function SellerReviewsPage({ params }: { params: Promise<{ 
     orderBy: { createdAt: "desc" },
   });
   return (
-    <PageShell>
-      <SellerNav locale={locale} />
+    <RoleShell locale={locale} role="seller">
       <SectionHeader title={locale === "id" ? "Ulasan Produk" : "Product Reviews"} />
       {reviews.length ? (
         <div className="grid gap-4 md:grid-cols-2">
@@ -35,6 +34,6 @@ export default async function SellerReviewsPage({ params }: { params: Promise<{ 
       ) : (
         <EmptyState message={dict.common.empty} />
       )}
-    </PageShell>
+    </RoleShell>
   );
 }

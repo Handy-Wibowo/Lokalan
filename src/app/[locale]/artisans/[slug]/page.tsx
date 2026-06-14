@@ -76,8 +76,8 @@ export default async function ArtisanPage({
         title={locale === "id" ? "Produk dari seller ini" : "Products from this seller"}
       />
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {seller.products.map((product) => (
-          <ProductCard key={product.id} product={product} locale={locale} />
+        {seller.products.map((product, index) => (
+          <ProductCard key={product.id} product={product} locale={locale} priority={index === 0} />
         ))}
       </div>
     </PageShell>

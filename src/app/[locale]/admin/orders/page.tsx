@@ -1,5 +1,5 @@
-import { AdminNav } from "@/components/admin-nav";
-import { Card, PageShell, SectionHeader, StatusBadge } from "@/components/ui";
+import { RoleShell } from "@/components/role-shell";
+import { Card, SectionHeader, StatusBadge } from "@/components/ui";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { getLocaleFromParams } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
@@ -13,8 +13,7 @@ export default async function AdminOrdersPage({ params }: { params: Promise<{ lo
     orderBy: { createdAt: "desc" },
   });
   return (
-    <PageShell>
-      <AdminNav locale={locale} />
+    <RoleShell locale={locale} role="admin">
       <SectionHeader title={locale === "id" ? "Kelola Pesanan" : "Manage Orders"} />
       <div className="space-y-3">
         {orders.map((order) => (
@@ -40,6 +39,6 @@ export default async function AdminOrdersPage({ params }: { params: Promise<{ lo
           </Card>
         ))}
       </div>
-    </PageShell>
+    </RoleShell>
   );
 }

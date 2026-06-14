@@ -1,6 +1,5 @@
 import { SellerAnalyticsView } from "@/components/analytics";
-import { SellerNav } from "@/components/seller-nav";
-import { PageShell } from "@/components/ui";
+import { RoleShell } from "@/components/role-shell";
 import { parseAnalyticsFilters } from "@/lib/analytics";
 import { getLocaleFromParams } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
@@ -20,8 +19,7 @@ export default async function SellerReportsPage({
   const filters = parseAnalyticsFilters(await searchParams);
 
   return (
-    <PageShell>
-      <SellerNav locale={locale} />
+    <RoleShell locale={locale} role="seller">
       <SellerAnalyticsView
         locale={locale}
         sellerId={seller.id}
@@ -30,6 +28,6 @@ export default async function SellerReportsPage({
         basePath="/seller/reports"
         title={locale === "id" ? "Laporan Penjualan" : "Sales Report"}
       />
-    </PageShell>
+    </RoleShell>
   );
 }

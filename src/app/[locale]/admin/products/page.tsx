@@ -1,6 +1,6 @@
 import { verifyProduct } from "@/features/admin/actions";
-import { AdminNav } from "@/components/admin-nav";
-import { Card, PageShell, SectionHeader, VerificationBadge } from "@/components/ui";
+import { RoleShell } from "@/components/role-shell";
+import { Card, SectionHeader, VerificationBadge } from "@/components/ui";
 import { formatCurrency } from "@/lib/format";
 import { getDictionary, getLocaleFromParams, localize } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
@@ -16,8 +16,7 @@ export default async function AdminProductsPage({ params }: { params: Promise<{ 
     orderBy: { createdAt: "desc" },
   });
   return (
-    <PageShell>
-      <AdminNav locale={locale} />
+    <RoleShell locale={locale} role="admin">
       <SectionHeader title={locale === "id" ? "Verifikasi Produk" : "Product Verification"} />
       <div className="space-y-4">
         {products.map((product) => (
@@ -53,6 +52,6 @@ export default async function AdminProductsPage({ params }: { params: Promise<{ 
           </Card>
         ))}
       </div>
-    </PageShell>
+    </RoleShell>
   );
 }

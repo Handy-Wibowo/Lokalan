@@ -81,8 +81,8 @@ export default async function CartPage({ params }: { params: Promise<{ locale: s
               </Card>
             ))}
           </div>
-          <Card className="h-fit p-5">
-            <h2 className="text-lg font-black text-stone-950">{dict.cart.summary}</h2>
+          <Card className="h-fit p-5 lg:sticky lg:top-24">
+            <h2 className="text-lg font-extrabold text-stone-950">{dict.cart.summary}</h2>
             <div className="mt-4 flex justify-between text-sm">
               <span>Subtotal</span>
               <strong>{formatCurrency(subtotal)}</strong>

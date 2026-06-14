@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Search } from "lucide-react";
+import { CatalogFilters } from "@/components/catalog-filters";
 import { ProductCard } from "@/components/product-card";
 import { EmptyState, PageShell, SectionHeader } from "@/components/ui";
 import { getDictionary, getLocaleFromParams, localize, type Locale, withLocale } from "@/lib/i18n";
@@ -93,7 +94,8 @@ export default async function ProductsPage({
         }
       />
 
-      <form className="mb-6 grid gap-3 rounded-lg border border-stone-200 bg-white p-4 shadow-sm md:grid-cols-6">
+      <CatalogFilters locale={locale}>
+      <form className="grid gap-3 md:grid-cols-6">
         <label className="form-label md:col-span-2">
           {dict.common.search}
           <div className="relative">
@@ -150,13 +152,19 @@ export default async function ProductsPage({
           </button>
         </div>
       </form>
+      </CatalogFilters>
 
       {products.length ? (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product) => (
-            <ProductCard key={product.id} product={product} locale={locale} />
+        <>
+          <p className="mb-4 text-sm font-semibold text-stone-600">
+            {products.length} {locale === "id" ? "produk ditemukan" : "products found"}
+          </p>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((product, index) => (
+            <ProductCard key={product.id} product={product} locale={locale} priority={index === 0} />
           ))}
-        </div>
+          </div>
+        </>
       ) : (
         <EmptyState message={dict.common.empty} />
       )}

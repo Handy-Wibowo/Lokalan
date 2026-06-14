@@ -1,7 +1,7 @@
-import { AdminNav } from "@/components/admin-nav";
+import { RoleShell } from "@/components/role-shell";
 import { SubmitButton } from "@/components/submit-button";
 import { moderateReview } from "@/features/admin/actions";
-import { Badge, Card, EmptyState, PageShell, SectionHeader } from "@/components/ui";
+import { Badge, Card, EmptyState, SectionHeader } from "@/components/ui";
 import { reviewStatusLabel } from "@/lib/format";
 import { getDictionary, getLocaleFromParams, localize } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
@@ -16,8 +16,7 @@ export default async function AdminReviewsPage({ params }: { params: Promise<{ l
     orderBy: { createdAt: "desc" },
   });
   return (
-    <PageShell>
-      <AdminNav locale={locale} />
+    <RoleShell locale={locale} role="admin">
       <SectionHeader
         title={locale === "id" ? "Moderasi Ulasan" : "Review Moderation"}
         description={locale === "id" ? "Setujui atau tolak ulasan sebelum tampil ke publik." : "Approve or reject reviews before they become public."}
@@ -61,6 +60,6 @@ export default async function AdminReviewsPage({ params }: { params: Promise<{ l
           </div>
         ))}
       </div> : <EmptyState message={dict.common.empty} />}
-    </PageShell>
+    </RoleShell>
   );
 }

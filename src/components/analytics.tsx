@@ -23,7 +23,7 @@ export function AnalyticsFiltersForm({
 }) {
   return (
     <form
-      className="mb-6 grid gap-3 rounded-lg border border-stone-200 bg-white p-4 shadow-sm sm:grid-cols-[1fr_1fr_auto_auto] sm:items-end"
+      className="mb-6 grid gap-3 rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:grid-cols-[1fr_1fr_auto_auto] sm:items-end"
       method="get"
       data-testid="analytics-filters"
     >
@@ -68,8 +68,8 @@ export function SalesTrendChart({
   const maximum = Math.max(...points.map((point) => point.value), 1);
 
   return (
-    <figure className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm">
-      <figcaption className="mb-5 text-lg font-black text-stone-950">{title}</figcaption>
+    <figure className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+      <figcaption className="mb-5 text-lg font-extrabold text-stone-950">{title}</figcaption>
       <ul className="space-y-4">
         {points.map((point) => (
           <li
@@ -84,7 +84,7 @@ export function SalesTrendChart({
                 style={{ width: `${(point.value / maximum) * 100}%` }}
               />
             </span>
-            <span className="text-sm font-black text-stone-900 sm:text-right">
+            <span className="text-sm font-extrabold text-stone-900 sm:text-right">
               {formatCurrency(point.value)}
             </span>
           </li>
@@ -110,15 +110,15 @@ export function OrderStatusBreakdown({
 }) {
   const maximum = Math.max(...Object.values(counts), 1);
   return (
-    <section className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm">
-      <h2 className="mb-5 text-lg font-black text-stone-950">{title}</h2>
+    <section className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+      <h2 className="mb-5 text-lg font-extrabold text-stone-950">{title}</h2>
       <ul className="space-y-4">
         {analyticsStatuses.map((status) => (
           <li key={status} className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2">
             <span className="text-sm font-semibold text-stone-700">
               {orderStatusLabel(status, locale)}
             </span>
-            <span className="text-sm font-black text-stone-950">{counts[status]}</span>
+            <span className="text-sm font-extrabold text-stone-950">{counts[status]}</span>
             <span
               className="col-span-2 h-2 overflow-hidden rounded-sm bg-stone-100"
               aria-hidden="true"
@@ -156,7 +156,7 @@ export async function SellerAnalyticsView({
     <>
       <SectionHeader
         title={title}
-        description={`${storeName} · ${
+        description={`${storeName} - ${
           locale === "id"
             ? "seluruh angka keuangan adalah simulasi."
             : "all financial figures are simulated."
@@ -175,7 +175,7 @@ export async function SellerAnalyticsView({
         <StatCard label={dict.analytics.netRevenue} value={formatCurrency(analytics.netRevenue)} />
         <StatCard
           label={dict.analytics.refunds}
-          value={`${analytics.refundCount} · ${formatCurrency(analytics.refundAmount)}`}
+          value={`${analytics.refundCount} - ${formatCurrency(analytics.refundAmount)}`}
         />
       </div>
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(18rem,1fr)]">
@@ -232,7 +232,7 @@ export async function AdminAnalyticsView({
         <StatCard label={dict.analytics.netRevenue} value={formatCurrency(analytics.netRevenue)} />
         <StatCard
           label={dict.analytics.refunds}
-          value={`${analytics.refundCount} · ${formatCurrency(analytics.refundAmount)}`}
+          value={`${analytics.refundCount} - ${formatCurrency(analytics.refundAmount)}`}
         />
       </div>
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(18rem,1fr)]">

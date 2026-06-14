@@ -1,6 +1,5 @@
 import { AdminAnalyticsView } from "@/components/analytics";
-import { AdminNav } from "@/components/admin-nav";
-import { PageShell } from "@/components/ui";
+import { RoleShell } from "@/components/role-shell";
 import { parseAnalyticsFilters } from "@/lib/analytics";
 import { getLocaleFromParams } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
@@ -16,14 +15,13 @@ export default async function AdminReportsPage({
   await requireUser(locale, ["ADMIN"]);
   const filters = parseAnalyticsFilters(await searchParams);
   return (
-    <PageShell>
-      <AdminNav locale={locale} />
+    <RoleShell locale={locale} role="admin">
       <AdminAnalyticsView
         locale={locale}
         filters={filters}
         basePath="/admin/reports"
         title={locale === "id" ? "Laporan Marketplace" : "Marketplace Reports"}
       />
-    </PageShell>
+    </RoleShell>
   );
 }

@@ -46,28 +46,31 @@ export default async function ArticlesPage({
             : "Explore the processes, cultural values, and communities behind Indonesian handicrafts."
         }
       />
-      <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-5 md:grid-cols-2">
         {posts.map((post, index) => (
-          <Card key={post.id} className="overflow-hidden">
+          <Card
+            key={post.id}
+            className={`group overflow-hidden ${index === 0 ? "md:col-span-2 md:grid md:grid-cols-[1.25fr_.75fr]" : ""}`}
+          >
             <Link
               href={withLocale(locale, `/articles/${post.slug}`)}
-              className="block h-full"
+              className={index === 0 ? "contents" : "block h-full"}
             >
-              <div className="relative aspect-[16/9]">
+              <div className={`media-zoom relative overflow-hidden ${index === 0 ? "min-h-64" : "aspect-[16/9]"}`}>
                 <Image
                   src={post.imageUrl}
                   alt={localize(locale, post, "title")}
                   fill
                   priority={index === 0}
-                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                  sizes={index === 0 ? "(min-width: 768px) 62vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
                   className="object-cover"
                 />
               </div>
-              <div className="p-5">
-                <p className="mb-2 text-xs font-bold uppercase text-emerald-700">
+              <div className={`p-5 ${index === 0 ? "md:flex md:flex-col md:justify-center md:p-8" : ""}`}>
+                <p className="mb-2 text-xs font-bold text-emerald-700">
                   {locale === "id" ? "Cerita Budaya" : "Culture Story"}
                 </p>
-                <h2 className="text-xl font-black text-stone-950">
+                <h2 className={`${index === 0 ? "text-2xl md:text-3xl" : "text-xl"} font-extrabold leading-tight text-stone-950 group-hover:text-emerald-800`}>
                   {localize(locale, post, "title")}
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-stone-600">

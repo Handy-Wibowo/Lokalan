@@ -16,6 +16,7 @@ Lokalan is designed for local demonstration and coursework evaluation, not for p
 - Admin login, marketplace analytics, user/seller/product/category/order/review/refund/commission pages, verification, review moderation, and mock refund decisions.
 - Read-only local notifications calculated from existing buyer, seller, and admin data, with no email, SMS, or push provider.
 - Bilingual metadata for the main public pages and local generated images served from `public/assets`.
+- Modern Nusantara visual system with Plus Jakarta Sans, responsive editorial public pages, task-focused role dashboards, and automatic light/dark themes.
 - Role-based access control with password hashing.
 
 ## User Roles
@@ -92,7 +93,7 @@ npm run test:e2e:install
 npm run test:e2e
 ```
 
-`npm run verify` runs typecheck, lint, and a production build. The E2E launcher uses an isolated `prisma/test.db`, clears only the development build cache, selects port `3010` or fallback `3001`, starts Next.js in Windows-compatible Webpack mode, and resets its test data before every run. On Windows it automatically uses an installed Microsoft Edge executable when Playwright Chromium is unavailable.
+`npm run verify` runs typecheck, lint, and a production build. The E2E launcher uses an isolated `prisma/test.db`, selects port `3010` or fallback `3001`, and runs each specification with a fresh Windows-compatible Webpack server and database. Axe checks cover light and dark themes, and responsive tests cover mobile, tablet, and desktop layouts. On Windows the runner automatically uses an installed Microsoft Edge executable when Playwright Chromium is unavailable.
 
 Use `npm run test:e2e:headed` to watch the tests. Set `PLAYWRIGHT_EXECUTABLE_PATH` only when a different compatible browser executable is required.
 

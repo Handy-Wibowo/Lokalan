@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { SellerNav } from "@/components/seller-nav";
-import { Card, PageShell, SectionHeader, StatusBadge } from "@/components/ui";
+import { RoleShell } from "@/components/role-shell";
+import { Card, SectionHeader, StatusBadge } from "@/components/ui";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { getLocaleFromParams, localize } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
@@ -22,8 +22,7 @@ export default async function SellerOrderDetailPage({
   if (!order) notFound();
 
   return (
-    <PageShell>
-      <SellerNav locale={locale} />
+    <RoleShell locale={locale} role="seller">
       <SectionHeader title={`${locale === "id" ? "Pesanan" : "Order"} #${order.id.slice(-8)}`} />
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <Card className="p-5">
@@ -59,6 +58,6 @@ export default async function SellerOrderDetailPage({
           ))}
         </Card>
       </div>
-    </PageShell>
+    </RoleShell>
   );
 }

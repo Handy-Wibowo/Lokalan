@@ -18,15 +18,18 @@ Gunakan password `Password123!` untuk seluruh akun demo.
 5. Jalankan `npm run dev`, lalu catat apakah URL menggunakan port `3010` atau fallback `3001`.
 6. Uji login buyer, seller, dan admin.
 7. Uji switch `ID / EN` pada halaman produk.
-8. Tutup aplikasi lain yang dapat menampilkan notifikasi atau memakai kedua port Lokalan.
+8. Uji menu mobile pada lebar `390px` dan sidebar role pada desktop.
+9. Periksa tampilan light/dark dengan mengganti tema sistem.
+10. Tutup aplikasi lain yang dapat menampilkan notifikasi atau memakai kedua port Lokalan.
 
 ## 1. Pembukaan Publik
 
 1. Buka `/id`, lalu tunjukkan homepage, produk, asal daerah, badge verifikasi, dan cerita budaya.
 2. Gunakan tombol `ID / EN` untuk membuktikan routing bilingual mempertahankan halaman.
-3. Buka detail produk Batik Parang Klasik dan tunjukkan ulasan approved.
-4. Buka Cerita Budaya, pilih artikel, lalu ganti bahasa untuk menunjukkan slug tetap sama.
-5. Jelaskan bahwa draft artikel tidak muncul dan tidak dapat dibuka melalui route publik.
+3. Tunjukkan komposisi editorial, filter katalog responsif, dan tema yang mengikuti pengaturan sistem.
+4. Buka detail produk Batik Parang Klasik dan tunjukkan ulasan approved.
+5. Buka Cerita Budaya, pilih artikel, lalu ganti bahasa untuk menunjukkan slug tetap sama.
+6. Jelaskan bahwa draft artikel tidak muncul dan tidak dapat dibuka melalui route publik.
 
 ## 2. Alur Buyer
 
@@ -43,13 +46,14 @@ Gunakan password `Password123!` untuk seluruh akun demo.
 ## 3. Alur Admin
 
 1. Logout, lalu login sebagai `admin@example.com`.
-2. Buka ikon notifikasi dan tunjukkan antrean seller, produk, ulasan, dan refund tanpa data role lain.
-3. Buka Admin → Ulasan.
-4. Setujui ulasan baru dan jelaskan bahwa rating produk dihitung ulang.
-5. Buka Admin → Refund.
-6. Ubah pengajuan menjadi `REVIEWING`, tambahkan catatan, lalu simpan.
-7. Ubah pengajuan menjadi `RESOLVED`.
-8. Tunjukkan bahwa transaksi mock menjadi `REFUNDED` dan komisi menjadi Rp0.
+2. Tunjukkan sidebar admin pada desktop atau menu role pada mobile.
+3. Buka ikon notifikasi dan tunjukkan antrean seller, produk, ulasan, dan refund tanpa data role lain.
+4. Buka Admin → Ulasan.
+5. Setujui ulasan baru dan jelaskan bahwa rating produk dihitung ulang.
+6. Buka Admin → Refund.
+7. Ubah pengajuan menjadi `REVIEWING`, tambahkan catatan, lalu simpan.
+8. Ubah pengajuan menjadi `RESOLVED`.
+9. Tunjukkan bahwa transaksi mock menjadi `REFUNDED` dan komisi menjadi Rp0.
 
 ## 4. Alur Seller
 

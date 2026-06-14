@@ -2,7 +2,7 @@
 
 ## Final Submission
 
-- Review and merge the Milestone 5 branch.
+- Review and merge the Milestone 6 branch.
 - Repeat clean-clone setup on a second Windows computer.
 - Rehearse the final bilingual demonstration with all three roles.
 - Prepare screenshots, course report, and presentation slides.
@@ -31,6 +31,16 @@
 - Added role-isolated local notifications and active navigation counts.
 - Replaced selected hero, batik, artisan, and article images with local generated assets.
 - Extended Playwright, Axe, and responsive coverage; all 12 E2E tests pass.
+
+## Completed Milestone 6
+
+- Added the Modern Nusantara design system, Plus Jakarta Sans, and semantic color tokens.
+- Added automatic system light/dark themes with verified contrast.
+- Reworked public pages into a more photographic and editorial marketplace experience.
+- Added responsive public navigation, collapsible catalog filters, and seller/admin role shells.
+- Standardized shared controls, status badges, forms, stats, empty states, and route states.
+- Verified keyboard focus, reduced motion, mobile/tablet/desktop layouts, and light/dark Axe checks.
+- Made the full E2E suite deterministic by running each specification with a fresh test database and server.
 
 ## Out Of Academic Scope
 

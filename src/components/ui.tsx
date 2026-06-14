@@ -11,7 +11,11 @@ export function PageShell({
   className?: string;
 }) {
   return (
-    <main id="main-content" tabIndex={-1} className={clsx("mx-auto w-full max-w-7xl px-4 py-8 lg:px-6", className)}>
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className={clsx("mx-auto w-full max-w-7xl px-4 py-8 md:py-10 lg:px-6", className)}
+    >
       {children}
     </main>
   );
@@ -29,18 +33,20 @@ export function SectionHeader({
   action?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div className="mb-7 flex flex-col gap-4 border-b border-stone-200 pb-5 md:flex-row md:items-end md:justify-between">
       <div>
         {eyebrow ? (
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-emerald-700">
+          <p className="mb-2 text-xs font-bold uppercase text-emerald-700">
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="text-2xl font-black tracking-tight text-stone-950 md:text-3xl">
+        <h1 className="text-2xl font-extrabold text-stone-950 md:text-3xl">
           {title}
         </h1>
         {description ? (
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-stone-600">{description}</p>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-stone-600 md:text-base">
+            {description}
+          </p>
         ) : null}
       </div>
       {action}
@@ -56,7 +62,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <div className={clsx("rounded-lg border border-stone-200 bg-white shadow-sm", className)}>
+    <div className={clsx("surface rounded-xl", className)}>
       {children}
     </div>
   );
@@ -76,7 +82,7 @@ export function Badge({
     rose: "border-rose-200 bg-rose-50 text-rose-800",
   };
   return (
-    <span className={clsx("inline-flex rounded-md border px-2 py-1 text-xs font-bold", tones[tone])}>
+    <span className={clsx("inline-flex rounded-full border px-2.5 py-1 text-xs font-bold", tones[tone])}>
       {children}
     </span>
   );
@@ -108,9 +114,9 @@ export function StatCard({
   value: string | number;
 }) {
   return (
-    <div className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm">
-      <p className="text-sm font-semibold text-stone-500">{label}</p>
-      <p className="mt-2 text-2xl font-black text-stone-950">{value}</p>
+    <div className="border-l-2 border-emerald-700 bg-white px-4 py-3">
+      <p className="text-xs font-semibold text-stone-500">{label}</p>
+      <p className="mt-1 text-2xl font-extrabold text-stone-950">{value}</p>
     </div>
   );
 }
@@ -118,7 +124,7 @@ export function StatCard({
 export function EmptyState({ message }: { message: string }) {
   return (
     <div
-      className="rounded-lg border border-dashed border-stone-300 bg-stone-50 p-8 text-center text-sm text-stone-600"
+      className="rounded-xl border border-dashed border-stone-300 bg-stone-50 p-10 text-center text-sm leading-6 text-stone-600"
       role="status"
       aria-live="polite"
     >
@@ -135,7 +141,7 @@ export function InlineLink({
   children: ReactNode;
 }) {
   return (
-    <Link href={href} className="font-bold text-emerald-800 hover:text-emerald-950">
+    <Link href={href} className="font-bold text-emerald-800 underline decoration-emerald-300 underline-offset-4 hover:text-emerald-950">
       {children}
     </Link>
   );

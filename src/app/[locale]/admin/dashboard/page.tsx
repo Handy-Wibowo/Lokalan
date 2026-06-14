@@ -1,6 +1,5 @@
 import { AdminAnalyticsView } from "@/components/analytics";
-import { AdminNav } from "@/components/admin-nav";
-import { PageShell } from "@/components/ui";
+import { RoleShell } from "@/components/role-shell";
 import { parseAnalyticsFilters } from "@/lib/analytics";
 import { getDictionary, getLocaleFromParams } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
@@ -18,14 +17,13 @@ export default async function AdminDashboardPage({
   const filters = parseAnalyticsFilters(await searchParams);
 
   return (
-    <PageShell>
-      <AdminNav locale={locale} />
+    <RoleShell locale={locale} role="admin">
       <AdminAnalyticsView
         locale={locale}
         filters={filters}
         basePath="/admin/dashboard"
         title={dict.dashboard.adminTitle}
       />
-    </PageShell>
+    </RoleShell>
   );
 }

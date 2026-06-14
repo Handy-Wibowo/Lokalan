@@ -1,6 +1,6 @@
-import { AdminNav } from "@/components/admin-nav";
+import { RoleShell } from "@/components/role-shell";
 import { SubmitButton } from "@/components/submit-button";
-import { Badge, Card, EmptyState, PageShell, SectionHeader } from "@/components/ui";
+import { Badge, Card, EmptyState, SectionHeader } from "@/components/ui";
 import { updateRefundStatus } from "@/features/admin/actions";
 import { formatCurrency, formatDate, refundStatusLabel } from "@/lib/format";
 import { getDictionary, getLocaleFromParams } from "@/lib/i18n";
@@ -31,8 +31,7 @@ export default async function AdminRefundsPage({
   });
 
   return (
-    <PageShell>
-      <AdminNav locale={locale} />
+    <RoleShell locale={locale} role="admin">
       <SectionHeader
         title={locale === "id" ? "Kelola Refund Mock" : "Manage Mock Refunds"}
         description={dict.postPurchase.refundNotice}
@@ -110,6 +109,6 @@ export default async function AdminRefundsPage({
       ) : (
         <EmptyState message={dict.common.empty} />
       )}
-    </PageShell>
+    </RoleShell>
   );
 }

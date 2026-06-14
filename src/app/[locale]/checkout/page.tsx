@@ -84,8 +84,8 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
           </form>
         </Card>
 
-        <Card className="h-fit p-5">
-          <h2 className="text-lg font-black text-stone-950">{dict.cart.summary}</h2>
+        <Card className="h-fit p-5 lg:sticky lg:top-24">
+          <h2 className="text-lg font-extrabold text-stone-950">{dict.cart.summary}</h2>
           <div className="mt-4 space-y-3 text-sm">
             {items.map((item) => (
               <div key={item.id} className="flex justify-between gap-3">

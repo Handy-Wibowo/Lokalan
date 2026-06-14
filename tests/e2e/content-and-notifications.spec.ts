@@ -33,7 +33,7 @@ test("public metadata uses the active locale and local images", async ({ page })
     {
       path: "/id",
       title: "Lokalan",
-      description: "Temukan batik",
+      description: "Temukan kerajinan autentik",
       locale: "id_ID",
     },
     {

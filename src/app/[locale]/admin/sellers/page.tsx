@@ -1,6 +1,6 @@
 import { verifySeller } from "@/features/admin/actions";
-import { AdminNav } from "@/components/admin-nav";
-import { Card, PageShell, SectionHeader, VerificationBadge } from "@/components/ui";
+import { RoleShell } from "@/components/role-shell";
+import { Card, SectionHeader, VerificationBadge } from "@/components/ui";
 import { getDictionary, getLocaleFromParams, localize } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
@@ -11,8 +11,7 @@ export default async function AdminSellersPage({ params }: { params: Promise<{ l
   await requireUser(locale, ["ADMIN"]);
   const sellers = await prisma.seller.findMany({ include: { user: true }, orderBy: { createdAt: "desc" } });
   return (
-    <PageShell>
-      <AdminNav locale={locale} />
+    <RoleShell locale={locale} role="admin">
       <SectionHeader title={locale === "id" ? "Verifikasi Seller" : "Seller Verification"} />
       <div className="space-y-4">
         {sellers.map((seller) => (
@@ -41,6 +40,6 @@ export default async function AdminSellersPage({ params }: { params: Promise<{ l
           </div>
         ))}
       </div>
-    </PageShell>
+    </RoleShell>
   );
 }

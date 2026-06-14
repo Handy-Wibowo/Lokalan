@@ -18,6 +18,9 @@ Build and maintain a bilingual academic marketplace prototype for the Pengembang
 - Public content: three seeded bilingual cultural articles; draft articles are excluded from public lists/details.
 - SEO: localized metadata is built through `src/lib/metadata.ts` and resolves local assets against the active `NEXTAUTH_URL`.
 - Notifications: read-only role-specific items are calculated from existing transactional and verification data without a notification table or external provider.
+- Design system: `PRODUCT.md` defines product intent and `DESIGN.md` defines the Modern Nusantara visual rules, semantic tokens, typography, responsive navigation, and motion.
+- Theme: light and dark modes follow `prefers-color-scheme`; no stored theme preference or theme toggle is required.
+- Navigation: public pages use a compact responsive header; seller and admin pages use `RoleShell` with a desktop sidebar and mobile disclosure menu.
 
 ## User Roles
 
@@ -35,6 +38,7 @@ Build and maintain a bilingual academic marketplace prototype for the Pengembang
 - Do not add production provider SDKs, API credentials, webhooks, real-money movement, or production integration plans.
 - Do not hardcode port `3000`; redirects must remain relative or use the current browser origin.
 - Preserve role-based access checks on protected pages and server actions.
+- Preserve semantic design tokens, visible keyboard focus, reduced-motion behavior, responsive role navigation, and light/dark contrast.
 - Update docs after meaningful code, schema, route, or feature changes.
 - Add comments only for important business logic such as auth, order flow, verification, and commission calculation.
 
@@ -46,6 +50,8 @@ Build and maintain a bilingual academic marketplace prototype for the Pengembang
 - Published-only article access and article slug preservation during language switching.
 - Localized public metadata and local-only image URLs.
 - Notification role isolation for buyer, seller, and admin.
+- Public mobile navigation and seller/admin desktop-sidebar plus mobile-menu navigation.
+- System light/dark themes, keyboard focus, reduced motion, and responsive layouts at the presentation viewports.
 - Seller profile edits retaining the public slug and returning verification to `PENDING`.
 - Seller/admin mock analytics excluding `REFUNDED` transactions from gross sales.
 - Seller product CRUD and admin product verification.

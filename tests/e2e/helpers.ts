@@ -15,7 +15,14 @@ export async function login(page: Page, email: string, locale: "id" | "en" = "id
   await page.getByLabel(locale === "id" ? "Password" : "Password").fill(demoPassword);
   await page.getByRole("button", { name: locale === "id" ? "Masuk" : "Log in" }).click();
   await expect(page).toHaveURL(new RegExp(`/${locale}$`));
-  await expect(page.getByRole("button", { name: locale === "id" ? "Keluar" : "Log out" })).toBeVisible();
+  const logout = page.getByRole("button", { name: locale === "id" ? "Keluar" : "Log out" });
+  if (!(await logout.isVisible())) {
+    const menu = page.getByRole("button", {
+      name: locale === "id" ? "Buka navigasi" : "Open navigation",
+    });
+    if (await menu.isVisible()) await menu.click();
+  }
+  await expect(logout).toBeVisible();
 }
 
 export async function expectNoSeriousA11yViolations(page: Page) {

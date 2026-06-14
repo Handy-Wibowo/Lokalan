@@ -32,15 +32,15 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
                   </div>
                   <Link
                     href={withLocale(locale, `/orders/${order.id}`)}
-                    className="font-black text-stone-950 hover:text-emerald-800"
+                    className="font-extrabold text-stone-950 hover:text-emerald-800"
                   >
                     {locale === "id" ? "Pesanan" : "Order"} #{order.id.slice(-8)}
                   </Link>
                   <p className="mt-1 text-sm text-stone-600">
-                    {order.seller.storeName} · {order.items.length} item · {orderStatusLabel(order.status, locale)}
+                    {order.seller.storeName} - {order.items.length} item - {orderStatusLabel(order.status, locale)}
                   </p>
                 </div>
-                <p className="text-lg font-black text-emerald-800">{formatCurrency(order.total)}</p>
+                <p className="text-lg font-extrabold text-emerald-800">{formatCurrency(order.total)}</p>
               </div>
             </Card>
           ))}

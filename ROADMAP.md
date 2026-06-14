@@ -46,11 +46,21 @@ Lokalan is an academic, local-first prototype. The roadmap prioritizes demonstra
 - Read-only role-specific local notifications and active-count navigation badge. Done.
 - Article, metadata, notification isolation, Axe, and presentation viewport coverage. Done.
 
+## Milestone 6 - Modern Nusantara Frontend
+
+- Added semantic design tokens, Plus Jakarta Sans, and automatic system light/dark themes. Done.
+- Reworked public pages with a photographic editorial hierarchy while preserving all routes and workflows. Done.
+- Added compact public navigation and responsive catalog filtering. Done.
+- Added task-focused seller/admin shells with desktop sidebars and mobile role menus. Done.
+- Standardized buttons, badges, forms, stats, empty states, loading states, and transaction summaries. Done.
+- Verified keyboard focus, reduced motion, light/dark Axe checks, and mobile/tablet/desktop layouts. Done.
+- Stabilized the E2E launcher by isolating each specification with a fresh test database and server. Done.
+
 ## Final Submission
 
-- Merge the Milestone 5 branch after review.
+- Review and merge the Milestone 6 branch.
 - Repeat the clean-clone installation check on a group member's Windows machine.
-- Rehearse the bilingual buyer, seller, admin, article, and notification sequence.
+- Rehearse the bilingual buyer, seller, admin, article, notification, and responsive navigation sequence.
 - Prepare the course report and final presentation material.
 
 ## Out Of Academic Scope

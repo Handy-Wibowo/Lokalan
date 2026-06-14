@@ -54,36 +54,19 @@ async function waitForServer(url) {
   throw new Error(`Lokalan test server did not become ready at ${url}.`);
 }
 
-async function main() {
-  let port;
-  for (const candidate of preferredPorts) {
-    if (await portIsAvailable(candidate)) {
-      port = candidate;
-      break;
-    }
-  }
-  if (!port) {
-    throw new Error("Playwright could not start because ports 3010 and 3001 are both in use.");
-  }
+async function stopServer(server) {
+  if (server.exitCode !== null) return;
+  server.kill("SIGTERM");
+  await Promise.race([
+    new Promise((resolve) => server.once("exit", resolve)),
+    new Promise((resolve) => setTimeout(resolve, 5_000)),
+  ]);
+  if (server.exitCode === null) server.kill("SIGKILL");
+}
 
+async function runTestSession({ appUrl, env, port, testArgs }) {
   await run(process.execPath, [path.join(projectRoot, "scripts", "reset-test-db.mjs")], process.env);
-  fs.rmSync(path.join(projectRoot, ".next", "dev"), {
-    recursive: true,
-    force: true,
-  });
 
-  const appUrl = `http://${host}:${port}`;
-  const browserExecutable = findLocalBrowser();
-  const env = {
-    ...process.env,
-    DATABASE_URL: "file:./test.db",
-    NEXTAUTH_URL: appUrl,
-    AUTH_TRUST_HOST: "true",
-    PLAYWRIGHT_BASE_URL: appUrl,
-    ...(browserExecutable
-      ? { PLAYWRIGHT_EXECUTABLE_PATH: browserExecutable }
-      : {}),
-  };
   const nextProcess = spawn(
     process.execPath,
     [
@@ -102,23 +85,71 @@ async function main() {
     },
   );
 
-  const stopServer = () => {
-    if (!nextProcess.killed) nextProcess.kill("SIGTERM");
+  const stopForSignal = () => {
+    void stopServer(nextProcess);
   };
-  process.once("SIGINT", stopServer);
-  process.once("SIGTERM", stopServer);
+  process.once("SIGINT", stopForSignal);
+  process.once("SIGTERM", stopForSignal);
 
   try {
     await waitForServer(`${appUrl}/id`);
     const args = [
       path.join(projectRoot, "node_modules", "@playwright", "test", "cli.js"),
       "test",
+      ...testArgs,
     ];
-    if (process.argv.includes("--headed")) args.push("--headed");
-    args.push(...process.argv.slice(2).filter((argument) => argument !== "--headed"));
     await run(process.execPath, args, env);
   } finally {
-    stopServer();
+    process.removeListener("SIGINT", stopForSignal);
+    process.removeListener("SIGTERM", stopForSignal);
+    await stopServer(nextProcess);
+  }
+}
+
+async function main() {
+  let port;
+  for (const candidate of preferredPorts) {
+    if (await portIsAvailable(candidate)) {
+      port = candidate;
+      break;
+    }
+  }
+  if (!port) {
+    throw new Error("Playwright could not start because ports 3010 and 3001 are both in use.");
+  }
+
+  fs.rmSync(path.join(projectRoot, ".next", "dev"), {
+    recursive: true,
+    force: true,
+  });
+
+  const appUrl = `http://${host}:${port}`;
+  const browserExecutable = findLocalBrowser();
+  const env = {
+    ...process.env,
+    DATABASE_URL: "file:./test.db",
+    NEXTAUTH_URL: appUrl,
+    AUTH_TRUST_HOST: "true",
+    PLAYWRIGHT_BASE_URL: appUrl,
+    ...(browserExecutable
+      ? { PLAYWRIGHT_EXECUTABLE_PATH: browserExecutable }
+      : {}),
+  };
+
+  const headed = process.argv.includes("--headed");
+  const forwardedArgs = process.argv.slice(2).filter((argument) => argument !== "--headed");
+  const testRuns = forwardedArgs.length
+    ? [forwardedArgs]
+    : fs
+        .readdirSync(path.join(projectRoot, "tests", "e2e"))
+        .filter((file) => file.endsWith(".spec.ts"))
+        .sort()
+        .map((file) => [`tests/e2e/${file}`]);
+
+  for (const testArgs of testRuns) {
+    const args = headed ? [...testArgs, "--headed"] : testArgs;
+    console.log(`[e2e] Running ${testArgs.join(" ")}`);
+    await runTestSession({ appUrl, env, port, testArgs: args });
   }
 }
 

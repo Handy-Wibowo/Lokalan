@@ -27,7 +27,7 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
 
   return (
     <div
-      className="grid grid-cols-2 overflow-hidden rounded-md border border-stone-300 text-xs font-semibold"
+      className="grid grid-cols-2 overflow-hidden rounded-lg border border-stone-300 bg-white text-xs font-semibold"
       role="group"
       aria-label={locale === "id" ? "Pilih bahasa" : "Choose language"}
     >
@@ -37,8 +37,8 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
           href={hrefFor(item)}
           className={
             item === locale
-              ? "bg-emerald-700 px-2.5 py-1.5 text-white"
-              : "bg-white px-2.5 py-1.5 text-stone-700 hover:bg-stone-100"
+              ? "bg-emerald-700 px-2.5 py-2 text-white"
+              : "bg-white px-2.5 py-2 text-stone-700 hover:bg-stone-100"
           }
           aria-current={item === locale ? "page" : undefined}
           aria-label={item === "id" ? "Bahasa Indonesia" : "English"}

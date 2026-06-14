@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { SellerProfileForm } from "@/components/seller-profile-form";
-import { SellerNav } from "@/components/seller-nav";
-import { Card, PageShell, SectionHeader, VerificationBadge } from "@/components/ui";
+import { RoleShell } from "@/components/role-shell";
+import { Card, SectionHeader, VerificationBadge } from "@/components/ui";
 import { getLocaleFromParams, localize } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
@@ -14,8 +14,7 @@ export default async function SellerProfilePage({ params }: { params: Promise<{ 
   if (!seller) return null;
 
   return (
-    <PageShell>
-      <SellerNav locale={locale} />
+    <RoleShell locale={locale} role="seller">
       <SectionHeader
         title={locale === "id" ? "Profil Seller" : "Seller Profile"}
         description={
@@ -41,6 +40,6 @@ export default async function SellerProfilePage({ params }: { params: Promise<{ 
         </h2>
         <SellerProfileForm locale={locale} seller={seller} />
       </Card>
-    </PageShell>
+    </RoleShell>
   );
 }

@@ -1,6 +1,5 @@
 import { SellerAnalyticsView } from "@/components/analytics";
-import { SellerNav } from "@/components/seller-nav";
-import { PageShell } from "@/components/ui";
+import { RoleShell } from "@/components/role-shell";
 import { parseAnalyticsFilters } from "@/lib/analytics";
 import { getDictionary, getLocaleFromParams } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
@@ -21,8 +20,7 @@ export default async function SellerDashboardPage({
   const filters = parseAnalyticsFilters(await searchParams);
 
   return (
-    <PageShell>
-      <SellerNav locale={locale} />
+    <RoleShell locale={locale} role="seller">
       <SellerAnalyticsView
         locale={locale}
         sellerId={seller.id}
@@ -31,6 +29,6 @@ export default async function SellerDashboardPage({
         basePath="/seller/dashboard"
         title={dict.dashboard.sellerTitle}
       />
-    </PageShell>
+    </RoleShell>
   );
 }
