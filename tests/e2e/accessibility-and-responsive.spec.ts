@@ -8,8 +8,13 @@ test("public and role dashboards have no serious accessibility violations", asyn
   await page.goto("/en/products");
   await expectNoSeriousA11yViolations(page);
 
+  await page.goto("/en/articles/why-local-product-stories-matter");
+  await expectNoSeriousA11yViolations(page);
+
   await login(page, "buyer@example.com");
   await page.goto("/id/orders");
+  await expectNoSeriousA11yViolations(page);
+  await page.goto("/id/notifications");
   await expectNoSeriousA11yViolations(page);
 
   await login(page, "seller@example.com");
@@ -17,9 +22,13 @@ test("public and role dashboards have no serious accessibility violations", asyn
   await expectNoSeriousA11yViolations(page);
   await page.goto("/id/seller/profile");
   await expectNoSeriousA11yViolations(page);
+  await page.goto("/id/notifications");
+  await expectNoSeriousA11yViolations(page);
 
   await login(page, "admin@example.com");
   await page.goto("/id/admin/dashboard");
+  await expectNoSeriousA11yViolations(page);
+  await page.goto("/id/notifications");
   await expectNoSeriousA11yViolations(page);
 });
 
@@ -34,7 +43,15 @@ test("key pages do not overflow the document at presentation viewports", async (
     await page.setViewportSize(viewport);
     await page.goto("/id");
     await waitForHydration(page);
-    const dimensions = await page.evaluate(() => ({
+    let dimensions = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+    expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
+
+    await page.goto("/id/articles/women-artisans-and-community-growth");
+    await waitForHydration(page);
+    dimensions = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,
       clientWidth: document.documentElement.clientWidth,
     }));

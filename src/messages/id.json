@@ -12,7 +12,8 @@
     "admin": "Admin",
     "login": "Masuk",
     "register": "Daftar",
-    "logout": "Keluar"
+    "logout": "Keluar",
+    "notifications": "Notifikasi"
   },
   "home": {
     "heroTitle": "Kerajinan lokal Indonesia, lengkap dengan cerita asalnya.",

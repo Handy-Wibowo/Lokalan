@@ -12,7 +12,8 @@
     "admin": "Admin",
     "login": "Log in",
     "register": "Register",
-    "logout": "Log out"
+    "logout": "Log out",
+    "notifications": "Notifications"
   },
   "home": {
     "heroTitle": "Indonesian local crafts, with the stories of where they come from.",

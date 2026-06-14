@@ -1,8 +1,30 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/product-card";
 import { EmptyState, PageShell, SectionHeader } from "@/components/ui";
 import { getDictionary, getLocaleFromParams, localize } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
+import { localizedMetadata } from "@/lib/metadata";
+import { defaultProductImage } from "@/lib/urls";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const route = await params;
+  const locale = await getLocaleFromParams(Promise.resolve({ locale: route.locale }));
+  const category = await prisma.category.findUnique({ where: { slug: route.slug } });
+  if (!category) notFound();
+
+  return localizedMetadata({
+    locale,
+    title: localize(locale, category, "name"),
+    description: localize(locale, category, "description"),
+    path: `/categories/${category.slug}`,
+    image: category.imageUrl ?? defaultProductImage,
+  });
+}
 
 export default async function CategoryPage({
   params,

@@ -22,7 +22,7 @@ Buyers, local craft lovers, tourists, collectors, artisans/UMKM, interior design
 
 ## MVP Scope
 
-Included now: bilingual public marketplace, product catalog/detail, artisan profiles, local auth, buyer cart/mock checkout/orders, seller product/order tools, admin verification/category/commission/report tools, seed data, and docs.
+Included now: bilingual public marketplace, product catalog/detail, artisan profiles, cultural articles, localized metadata, local role notifications, local auth, buyer cart/mock checkout/orders, seller product/order tools, admin verification/category/commission/report tools, seed data, and docs.
 
 ## Business Goals
 

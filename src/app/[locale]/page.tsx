@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
 import { ArtisanCard } from "@/components/artisan-card";
@@ -5,6 +7,23 @@ import { ProductCard } from "@/components/product-card";
 import { Card, PageShell } from "@/components/ui";
 import { getDictionary, getLocaleFromParams, localize, withLocale } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
+import { localizedMetadata } from "@/lib/metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const locale = await getLocaleFromParams(params);
+  const dict = getDictionary(locale);
+  const metadata = localizedMetadata({
+    locale,
+    title: "Lokalan",
+    description: dict.home.heroSubtitle,
+    image: "/assets/hero-craft-v2.png",
+  });
+  return { ...metadata, title: { absolute: "Lokalan" } };
+}
 
 export default async function HomePage({
   params,
@@ -30,16 +49,21 @@ export default async function HomePage({
 
   return (
     <>
-      <section
-        className="relative min-h-[560px] overflow-hidden bg-stone-950 text-white"
-        style={{
-          backgroundImage:
-            "linear-gradient(90deg, rgba(28,25,23,.88), rgba(28,25,23,.52), rgba(28,25,23,.18)), url('/assets/hero-craft.png')",
-          backgroundPosition: "center",
-          backgroundSize: "cover",
-        }}
-      >
-        <div className="mx-auto flex min-h-[560px] max-w-7xl flex-col justify-center px-4 py-16 lg:px-6">
+      <section className="relative min-h-[560px] overflow-hidden bg-stone-950 text-white">
+        <Image
+          src="/assets/hero-craft-v2.png"
+          alt={
+            locale === "id"
+              ? "Perajin Indonesia bekerja di antara batik, anyaman, ukiran, dan gerabah"
+              : "An Indonesian artisan working among batik, woven crafts, carvings, and pottery"
+          }
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(28,25,23,.9),rgba(28,25,23,.56),rgba(28,25,23,.18))]" />
+        <div className="relative z-10 mx-auto flex min-h-[560px] max-w-7xl flex-col justify-center px-4 py-16 lg:px-6">
           <div className="max-w-3xl">
             <p className="mb-4 inline-flex rounded-md bg-amber-400 px-3 py-1 text-sm font-black text-stone-950">
               {dict.tagline}

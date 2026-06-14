@@ -8,6 +8,15 @@ const projectRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), ".."
 const host = "127.0.0.1";
 const preferredPorts = [3010, 3001];
 
+function findLocalBrowser() {
+  const candidates = [
+    process.env.PLAYWRIGHT_EXECUTABLE_PATH,
+    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
+  ].filter(Boolean);
+  return candidates.find((candidate) => fs.existsSync(candidate));
+}
+
 function portIsAvailable(port) {
   return new Promise((resolve) => {
     const server = net.createServer();
@@ -64,12 +73,16 @@ async function main() {
   });
 
   const appUrl = `http://${host}:${port}`;
+  const browserExecutable = findLocalBrowser();
   const env = {
     ...process.env,
     DATABASE_URL: "file:./test.db",
     NEXTAUTH_URL: appUrl,
     AUTH_TRUST_HOST: "true",
     PLAYWRIGHT_BASE_URL: appUrl,
+    ...(browserExecutable
+      ? { PLAYWRIGHT_EXECUTABLE_PATH: browserExecutable }
+      : {}),
   };
   const nextProcess = spawn(
     process.execPath,
@@ -102,6 +115,7 @@ async function main() {
       "test",
     ];
     if (process.argv.includes("--headed")) args.push("--headed");
+    args.push(...process.argv.slice(2).filter((argument) => argument !== "--headed"));
     await run(process.execPath, args, env);
   } finally {
     stopServer();

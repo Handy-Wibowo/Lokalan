@@ -37,6 +37,22 @@ Lokalan is an academic, local-first prototype. The roadmap prioritizes demonstra
 - Deterministic seeded orders across reporting periods. Done.
 - Authenticated language switching that preserves query, hostname, port, and session. Done.
 
+## Milestone 5 - Content, SEO, And Final Polish
+
+- Published-only bilingual article list and detail routes. Done.
+- Three seeded cultural articles plus an inaccessible draft example. Done.
+- Local generated hero, selected product/artisan, and article assets. Done.
+- Bilingual metadata for homepage, catalog, product, category, artisan, and article routes. Done.
+- Read-only role-specific local notifications and active-count navigation badge. Done.
+- Article, metadata, notification isolation, Axe, and presentation viewport coverage. Done.
+
+## Final Submission
+
+- Merge the Milestone 5 branch after review.
+- Repeat the clean-clone installation check on a group member's Windows machine.
+- Rehearse the bilingual buyer, seller, admin, article, and notification sequence.
+- Prepare the course report and final presentation material.
+
 ## Out Of Academic Scope
 
 - Real payment gateway, banking, settlement, or webhook integration.

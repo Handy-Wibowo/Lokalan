@@ -10,10 +10,12 @@ Lokalan is designed for local demonstration and coursework evaluation, not for p
 
 ## Main MVP Features
 
-- Public homepage, product catalog, product filters, product detail, artisan profile, category pages, articles placeholder, privacy, and terms.
+- Public homepage, product catalog, product filters, product detail, artisan profile, category pages, and three bilingual cultural articles.
 - Buyer registration/login, cart, mock checkout/payment, order tracking, invoice, moderated reviews, and mock complaint/refund requests.
 - Seller registration/login, editable bilingual profile, product CRUD, constrained order status updates, mock tracking, reviews, and filtered sales analytics.
 - Admin login, marketplace analytics, user/seller/product/category/order/review/refund/commission pages, verification, review moderation, and mock refund decisions.
+- Read-only local notifications calculated from existing buyer, seller, and admin data, with no email, SMS, or push provider.
+- Bilingual metadata for the main public pages and local generated images served from `public/assets`.
 - Role-based access control with password hashing.
 
 ## User Roles
@@ -90,8 +92,8 @@ npm run test:e2e:install
 npm run test:e2e
 ```
 
-`npm run verify` runs typecheck, lint, and a production build. The E2E launcher uses an isolated `prisma/test.db`, clears only the development build cache, selects port `3010` or fallback `3001`, starts Next.js in Windows-compatible Webpack mode, and resets its test data before every run.
+`npm run verify` runs typecheck, lint, and a production build. The E2E launcher uses an isolated `prisma/test.db`, clears only the development build cache, selects port `3010` or fallback `3001`, starts Next.js in Windows-compatible Webpack mode, and resets its test data before every run. On Windows it automatically uses an installed Microsoft Edge executable when Playwright Chromium is unavailable.
 
-Use `npm run test:e2e:headed` to watch the Chromium tests. If a compatible local browser executable must be used because the Playwright CDN is unavailable, set `PLAYWRIGHT_EXECUTABLE_PATH` before running the tests.
+Use `npm run test:e2e:headed` to watch the tests. Set `PLAYWRIGHT_EXECUTABLE_PATH` only when a different compatible browser executable is required.
 
 Note: `npm run db:push` is mapped to the SQL bootstrap because Prisma `db push` had a local schema-engine issue in this Windows workspace. Use `npm run db:reset` for a fresh local database.

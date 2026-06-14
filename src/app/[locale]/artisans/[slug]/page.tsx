@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { ProductCard } from "@/components/product-card";
@@ -5,6 +6,26 @@ import { Card, PageShell, SectionHeader, VerificationBadge } from "@/components/
 import { getLocaleFromParams, localize } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
 import { defaultSellerLogo } from "@/lib/urls";
+import { localizedMetadata } from "@/lib/metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const route = await params;
+  const locale = await getLocaleFromParams(Promise.resolve({ locale: route.locale }));
+  const seller = await prisma.seller.findUnique({ where: { slug: route.slug } });
+  if (!seller) notFound();
+
+  return localizedMetadata({
+    locale,
+    title: seller.storeName,
+    description: localize(locale, seller, "description"),
+    path: `/artisans/${seller.slug}`,
+    image: seller.logoUrl ?? defaultSellerLogo,
+  });
+}
 
 export default async function ArtisanPage({
   params,

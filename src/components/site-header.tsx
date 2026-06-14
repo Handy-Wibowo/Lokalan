@@ -1,13 +1,17 @@
 import Link from "next/link";
-import { LayoutDashboard, ShoppingCart, Store, UserRound } from "lucide-react";
+import { Bell, LayoutDashboard, ShoppingCart, Store, UserRound } from "lucide-react";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { LogoutButton } from "@/components/logout-button";
 import { getDictionary, type Locale, withLocale } from "@/lib/i18n";
 import { getOptionalUser } from "@/lib/permissions";
+import { getNotificationsForUser } from "@/lib/notifications";
 
 export async function SiteHeader({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
   const user = await getOptionalUser();
+  const notificationCount = user
+    ? (await getNotificationsForUser(user, locale)).length
+    : 0;
 
   return (
     <header className="sticky top-0 z-40 border-b border-stone-200 bg-white/95 backdrop-blur">
@@ -61,7 +65,23 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
             </Link>
           ) : null}
           {user ? (
-            <LogoutButton label={dict.nav.logout} locale={locale} />
+            <>
+              <Link
+                href={withLocale(locale, "/notifications")}
+                className="relative grid size-10 place-items-center rounded-md border border-stone-200 text-stone-700 hover:border-emerald-700 hover:text-emerald-800"
+                aria-label={`${dict.nav.notifications}: ${notificationCount}`}
+                title={dict.nav.notifications}
+                data-testid="notification-link"
+              >
+                <Bell className="size-5" aria-hidden />
+                {notificationCount ? (
+                  <span className="absolute -right-1 -top-1 grid min-h-5 min-w-5 place-items-center rounded-full bg-rose-600 px-1 text-[10px] font-black text-white">
+                    {notificationCount > 9 ? "9+" : notificationCount}
+                  </span>
+                ) : null}
+              </Link>
+              <LogoutButton label={dict.nav.logout} locale={locale} />
+            </>
           ) : (
             <>
               <Link className="nav-link" href={withLocale(locale, "/login")}>

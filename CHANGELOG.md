@@ -23,6 +23,13 @@
 - Distributed seeded orders across reporting periods and added a resolved historical mock refund.
 - Fixed protected-page language switching to preserve the active hostname, port, query, and Auth.js session.
 - Isolated the E2E Webpack development cache from prior Turbopack development runs.
+- Added three bilingual cultural articles with published-only list/detail access and hidden draft content.
+- Added local generated imagery for the homepage hero, selected batik/artisan content, and article pages.
+- Added bilingual metadata and local Open Graph images for homepage, catalog, product, category, artisan, and article routes.
+- Added read-only buyer, seller, and admin notifications calculated from existing orders, reviews, refunds, products, and verification states.
+- Added a notification bell with role-specific active counts and no persistent read state.
+- Added automatic local Microsoft Edge detection to the Playwright runner and argument forwarding for targeted suites.
+- Extended E2E, Axe, and responsive coverage to article, metadata, and notification flows; 12 tests pass.
 
 ## 2026-06-12
 

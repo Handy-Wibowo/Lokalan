@@ -259,6 +259,7 @@ CREATE TABLE "BlogPost" (
     "excerptEn" TEXT NOT NULL,
     "contentId" TEXT NOT NULL,
     "contentEn" TEXT NOT NULL,
+    "imageUrl" TEXT NOT NULL,
     "status" TEXT NOT NULL DEFAULT 'DRAFT',
     "publishedAt" DATETIME,
     "createdAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,

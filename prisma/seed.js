@@ -73,7 +73,7 @@ async function main() {
         slug: "batik",
         descriptionId: "Kain dan produk batik dengan motif daerah.",
         descriptionEn: "Batik textiles and products with regional patterns.",
-        imageUrl: asset("batik"),
+        imageUrl: asset("batik-v2"),
       },
     }),
     prisma.category.create({
@@ -133,7 +133,7 @@ async function main() {
           "Studio keluarga yang membuat batik, suvenir, dan aksesori dengan motif klasik Yogyakarta.",
         descriptionEn:
           "A family studio creating batik, souvenirs, and accessories with classic Yogyakarta motifs.",
-        logoUrl: asset("artisan-rupa-rasa"),
+        logoUrl: asset("artisan-rupa-rasa-v2"),
         verificationStatus: "APPROVED",
         verifications: {
           create: {
@@ -212,7 +212,7 @@ async function main() {
         "Motif parang melambangkan keteguhan dan kesinambungan. Produk ini dibuat bertahap melalui pencantingan dan pewarnaan tradisional.",
       culturalStoryEn:
         "The parang motif symbolizes resilience and continuity. This piece is made through staged hand-waxing and traditional dyeing.",
-      image: "batik",
+      image: "batik-v2",
       rating: 4.8,
     },
     {
@@ -374,21 +374,59 @@ async function main() {
         titleId: "Mengapa Cerita Produk Lokal Penting",
         titleEn: "Why Local Product Stories Matter",
         slug: "why-local-product-stories-matter",
-        excerptId: "Placeholder artikel SEO tentang nilai budaya produk lokal.",
-        excerptEn: "SEO placeholder article about cultural value in local products.",
-        contentId: "Konten blog lengkap direncanakan setelah MVP.",
-        contentEn: "Full blog content is planned after the MVP.",
+        excerptId:
+          "Cerita asal membantu pembeli melihat kerajinan sebagai karya budaya, bukan sekadar barang dekorasi.",
+        excerptEn:
+          "Origin stories help buyers see handicrafts as cultural works, not merely decorative objects.",
+        contentId:
+          "Setiap kerajinan lahir dari pilihan bahan, teknik, dan kebiasaan yang berkembang di suatu daerah. Ketika informasi itu disertakan, pembeli dapat memahami alasan sebuah motif, bentuk, atau proses membutuhkan waktu lebih panjang.\n\nCerita produk juga memberi ruang bagi perajin untuk menjelaskan keputusan mereka sendiri. Pada batik, misalnya, proses pencantingan dan pewarnaan berulang menjadi bagian penting dari nilai karya, bukan hanya langkah produksi yang tidak terlihat.\n\nBagi Lokalan, cerita budaya bukan tempelan pemasaran. Informasi asal, material, dan proses membantu pembeli membandingkan produk secara lebih adil sekaligus menjaga agar identitas perajin tetap terlihat dalam transaksi digital.",
+        contentEn:
+          "Every craft grows from materials, techniques, and habits developed in a particular region. When that context is included, buyers can understand why a motif, form, or process may require more time.\n\nProduct stories also give artisans room to explain their own decisions. In batik, for example, repeated wax drawing and dyeing are central to the value of the work, not invisible production steps.\n\nFor Lokalan, cultural stories are not marketing decoration. Information about origin, materials, and process helps buyers compare products more fairly while keeping the artisan's identity visible in a digital transaction.",
+        imageUrl: asset("article-product-stories"),
         status: "PUBLISHED",
-        publishedAt: new Date(),
+        publishedAt: daysAgo(7),
       },
       {
         titleId: "Panduan Membeli Kerajinan Autentik",
         titleEn: "Guide to Buying Authentic Handicrafts",
         slug: "guide-to-buying-authentic-handicrafts",
-        excerptId: "Placeholder panduan pembeli untuk verifikasi dan cerita asal.",
-        excerptEn: "Buyer guide placeholder for verification and origin stories.",
-        contentId: "Konten blog lengkap direncanakan setelah MVP.",
-        contentEn: "Full blog content is planned after the MVP.",
+        excerptId:
+          "Periksa material, jejak pengerjaan, asal produk, dan keterbukaan seller sebelum membeli kerajinan.",
+        excerptEn:
+          "Check materials, making marks, product origin, and seller transparency before buying a craft.",
+        contentId:
+          "Kerajinan autentik tidak selalu berarti setiap permukaannya sempurna. Perbedaan kecil pada anyaman, sapuan glasir, atau pahatan sering menunjukkan bahwa sebuah benda dikerjakan dengan tangan.\n\nMulailah dari informasi yang dapat diverifikasi: material, ukuran, daerah asal, nama perajin, dan foto produk yang jelas. Deskripsi yang baik menjelaskan proses tanpa membuat klaim budaya yang berlebihan.\n\nBandingkan harga dengan kerumitan kerja dan bahan, bukan hanya dengan ukuran barang. Di Lokalan, badge verifikasi adalah alat bantu demonstrasi untuk menandai pemeriksaan admin, tetapi pembeli tetap perlu membaca detail produk dan profil seller.",
+        contentEn:
+          "Authentic handicrafts do not always have perfectly uniform surfaces. Small differences in weaving, glaze, or carving often show that an object was worked by hand.\n\nStart with verifiable information: materials, dimensions, origin region, artisan name, and clear product photographs. A useful description explains the process without exaggerated cultural claims.\n\nCompare price with the complexity of the work and materials, not only the object's size. In Lokalan, verification badges are demonstration tools for admin checks, but buyers should still read the product details and seller profile.",
+        imageUrl: asset("article-authentic-crafts"),
+        status: "PUBLISHED",
+        publishedAt: daysAgo(14),
+      },
+      {
+        titleId: "Perajin Perempuan dan Pertumbuhan Komunitas",
+        titleEn: "Women Artisans and Community Growth",
+        slug: "women-artisans-and-community-growth",
+        excerptId:
+          "Kelompok perajin dapat berbagi keterampilan, menjaga kualitas, dan membuka akses pasar secara bersama.",
+        excerptEn:
+          "Artisan groups can share skills, maintain quality, and expand market access together.",
+        contentId:
+          "Banyak kerajinan berkembang melalui kerja komunitas. Dalam kelompok kecil, perajin dapat membagi tahap produksi, mengajarkan teknik kepada anggota baru, dan menyepakati standar kualitas tanpa menghilangkan ciri tiap pembuat.\n\nAkses pasar digital memberi peluang baru, tetapi juga menuntut foto, pencatatan stok, dan deskripsi yang konsisten. Pekerjaan ini lebih mudah dikelola ketika pengetahuan dan tanggung jawab dibagi di dalam kelompok.\n\nPrototype Lokalan menampilkan model sederhana tersebut melalui profil seller, cerita produk, dan laporan demonstrasi. Tujuannya bukan menggantikan hubungan komunitas, melainkan menunjukkan bagaimana teknologi dapat mendukungnya.",
+        contentEn:
+          "Many crafts grow through community work. In small groups, artisans can divide production stages, teach techniques to new members, and agree on quality standards without removing each maker's character.\n\nDigital market access creates new opportunities, but it also requires consistent photographs, stock records, and descriptions. These tasks are easier to manage when knowledge and responsibility are shared within the group.\n\nThe Lokalan prototype presents a simple version of that model through seller profiles, product stories, and demonstration reports. Its purpose is not to replace community relationships, but to show how technology can support them.",
+        imageUrl: asset("article-artisan-community"),
+        status: "PUBLISHED",
+        publishedAt: daysAgo(21),
+      },
+      {
+        titleId: "Rancangan Pameran Kerajinan Digital",
+        titleEn: "Digital Craft Exhibition Draft",
+        slug: "digital-craft-exhibition-draft",
+        excerptId: "Draf internal untuk pengembangan konten setelah tugas akhir.",
+        excerptEn: "Internal draft for content development after the final project.",
+        contentId: "Draf ini tidak boleh tampil pada halaman publik.",
+        contentEn: "This draft must not appear on public pages.",
+        imageUrl: asset("article-product-stories"),
         status: "DRAFT",
       },
     ],
@@ -478,7 +516,7 @@ async function main() {
 
   const reviewProduct = createdProducts[3];
   const reviewOrderDate = daysAgo(12);
-  await prisma.order.create({
+  const reviewOrder = await prisma.order.create({
     data: {
       buyerId: buyer.id,
       sellerId: sellers[0].id,
@@ -535,6 +573,27 @@ async function main() {
           createdAt: reviewOrderDate,
         },
       },
+      refundRequests: {
+        create: {
+          buyerId: buyer.id,
+          reason: "Simulasi pengajuan refund yang sedang menunggu tinjauan admin.",
+          status: "OPEN",
+          createdAt: reviewOrderDate,
+        },
+      },
+    },
+    include: { items: true },
+  });
+
+  await prisma.review.create({
+    data: {
+      productId: reviewProduct.id,
+      orderId: reviewOrder.id,
+      orderItemId: reviewOrder.items[0].id,
+      buyerId: buyer.id,
+      rating: 4,
+      comment: "Ulasan demo ini menunggu moderasi admin.",
+      moderationStatus: "PENDING",
     },
   });
 
@@ -594,6 +653,100 @@ async function main() {
           ratePercent: 10,
           amount: Math.round((refundProduct.price + 25000) * 0.1),
           createdAt: shippedOrderDate,
+        },
+      },
+    },
+  });
+
+  const actionProduct = createdProducts[4];
+  const actionOrderDate = daysAgo(1);
+  await prisma.order.create({
+    data: {
+      buyerId: buyer.id,
+      sellerId: sellers[0].id,
+      shippingName: "Maya Buyer",
+      shippingPhone: "+628123456789",
+      shippingAddress: "Jl. Demo Nusantara No. 1",
+      shippingCity: "Jakarta",
+      shippingCountry: "Indonesia",
+      shippingOption: "Mock regular shipping",
+      subtotal: actionProduct.price,
+      shippingFee: 25000,
+      discount: 0,
+      total: actionProduct.price + 25000,
+      status: "PAID",
+      createdAt: actionOrderDate,
+      items: {
+        create: {
+          productId: actionProduct.id,
+          productNameId: actionProduct.nameId,
+          productNameEn: actionProduct.nameEn,
+          productImageUrl: actionProduct.images[0]?.url,
+          unitPrice: actionProduct.price,
+          quantity: 1,
+          total: actionProduct.price,
+        },
+      },
+      statusHistory: {
+        createMany: {
+          data: [
+            { toStatus: "WAITING_PAYMENT", changedById: buyer.id, note: "Seller action demo order created." },
+            { fromStatus: "WAITING_PAYMENT", toStatus: "PAID", changedById: buyer.id, note: "Mock payment completed." },
+          ],
+        },
+      },
+      transaction: {
+        create: {
+          paymentMethod: "Mock bank transfer",
+          mockReference: "MOCK-DEMO-ACTION",
+          status: "PAID",
+          amount: actionProduct.price + 25000,
+          paidAt: actionOrderDate,
+          createdAt: actionOrderDate,
+        },
+      },
+      commission: {
+        create: {
+          ratePercent: 10,
+          amount: Math.round((actionProduct.price + 25000) * 0.1),
+          createdAt: actionOrderDate,
+        },
+      },
+    },
+  });
+
+  await prisma.product.create({
+    data: {
+      sellerId: sellers[2].id,
+      categoryId: woven.id,
+      nameId: "Sampel Anyaman Menunggu Verifikasi",
+      nameEn: "Pending Woven Craft Sample",
+      slug: "pending-woven-craft-sample",
+      descriptionId: "Produk demonstrasi untuk antrean verifikasi admin.",
+      descriptionEn: "Demonstration product for the admin verification queue.",
+      price: 190000,
+      materialId: "Serat alam",
+      materialEn: "Natural fiber",
+      size: "20 x 16 cm",
+      stock: 5,
+      originRegion: "Lombok",
+      culturalStoryId: "Sampel internal yang tidak ditampilkan pada katalog publik.",
+      culturalStoryEn: "An internal sample that is not shown in the public catalog.",
+      verificationStatus: "PENDING",
+      isVerifiedProduct: false,
+      isActive: false,
+      images: {
+        create: {
+          url: asset("woven-bag"),
+          altId: "Sampel anyaman menunggu verifikasi",
+          altEn: "Pending woven craft sample",
+          sortOrder: 0,
+        },
+      },
+      verifications: {
+        create: {
+          status: "PENDING",
+          notes: "Seeded admin notification demo.",
         },
       },
     },

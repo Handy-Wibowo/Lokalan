@@ -175,7 +175,7 @@ Jalankan seluruh test:
 npm run test:e2e
 ```
 
-Test menggunakan `prisma/test.db`, bukan database demo `prisma/dev.db`. Data test selalu di-reset otomatis. Runner memilih port `3010`, lalu `3001`, dan menutup server test setelah selesai.
+Test menggunakan `prisma/test.db`, bukan database demo `prisma/dev.db`. Data test selalu di-reset otomatis. Runner memilih port `3010`, lalu `3001`, dan menutup server test setelah selesai. Pada Windows, runner otomatis memakai Microsoft Edge lokal jika Chromium Playwright belum tersedia.
 
 Untuk melihat browser selama test:
 
@@ -249,7 +249,7 @@ Pastikan internet dapat mengakses CDN Playwright, tutup proses instalasi lama, l
 npm run test:e2e:install
 ```
 
-Jika komputer sudah memiliki Chromium/Chrome yang kompatibel, test dapat diarahkan ke executable lokal:
+Pada Windows, Microsoft Edge lokal akan terdeteksi otomatis. Jika ingin memakai browser kompatibel lain, arahkan test ke executable tersebut:
 
 ```powershell
 $env:PLAYWRIGHT_EXECUTABLE_PATH="C:\path\ke\chrome.exe"

@@ -33,6 +33,8 @@ Main schema lives in `prisma/schema.prisma`.
 - `CommissionSetting`: default marketplace commission rate.
 - `Review`: one review per order item, submitted as pending and included in product rating only after admin approval.
 - `RefundRequest`: one request per order with buyer reason, admin note, reviewer, reviewed date, and mock status.
-- `BlogPost`: bilingual placeholder article model for demonstration content.
+- `BlogPost`: bilingual title, excerpt, full content, local image URL, publication status, and publication date. Public routes query only `PUBLISHED` records.
 
 All payment, shipping, commission, and refund records are local academic-demo data. The schema does not imply a connection to production providers.
+
+Notifications do not use a database model. Active items are calculated at request time from existing role-owned orders, reviews, refunds, products, sellers, and verification statuses.

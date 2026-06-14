@@ -14,7 +14,10 @@ Build and maintain a bilingual academic marketplace prototype for the Pengembang
 - Auth: `next-auth` credentials, JWT sessions, role stored on session.
 - Mutations: server actions under `src/features`.
 - Runtime ports: `npm run dev` and `npm start` prefer `3010`, then fall back to `3001`; the launcher sets `NEXTAUTH_URL` to the selected origin.
-- Browser tests: Playwright + Axe under `tests/e2e`, using isolated `prisma/test.db`, one worker, and Webpack dev mode for Windows path compatibility.
+- Browser tests: Playwright + Axe under `tests/e2e`, using isolated `prisma/test.db`, one worker, Webpack dev mode, and automatic local Edge detection on Windows.
+- Public content: three seeded bilingual cultural articles; draft articles are excluded from public lists/details.
+- SEO: localized metadata is built through `src/lib/metadata.ts` and resolves local assets against the active `NEXTAUTH_URL`.
+- Notifications: read-only role-specific items are calculated from existing transactional and verification data without a notification table or external provider.
 
 ## User Roles
 
@@ -40,6 +43,9 @@ Build and maintain a bilingual academic marketplace prototype for the Pengembang
 - Demo logins for buyer, seller, and admin.
 - Language switcher preserving the current page.
 - Language switching preserving the active hostname, port, query, and authenticated session.
+- Published-only article access and article slug preservation during language switching.
+- Localized public metadata and local-only image URLs.
+- Notification role isolation for buyer, seller, and admin.
 - Seller profile edits retaining the public slug and returning verification to `PENDING`.
 - Seller/admin mock analytics excluding `REFUNDED` transactions from gross sales.
 - Seller product CRUD and admin product verification.

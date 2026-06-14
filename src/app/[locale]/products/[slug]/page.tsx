@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -8,6 +9,29 @@ import { formatCurrency } from "@/lib/format";
 import { getDictionary, getLocaleFromParams, localize, withLocale } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
 import { defaultProductImage } from "@/lib/urls";
+import { localizedMetadata } from "@/lib/metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>;
+}): Promise<Metadata> {
+  const route = await params;
+  const locale = await getLocaleFromParams(Promise.resolve({ locale: route.locale }));
+  const product = await prisma.product.findFirst({
+    where: { slug: route.slug, isActive: true },
+    include: { images: { orderBy: { sortOrder: "asc" }, take: 1 } },
+  });
+  if (!product) notFound();
+
+  return localizedMetadata({
+    locale,
+    title: localize(locale, product, "name"),
+    description: localize(locale, product, "description"),
+    path: `/products/${product.slug}`,
+    image: product.images[0]?.url ?? defaultProductImage,
+  });
+}
 
 export default async function ProductDetailPage({
   params,

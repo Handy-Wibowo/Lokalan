@@ -1,11 +1,11 @@
 # TODO
 
-## Low Priority
+## Final Submission
 
-- Add SEO metadata per product/category/article.
-- Add blog article detail page.
-- Add local notification placeholders that do not send email or SMS.
-- Replace selected demo images with better local or seeded assets.
+- Review and merge the Milestone 5 branch.
+- Repeat clean-clone setup on a second Windows computer.
+- Rehearse the final bilingual demonstration with all three roles.
+- Prepare screenshots, course report, and presentation slides.
 
 ## Completed Presentation Readiness
 
@@ -22,6 +22,15 @@
 - Added accessible sales-trend and order-status charts without a chart dependency.
 - Added deterministic 2/12/22/45-day order seeds and a historical mock refund.
 - Preserved authenticated sessions when switching locale across local hostnames and ports.
+
+## Completed Milestone 5
+
+- Added published-only bilingual cultural article list and detail pages.
+- Added three complete seeded articles and kept draft content inaccessible.
+- Added bilingual public metadata with local Open Graph images.
+- Added role-isolated local notifications and active navigation counts.
+- Replaced selected hero, batik, artisan, and article images with local generated assets.
+- Extended Playwright, Axe, and responsive coverage; all 12 E2E tests pass.
 
 ## Out Of Academic Scope
 

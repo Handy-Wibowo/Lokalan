@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/lib/metadata";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Lokalan",
+  metadataBase: siteUrl,
+  title: {
+    default: "Lokalan",
+    template: "%s | Lokalan",
+  },
   description:
     "Bilingual MVP marketplace for verified Indonesian local handicrafts.",
 };

@@ -1,11 +1,31 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { ProductCard } from "@/components/product-card";
 import { EmptyState, PageShell, SectionHeader } from "@/components/ui";
 import { getDictionary, getLocaleFromParams, localize, type Locale, withLocale } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
+import { localizedMetadata } from "@/lib/metadata";
 
 type SearchParams = Record<string, string | string[] | undefined>;
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const locale = await getLocaleFromParams(params);
+  return localizedMetadata({
+    locale,
+    title: locale === "id" ? "Katalog Kerajinan" : "Handicraft Catalog",
+    description:
+      locale === "id"
+        ? "Temukan produk kerajinan lokal Indonesia berdasarkan kategori, asal daerah, harga, dan verifikasi."
+        : "Discover Indonesian handicrafts by category, origin region, price, and verification.",
+    path: "/products",
+    image: "/assets/batik-v2.png",
+  });
+}
 
 function value(params: SearchParams, key: string) {
   const raw = params[key];

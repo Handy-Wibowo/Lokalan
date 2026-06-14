@@ -7,6 +7,9 @@
 | Catalog search/filter | `/[locale]/products` | `ProductCard` | products, categories | Public | Done |
 | Product detail | `/[locale]/products/[slug]` | badges, cart forms | products, images, reviews | Public/Buyer | Done |
 | Artisan profile | `/[locale]/artisans/[slug]` | `ArtisanCard` | sellers, products | Public | Done |
+| Cultural articles | `/[locale]/articles`, `/[locale]/articles/[slug]` | article list/detail, `next/image` | blog_posts | Public | Done |
+| Bilingual public metadata | homepage, catalog, product, category, artisan, article routes | `localizedMetadata` | public content models | Public | Done |
+| Local role notifications | `/[locale]/notifications` | notification helper, header bell/count | existing orders/reviews/refunds/verifications | Buyer/Seller/Admin | Done |
 | Buyer auth | `/login`, `/register` | `LoginForm`, auth actions | users, carts | Buyer | Done |
 | Cart | `/cart` | cart actions | carts, cart_items | Buyer | Done |
 | Mock checkout | `/checkout` | checkout action | orders, order_items, transactions, commissions | Buyer | Done |
