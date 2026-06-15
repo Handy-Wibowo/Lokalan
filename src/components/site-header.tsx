@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Bell, LayoutDashboard, ShoppingCart, Store, UserRound } from "lucide-react";
+import { BrandLogo } from "@/components/brand-logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { LogoutButton } from "@/components/logout-button";
 import { SiteNavigation } from "@/components/site-navigation";
@@ -17,16 +18,8 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
   return (
     <header className="site-header sticky top-0 z-40 border-b border-stone-200 backdrop-blur-md">
       <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-3 px-4 lg:px-6">
-        <Link href={withLocale(locale)} className="flex min-w-0 items-center gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-emerald-800 text-[15px] font-extrabold text-white shadow-sm">
-              Lo
-          </span>
-          <span className="min-w-0">
-            <span className="block text-base font-extrabold text-stone-950">
-              {dict.brand}
-            </span>
-            <span className="hidden truncate text-xs text-stone-500 sm:block">{dict.tagline}</span>
-          </span>
+        <Link href={withLocale(locale)} className="shrink-0">
+          <BrandLogo />
         </Link>
 
         <div className="flex items-center gap-2">

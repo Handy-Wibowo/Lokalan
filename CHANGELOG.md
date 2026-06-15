@@ -4,6 +4,11 @@
 
 ### Changed
 
+- Adapted the Google Stitch redesign as a hybrid visual evolution while preserving Lokalan's real routes, data, IDR prices, role access, and mock business flows.
+- Added a geometric loom logo, Libre Caslon Text editorial typography, forest and terracotta brand tokens, and a bilingual structured footer.
+- Rebuilt the homepage around a cinematic hero, category collage, artisan stories, image-first products, and a cultural manifesto.
+- Reworked catalog filtering, product cards, product detail, artisan profiles, articles, auth pages, and role dashboards to share the updated visual language.
+- Added purposeful hero, image, hover, press, and navigation motion with reduced-motion support.
 - Added `PRODUCT.md` and `DESIGN.md` as the product and Modern Nusantara visual-system references.
 - Replaced the previous visual foundation with semantic light/dark tokens and Plus Jakarta Sans.
 - Refined the Lokalan wordmark, public header, mobile menu, notification count, language switcher, and shared UI controls.

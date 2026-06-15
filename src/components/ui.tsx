@@ -2,6 +2,8 @@ import Link from "next/link";
 import { clsx } from "clsx";
 import type { ReactNode } from "react";
 import type { OrderStatus, VerificationStatus } from "@prisma/client";
+import type { Locale } from "@/lib/i18n";
+import { orderStatusLabel } from "@/lib/format";
 
 export function PageShell({
   children,
@@ -14,7 +16,7 @@ export function PageShell({
     <main
       id="main-content"
       tabIndex={-1}
-      className={clsx("mx-auto w-full max-w-7xl px-4 py-8 md:py-10 lg:px-6", className)}
+      className={clsx("mx-auto w-full max-w-7xl px-4 py-9 md:py-12 lg:px-6", className)}
     >
       {children}
     </main>
@@ -26,21 +28,23 @@ export function SectionHeader({
   title,
   description,
   action,
+  editorial = false,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   action?: ReactNode;
+  editorial?: boolean;
 }) {
   return (
-    <div className="mb-7 flex flex-col gap-4 border-b border-stone-200 pb-5 md:flex-row md:items-end md:justify-between">
+    <div className="page-heading mb-8 flex flex-col gap-5 border-b border-stone-200 pb-6 md:flex-row md:items-end md:justify-between">
       <div>
         {eyebrow ? (
-          <p className="mb-2 text-xs font-bold uppercase text-emerald-700">
+          <p className="mb-2 text-xs font-bold text-terracotta">
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="text-2xl font-extrabold text-stone-950 md:text-3xl">
+        <h1 className={clsx("text-3xl text-stone-950 md:text-4xl", editorial ? "font-editorial" : "font-extrabold")}>
           {title}
         </h1>
         {description ? (
@@ -88,13 +92,25 @@ export function Badge({
   );
 }
 
-export function VerificationBadge({ status }: { status: VerificationStatus }) {
-  if (status === "APPROVED") return <Badge tone="emerald">Verified</Badge>;
-  if (status === "REJECTED") return <Badge tone="rose">Rejected</Badge>;
-  return <Badge tone="amber">Pending</Badge>;
+export function VerificationBadge({
+  status,
+  locale = "en",
+}: {
+  status: VerificationStatus;
+  locale?: Locale;
+}) {
+  if (status === "APPROVED") return <Badge tone="emerald">{locale === "id" ? "Terverifikasi" : "Verified"}</Badge>;
+  if (status === "REJECTED") return <Badge tone="rose">{locale === "id" ? "Ditolak" : "Rejected"}</Badge>;
+  return <Badge tone="amber">{locale === "id" ? "Menunggu" : "Pending"}</Badge>;
 }
 
-export function StatusBadge({ status }: { status: OrderStatus }) {
+export function StatusBadge({
+  status,
+  locale = "en",
+}: {
+  status: OrderStatus;
+  locale?: Locale;
+}) {
   const tone =
     status === "COMPLETED"
       ? "emerald"
@@ -103,7 +119,7 @@ export function StatusBadge({ status }: { status: OrderStatus }) {
         : status === "WAITING_PAYMENT"
           ? "amber"
           : "stone";
-  return <Badge tone={tone}>{status.replaceAll("_", " ")}</Badge>;
+  return <Badge tone={tone}>{orderStatusLabel(status, locale)}</Badge>;
 }
 
 export function StatCard({
@@ -114,9 +130,9 @@ export function StatCard({
   value: string | number;
 }) {
   return (
-    <div className="border-l-2 border-emerald-700 bg-white px-4 py-3">
+    <div className="stat-block rounded-xl bg-white px-5 py-4">
       <p className="text-xs font-semibold text-stone-500">{label}</p>
-      <p className="mt-1 text-2xl font-extrabold text-stone-950">{value}</p>
+      <p className="mt-2 text-2xl font-extrabold text-stone-950">{value}</p>
     </div>
   );
 }
@@ -124,7 +140,7 @@ export function StatCard({
 export function EmptyState({ message }: { message: string }) {
   return (
     <div
-      className="rounded-xl border border-dashed border-stone-300 bg-stone-50 p-10 text-center text-sm leading-6 text-stone-600"
+      className="empty-state rounded-xl border border-dashed border-stone-300 bg-stone-50 p-10 text-center text-sm leading-6 text-stone-600"
       role="status"
       aria-live="polite"
     >

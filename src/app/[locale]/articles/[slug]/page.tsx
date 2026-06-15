@@ -53,15 +53,16 @@ export default async function ArticleDetailPage({
           alt={title}
           fill
           priority
+          unoptimized
           sizes="100vw"
           className="object-cover"
         />
         <div className="absolute inset-0 bg-stone-950/55" />
         <div className="relative z-10 mx-auto flex h-full min-h-72 max-w-5xl flex-col justify-end px-4 py-8 text-white md:min-h-96 md:py-12 lg:px-6">
-          <p className="mb-3 text-sm font-black uppercase text-amber-300">
+          <p className="mb-3 text-sm font-bold text-amber-300">
             {locale === "id" ? "Cerita Budaya" : "Culture Story"}
           </p>
-          <h1 className="max-w-4xl text-3xl font-black leading-tight md:text-5xl">
+          <h1 className="font-editorial max-w-4xl text-4xl leading-[1.08] md:text-6xl">
             {title}
           </h1>
           <p className="mt-4 max-w-3xl text-base leading-7 text-stone-100">
@@ -84,7 +85,7 @@ export default async function ArticleDetailPage({
           </time>
         </div>
 
-        <article className="mx-auto max-w-3xl space-y-6 text-base leading-8 text-stone-700">
+        <article className="article-prose mx-auto max-w-3xl space-y-7 text-base leading-8 text-stone-700">
           {content.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}

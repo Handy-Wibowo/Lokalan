@@ -16,7 +16,7 @@ Lokalan is designed for local demonstration and coursework evaluation, not for p
 - Admin login, marketplace analytics, user/seller/product/category/order/review/refund/commission pages, verification, review moderation, and mock refund decisions.
 - Read-only local notifications calculated from existing buyer, seller, and admin data, with no email, SMS, or push provider.
 - Bilingual metadata for the main public pages and local generated images served from `public/assets`.
-- Modern Nusantara visual system with Plus Jakarta Sans, responsive editorial public pages, task-focused role dashboards, and automatic light/dark themes.
+- Hybrid Modern Nusantara visual system with a geometric loom logo, Libre Caslon Text for editorial storytelling, Plus Jakarta Sans for functional UI, responsive public pages, task-focused role dashboards, and automatic light/dark themes.
 - Role-based access control with password hashing.
 
 ## User Roles

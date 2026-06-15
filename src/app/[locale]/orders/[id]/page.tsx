@@ -51,7 +51,7 @@ export default async function OrderDetailPage({
         <div className="space-y-5">
           <Card className="p-5">
             <div className="mb-4 flex flex-wrap items-center gap-2">
-              <StatusBadge status={order.status} />
+              <StatusBadge status={order.status} locale={locale} />
               <span className="text-sm font-bold text-stone-600">
                 {orderStatusLabel(order.status, locale)}
               </span>

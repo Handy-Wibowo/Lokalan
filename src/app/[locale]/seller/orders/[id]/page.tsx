@@ -26,7 +26,7 @@ export default async function SellerOrderDetailPage({
       <SectionHeader title={`${locale === "id" ? "Pesanan" : "Order"} #${order.id.slice(-8)}`} />
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <Card className="p-5">
-          <StatusBadge status={order.status} />
+          <StatusBadge status={order.status} locale={locale} />
           <div className="mt-4 divide-y divide-stone-200">
             {order.items.map((item) => (
               <div key={item.id} className="flex justify-between gap-4 py-4">

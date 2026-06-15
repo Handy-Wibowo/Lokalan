@@ -50,9 +50,10 @@ export default async function CategoryPage({
       <SectionHeader
         title={localize(locale, category, "name")}
         description={localize(locale, category, "description")}
+        editorial
       />
       {category.products.length ? (
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {category.products.map((product, index) => (
             <ProductCard key={product.id} product={product} locale={locale} priority={index === 0} />
           ))}

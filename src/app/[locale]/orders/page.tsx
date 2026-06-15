@@ -25,7 +25,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
               <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div>
                   <div className="mb-2 flex flex-wrap items-center gap-2">
-                    <StatusBadge status={order.status} />
+                    <StatusBadge status={order.status} locale={locale} />
                     <span className="text-xs font-bold text-stone-500">
                       {formatDate(order.createdAt, locale)}
                     </span>

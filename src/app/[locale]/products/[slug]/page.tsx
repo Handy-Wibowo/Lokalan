@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { MapPin, PackageCheck, ShieldCheck, ShoppingBag, Sparkles, Star } from "lucide-react";
 import { addToCart } from "@/features/cart/actions";
 import { SubmitButton } from "@/components/submit-button";
 import { Badge, Card, PageShell, VerificationBadge } from "@/components/ui";
@@ -62,31 +63,31 @@ export default async function ProductDetailPage({
   const image = product.images[0]?.url ?? defaultProductImage;
 
   return (
-    <PageShell className="space-y-12">
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(22rem,.8fr)] lg:gap-12">
-        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-stone-100">
+    <PageShell className="space-y-16 md:space-y-24">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(22rem,.85fr)] lg:gap-14">
+        <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-stone-100">
           <Image src={image} alt={name} fill priority sizes="(min-width: 1024px) 58vw, 100vw" className="object-cover" />
-        </div>
-        <div className="space-y-6 lg:sticky lg:top-24 lg:h-fit">
-          <div className="flex flex-wrap gap-2">
-            <VerificationBadge status={product.verificationStatus} />
-            {product.isHandmade ? <Badge tone="amber">Handmade</Badge> : null}
-            {product.isLocalProduct ? <Badge>Local Product</Badge> : null}
+          <div className="absolute left-4 top-4 flex flex-wrap gap-2">
+            <VerificationBadge status={product.verificationStatus} locale={locale} />
+            {product.isHandmade ? <Badge tone="amber">{locale === "id" ? "Buatan tangan" : "Handmade"}</Badge> : null}
           </div>
+        </div>
+        <div className="space-y-7 lg:sticky lg:top-24 lg:h-fit">
           <div>
-            <p className="text-sm font-bold text-emerald-800">
-              {localize(locale, product.category, "name")} - {product.originRegion}
+            <p className="inline-flex items-center gap-2 text-sm font-bold text-terracotta">
+              <MapPin className="size-4" aria-hidden />
+              {localize(locale, product.category, "name")} · {product.originRegion}
             </p>
-            <h1 className="mt-2 text-3xl font-extrabold leading-tight text-stone-950 md:text-4xl">
+            <h1 className="font-editorial mt-3 text-4xl leading-[1.08] text-stone-950 md:text-6xl">
               {name}
             </h1>
-            <p className="mt-3 text-2xl font-extrabold text-emerald-800">
+            <p className="mt-4 text-xl font-extrabold text-emerald-800 md:text-2xl">
               {formatCurrency(product.price)}
             </p>
           </div>
-          <p className="leading-7 text-stone-700">{localize(locale, product, "description")}</p>
+          <p className="max-w-xl leading-7 text-stone-700">{localize(locale, product, "description")}</p>
 
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-stone-200 py-5 text-sm">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-stone-200 py-6 text-sm">
             <div>
               <dt className="text-stone-500">{dict.common.material}</dt>
               <dd className="mt-1 font-bold text-stone-950">{localize(locale, product, "material")}</dd>
@@ -101,11 +102,14 @@ export default async function ProductDetailPage({
             </div>
             <div>
               <dt className="text-stone-500">{dict.common.rating}</dt>
-              <dd className="mt-1 font-bold text-stone-950">★ {product.averageRating.toFixed(1)}</dd>
+              <dd className="mt-1 inline-flex items-center gap-1 font-bold text-stone-950">
+                <Star className="size-4 fill-current text-amber-600" aria-hidden />
+                {product.averageRating.toFixed(1)}
+              </dd>
             </div>
           </dl>
 
-          <div className="rounded-xl border border-stone-200 bg-white p-4 shadow-sm">
+          <div className="rounded-xl bg-white p-4 shadow-[var(--shadow-sm)]">
             <div className="flex flex-col gap-3 sm:flex-row">
               <form action={addToCart} className="flex flex-1 gap-2">
                 <input type="hidden" name="locale" value={locale} />
@@ -120,6 +124,7 @@ export default async function ProductDetailPage({
                   aria-label={locale === "id" ? "Jumlah produk" : "Product quantity"}
                 />
                 <SubmitButton className="btn-primary flex-1" pendingLabel={dict.common.processing}>
+                  <ShoppingBag className="size-4" aria-hidden />
                   {dict.common.addToCart}
                 </SubmitButton>
               </form>
@@ -132,16 +137,23 @@ export default async function ProductDetailPage({
                 </SubmitButton>
               </form>
             </div>
+            <p className="mt-3 inline-flex items-center gap-2 text-xs leading-5 text-stone-500">
+              <PackageCheck className="size-4 shrink-0" aria-hidden />
+              {locale === "id"
+                ? "Checkout dan pengiriman diproses sebagai simulasi akademik."
+                : "Checkout and shipping are processed as an academic simulation."}
+            </p>
           </div>
 
-          <div className="border-t border-stone-200 pt-5">
-            <h2 className="font-extrabold text-stone-950">
-              {locale === "id" ? "Profil Seller" : "Seller Profile"}
-            </h2>
-            <p className="mt-2 font-semibold text-stone-700">
-              {product.seller.storeName} - {product.seller.artisanName}
+          <div className="border-t border-stone-200 pt-6">
+            <p className="inline-flex items-center gap-2 text-xs font-bold text-emerald-800">
+              <ShieldCheck className="size-4" aria-hidden />
+              {locale === "id" ? "Dibuat oleh perajin Lokalan" : "Made by a Lokalan artisan"}
             </p>
-            <p className="mt-1 text-sm text-stone-600">{product.seller.location}</p>
+            <h2 className="font-editorial mt-2 text-2xl text-stone-950">{product.seller.storeName}</h2>
+            <p className="mt-1 text-sm text-stone-600">
+              {product.seller.artisanName} · {product.seller.location}
+            </p>
             <Link
               href={withLocale(locale, `/artisans/${product.seller.slug}`)}
               className="mt-3 inline-block text-sm font-bold text-emerald-800"
@@ -152,15 +164,32 @@ export default async function ProductDetailPage({
         </div>
       </div>
 
-      <section className="grid gap-6 border-y border-stone-200 py-10 lg:grid-cols-[minmax(12rem,.45fr)_minmax(0,1fr)] lg:gap-12">
-        <h2 className="text-2xl font-extrabold text-stone-950">{dict.common.story}</h2>
-        <p className="max-w-3xl text-base leading-8 text-stone-700">
-          {localize(locale, product, "culturalStory")}
-        </p>
+      <section className="product-story-grid reveal-section">
+        <div>
+          <Sparkles className="mb-5 size-5 text-terracotta" aria-hidden />
+          <h2 className="font-editorial text-4xl text-stone-950 md:text-5xl">{dict.common.story}</h2>
+          <p className="mt-5 max-w-2xl text-base leading-8 text-stone-700">
+            {localize(locale, product, "culturalStory")}
+          </p>
+        </div>
+        <div className="relative min-h-80 overflow-hidden rounded-xl bg-stone-100">
+          <Image
+            src={product.seller.logoUrl ?? image}
+            alt={product.seller.storeName}
+            fill
+            sizes="(min-width: 1024px) 45vw, 100vw"
+            className="object-cover"
+          />
+        </div>
       </section>
 
-      <section>
-        <h2 className="mb-5 text-2xl font-extrabold text-stone-950">{dict.common.reviews}</h2>
+      <section className="reveal-section">
+        <div className="mb-8 text-center">
+          <h2 className="font-editorial text-3xl text-stone-950 md:text-4xl">{dict.common.reviews}</h2>
+          <p className="mt-2 text-sm text-stone-500">
+            {locale === "id" ? "Ulasan yang telah melalui moderasi admin." : "Reviews approved through admin moderation."}
+          </p>
+        </div>
         <div className="grid gap-4 md:grid-cols-2">
           {product.reviews.length ? (
             product.reviews.map((review) => (

@@ -23,7 +23,7 @@ export function AnalyticsFiltersForm({
 }) {
   return (
     <form
-      className="mb-6 grid gap-3 rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:grid-cols-[1fr_1fr_auto_auto] sm:items-end"
+      className="mb-7 grid gap-3 rounded-xl border border-stone-200 bg-white p-4 sm:grid-cols-[1fr_1fr_auto_auto] sm:items-end"
       method="get"
       data-testid="analytics-filters"
     >
@@ -68,7 +68,7 @@ export function SalesTrendChart({
   const maximum = Math.max(...points.map((point) => point.value), 1);
 
   return (
-    <figure className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+    <figure className="rounded-xl border border-stone-200 bg-white p-5">
       <figcaption className="mb-5 text-lg font-extrabold text-stone-950">{title}</figcaption>
       <ul className="space-y-4">
         {points.map((point) => (
@@ -78,9 +78,9 @@ export function SalesTrendChart({
             aria-label={`${point.label}: ${formatCurrency(point.value)}`}
           >
             <span className="text-sm font-semibold text-stone-600">{point.label}</span>
-            <span className="h-3 overflow-hidden rounded-sm bg-stone-100" aria-hidden="true">
+              <span className="h-2 overflow-hidden rounded-sm bg-stone-100" aria-hidden="true">
               <span
-                className="block h-full bg-emerald-700"
+                className="analytics-bar block h-full bg-emerald-700"
                 style={{ width: `${(point.value / maximum) * 100}%` }}
               />
             </span>
@@ -110,7 +110,7 @@ export function OrderStatusBreakdown({
 }) {
   const maximum = Math.max(...Object.values(counts), 1);
   return (
-    <section className="rounded-xl border border-stone-200 bg-white p-5 shadow-sm">
+    <section className="rounded-xl border border-stone-200 bg-white p-5">
       <h2 className="mb-5 text-lg font-extrabold text-stone-950">{title}</h2>
       <ul className="space-y-4">
         {analyticsStatuses.map((status) => (
@@ -124,7 +124,7 @@ export function OrderStatusBreakdown({
               aria-hidden="true"
             >
               <span
-                className="block h-full bg-amber-500"
+                className="analytics-bar analytics-bar-accent block h-full bg-amber-500"
                 style={{ width: `${(counts[status] / maximum) * 100}%` }}
               />
             </span>

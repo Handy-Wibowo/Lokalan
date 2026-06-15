@@ -18,7 +18,7 @@ Build and maintain a bilingual academic marketplace prototype for the Pengembang
 - Public content: three seeded bilingual cultural articles; draft articles are excluded from public lists/details.
 - SEO: localized metadata is built through `src/lib/metadata.ts` and resolves local assets against the active `NEXTAUTH_URL`.
 - Notifications: read-only role-specific items are calculated from existing transactional and verification data without a notification table or external provider.
-- Design system: `PRODUCT.md` defines product intent and `DESIGN.md` defines the Modern Nusantara visual rules, semantic tokens, typography, responsive navigation, and motion.
+- Design system: `PRODUCT.md` defines product intent and `DESIGN.md` defines the hybrid Modern Nusantara rules adapted from Google Stitch. Public pages use Libre Caslon Text plus image-led editorial composition; functional UI uses Plus Jakarta Sans.
 - Theme: light and dark modes follow `prefers-color-scheme`; no stored theme preference or theme toggle is required.
 - Navigation: public pages use a compact responsive header; seller and admin pages use `RoleShell` with a desktop sidebar and mobile disclosure menu.
 

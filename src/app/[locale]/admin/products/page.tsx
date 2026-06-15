@@ -23,7 +23,7 @@ export default async function AdminProductsPage({ params }: { params: Promise<{ 
           <Card key={product.id} className="p-5">
             <div className="grid gap-4 lg:grid-cols-[1fr_520px]">
               <div>
-                <div className="mb-2 flex flex-wrap gap-2"><VerificationBadge status={product.verificationStatus} /></div>
+                <div className="mb-2 flex flex-wrap gap-2"><VerificationBadge status={product.verificationStatus} locale={locale} /></div>
                 <h2 className="font-black text-stone-950">{localize(locale, product, "name")}</h2>
                 <p className="mt-1 text-sm text-stone-600">
                   {product.seller.storeName} · {localize(locale, product.category, "name")} · {formatCurrency(product.price)}

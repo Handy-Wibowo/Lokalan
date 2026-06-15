@@ -14,7 +14,7 @@ export function CatalogFilters({
   const [open, setOpen] = useState(false);
 
   return (
-    <div className={`catalog-filters mb-7 ${open ? "is-open" : ""}`}>
+    <div className={`catalog-filters ${open ? "is-open" : ""}`}>
       <button
         className="catalog-filter-toggle"
         type="button"

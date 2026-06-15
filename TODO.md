@@ -41,6 +41,8 @@
 - Standardized shared controls, status badges, forms, stats, empty states, and route states.
 - Verified keyboard focus, reduced motion, mobile/tablet/desktop layouts, and light/dark Axe checks.
 - Made the full E2E suite deterministic by running each specification with a fresh test database and server.
+- Adapted the Google Stitch exploration into the existing Next.js component system without importing its hardcoded data, USD pricing, external imagery, or unsupported features.
+- Added the geometric loom wordmark, Libre Caslon editorial typography, image-first catalog cards, collection collage, richer product/artisan storytelling, and a bilingual truthful footer.
 
 ## Out Of Academic Scope
 

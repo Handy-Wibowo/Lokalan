@@ -37,7 +37,7 @@ export default async function SellerOrdersPage({ params }: { params: Promise<{ l
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div>
                   <div className="mb-2 flex flex-wrap gap-2">
-                    <StatusBadge status={order.status} />
+                    <StatusBadge status={order.status} locale={locale} />
                     <span className="text-xs font-bold text-stone-500">{formatDate(order.createdAt, locale)}</span>
                   </div>
                   <Link className="font-black text-stone-950" href={withLocale(locale, `/seller/orders/${order.id}`)}>

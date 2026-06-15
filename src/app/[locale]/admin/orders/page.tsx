@@ -20,7 +20,7 @@ export default async function AdminOrdersPage({ params }: { params: Promise<{ lo
           <Card key={order.id} className="p-4">
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
               <div>
-                <div className="mb-2 flex gap-2"><StatusBadge status={order.status} /></div>
+                <div className="mb-2 flex gap-2"><StatusBadge status={order.status} locale={locale} /></div>
                 <p className="font-black">#{order.id.slice(-8)} · {order.buyer.name} → {order.seller.storeName}</p>
                 <p className="text-sm text-stone-600">{formatDate(order.createdAt, locale)}</p>
                 {order.trackingNumber ? (

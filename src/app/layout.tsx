@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Libre_Caslon_Text, Plus_Jakarta_Sans } from "next/font/google";
 import { siteUrl } from "@/lib/metadata";
 import "./globals.css";
 
@@ -7,6 +7,13 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-plus-jakarta",
+});
+
+const libreCaslon = Libre_Caslon_Text({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-libre-caslon",
 });
 
 export const metadata: Metadata = {
@@ -26,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id">
-      <body className={plusJakartaSans.variable}>{children}</body>
+      <body className={`${plusJakartaSans.variable} ${libreCaslon.variable}`}>{children}</body>
     </html>
   );
 }

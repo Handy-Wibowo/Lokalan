@@ -20,7 +20,7 @@ Lokalan demonstrates a credible bilingual marketplace concept for the Pengembang
 
 ## Brand Personality
 
-Contemporary, grounded, and trustworthy. The interface should feel proud of Indonesian craft without using ornamental stereotypes or making operational work feel decorative.
+Curated, grounded, and trustworthy. Public discovery has a literary, image-led quality, while operational work remains direct. Indonesian character comes from authentic subjects, origins, and stories rather than ornamental stereotypes.
 
 ## Anti-references
 
@@ -36,6 +36,7 @@ Contemporary, grounded, and trustworthy. The interface should feel proud of Indo
 3. Use one consistent component vocabulary across buyer, seller, and admin surfaces.
 4. Preserve bilingual context, accessibility, and role clarity through every interaction.
 5. Prefer demonstrable reliability over production-commerce complexity.
+6. Treat external design explorations as references, never as a reason to replace real data or invent unsupported marketplace features.
 
 ## Accessibility & Inclusion
 

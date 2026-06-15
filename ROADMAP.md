@@ -55,6 +55,9 @@ Lokalan is an academic, local-first prototype. The roadmap prioritizes demonstra
 - Standardized buttons, badges, forms, stats, empty states, loading states, and transaction summaries. Done.
 - Verified keyboard focus, reduced motion, light/dark Axe checks, and mobile/tablet/desktop layouts. Done.
 - Stabilized the E2E launcher by isolating each specification with a fresh test database and server. Done.
+- Adapted the approved Google Stitch direction through a hybrid redesign instead of copying its static HTML. Done.
+- Added the loom identity, dual-font system, collection collage, image-first catalog, editorial product/artisan stories, and truthful footer navigation. Done.
+- Kept IDR, bilingual routes, database content, role menus, and academic mock flows unchanged. Done.
 
 ## Final Submission
 

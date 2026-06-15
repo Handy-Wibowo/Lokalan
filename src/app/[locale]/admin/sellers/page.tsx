@@ -19,7 +19,7 @@ export default async function AdminSellersPage({ params }: { params: Promise<{ l
             <Card className="p-5">
               <div className="grid gap-4 lg:grid-cols-[1fr_420px]">
                 <div>
-                  <div className="mb-2 flex flex-wrap gap-2"><VerificationBadge status={seller.verificationStatus} /></div>
+                  <div className="mb-2 flex flex-wrap gap-2"><VerificationBadge status={seller.verificationStatus} locale={locale} /></div>
                   <h2 className="font-black text-stone-950">{seller.storeName}</h2>
                   <p className="mt-1 text-sm text-stone-600">{seller.artisanName} · {seller.location} · {seller.user.email}</p>
                   <p className="mt-2 text-sm leading-6 text-stone-700">{localize(locale, seller, "description")}</p>

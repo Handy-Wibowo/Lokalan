@@ -27,7 +27,7 @@ export default async function SellerProfilePage({ params }: { params: Promise<{ 
         <div className="flex flex-col gap-5 md:flex-row">
           <Image src={seller.logoUrl ?? defaultSellerLogo} alt={seller.storeName} width={112} height={112} loading="eager" className="size-28 rounded-lg object-cover" />
           <div>
-            <VerificationBadge status={seller.verificationStatus} />
+            <VerificationBadge status={seller.verificationStatus} locale={locale} />
             <h1 className="mt-3 text-3xl font-black text-stone-950">{seller.storeName}</h1>
             <p className="mt-1 font-semibold text-stone-700">{seller.artisanName} · {seller.location}</p>
             <p className="mt-3 max-w-3xl leading-7 text-stone-700">{localize(locale, seller, "description")}</p>

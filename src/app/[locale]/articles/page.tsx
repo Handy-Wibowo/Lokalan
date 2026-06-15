@@ -40,13 +40,14 @@ export default async function ArticlesPage({
     <PageShell>
       <SectionHeader
         title={locale === "id" ? "Cerita Budaya" : "Culture Stories"}
+        editorial
         description={
           locale === "id"
             ? "Mengenal proses, nilai budaya, dan komunitas di balik kerajinan lokal Indonesia."
             : "Explore the processes, cultural values, and communities behind Indonesian handicrafts."
         }
       />
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-2">
         {posts.map((post, index) => (
           <Card
             key={post.id}
@@ -67,10 +68,10 @@ export default async function ArticlesPage({
                 />
               </div>
               <div className={`p-5 ${index === 0 ? "md:flex md:flex-col md:justify-center md:p-8" : ""}`}>
-                <p className="mb-2 text-xs font-bold text-emerald-700">
+                <p className="mb-2 text-xs font-bold text-terracotta">
                   {locale === "id" ? "Cerita Budaya" : "Culture Story"}
                 </p>
-                <h2 className={`${index === 0 ? "text-2xl md:text-3xl" : "text-xl"} font-extrabold leading-tight text-stone-950 group-hover:text-emerald-800`}>
+                <h2 className={`${index === 0 ? "text-3xl md:text-4xl" : "text-2xl"} font-editorial leading-tight text-stone-950 group-hover:text-emerald-800`}>
                   {localize(locale, post, "title")}
                 </h2>
                 <p className="mt-2 text-sm leading-6 text-stone-600">

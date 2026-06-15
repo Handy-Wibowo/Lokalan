@@ -87,6 +87,7 @@ export default async function ProductsPage({
     <PageShell>
       <SectionHeader
         title={dict.nav.products}
+        editorial
         description={
           locale === "id"
             ? "Cari kerajinan berdasarkan kata kunci, kategori, harga, asal daerah, rating, dan status verifikasi."
@@ -94,80 +95,91 @@ export default async function ProductsPage({
         }
       />
 
-      <CatalogFilters locale={locale}>
-      <form className="grid gap-3 md:grid-cols-6">
-        <label className="form-label md:col-span-2">
-          {dict.common.search}
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-2.5 size-4 text-stone-400" />
-            <input
-              className="form-input pl-9"
-              name="q"
-              defaultValue={value(query, "q")}
-              placeholder={locale === "id" ? "batik, Bali, kayu..." : "batik, Bali, wood..."}
-            />
-          </div>
-        </label>
-        <label className="form-label">
-          {dict.common.category}
-          <select className="form-select" name="category" defaultValue={value(query, "category") ?? ""}>
-            <option value="">{locale === "id" ? "Semua" : "All"}</option>
-            {categories.map((category) => (
-              <option key={category.id} value={category.slug}>
-                {localize(locale, category, "name")}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="form-label">
-          {dict.common.origin}
-          <input className="form-input" name="region" defaultValue={value(query, "region")} />
-        </label>
-        <label className="form-label">
-          Min
-          <input className="form-input" type="number" name="min" defaultValue={value(query, "min")} />
-        </label>
-        <label className="form-label">
-          Max
-          <input className="form-input" type="number" name="max" defaultValue={value(query, "max")} />
-        </label>
-        <label className="form-label">
-          {dict.common.rating}
-          <select className="form-select" name="rating" defaultValue={value(query, "rating") ?? ""}>
-            <option value="">Any</option>
-            <option value="4">4+</option>
-            <option value="4.5">4.5+</option>
-          </select>
-        </label>
-        <label className="flex items-center gap-2 text-sm font-bold text-stone-700 md:col-span-2">
-          <input type="checkbox" name="verified" defaultChecked={value(query, "verified") === "on"} />
-          {dict.common.verified}
-        </label>
-        <div className="flex gap-2 md:col-span-4 md:justify-end">
-          <Link className="btn-secondary" href={withLocale(locale, "/products")}>
-            {dict.common.reset}
-          </Link>
-          <button className="btn-primary" type="submit">
-            {dict.common.filter}
-          </button>
-        </div>
-      </form>
-      </CatalogFilters>
+      <div className="grid items-start gap-8 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-10">
+        <CatalogFilters locale={locale}>
+          <form className="space-y-5">
+            <label className="form-label">
+              {dict.common.search}
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-3 top-3 size-4 text-stone-400" />
+                <input
+                  className="form-input pl-9"
+                  name="q"
+                  defaultValue={value(query, "q")}
+                  placeholder={locale === "id" ? "batik, Bali, kayu..." : "batik, Bali, wood..."}
+                />
+              </div>
+            </label>
+            <label className="form-label">
+              {dict.common.category}
+              <select className="form-select" name="category" defaultValue={value(query, "category") ?? ""}>
+                <option value="">{locale === "id" ? "Semua kategori" : "All categories"}</option>
+                {categories.map((category) => (
+                  <option key={category.id} value={category.slug}>
+                    {localize(locale, category, "name")}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="form-label">
+              {dict.common.origin}
+              <input className="form-input" name="region" defaultValue={value(query, "region")} />
+            </label>
+            <div className="grid grid-cols-2 gap-3">
+              <label className="form-label">
+                {locale === "id" ? "Harga min." : "Min. price"}
+                <input className="form-input" type="number" name="min" defaultValue={value(query, "min")} />
+              </label>
+              <label className="form-label">
+                {locale === "id" ? "Harga maks." : "Max. price"}
+                <input className="form-input" type="number" name="max" defaultValue={value(query, "max")} />
+              </label>
+            </div>
+            <label className="form-label">
+              {dict.common.rating}
+              <select className="form-select" name="rating" defaultValue={value(query, "rating") ?? ""}>
+                <option value="">{locale === "id" ? "Semua rating" : "Any rating"}</option>
+                <option value="4">4+</option>
+                <option value="4.5">4.5+</option>
+              </select>
+            </label>
+            <label className="flex min-h-11 items-center gap-3 text-sm font-bold text-stone-700">
+              <input className="size-4 accent-emerald-800" type="checkbox" name="verified" defaultChecked={value(query, "verified") === "on"} />
+              {locale === "id" ? "Produk terverifikasi saja" : "Verified products only"}
+            </label>
+            <div className="grid grid-cols-2 gap-2">
+              <Link className="btn-secondary" href={withLocale(locale, "/products")}>
+                {dict.common.reset}
+              </Link>
+              <button className="btn-primary" type="submit">
+                {dict.common.filter}
+              </button>
+            </div>
+          </form>
+        </CatalogFilters>
 
-      {products.length ? (
-        <>
-          <p className="mb-4 text-sm font-semibold text-stone-600">
-            {products.length} {locale === "id" ? "produk ditemukan" : "products found"}
-          </p>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product, index) => (
-            <ProductCard key={product.id} product={product} locale={locale} priority={index === 0} />
-          ))}
-          </div>
-        </>
-      ) : (
-        <EmptyState message={dict.common.empty} />
-      )}
+        <section aria-label={locale === "id" ? "Hasil katalog" : "Catalog results"}>
+          {products.length ? (
+            <>
+              <div className="mb-6 flex items-center justify-between gap-4 border-b border-stone-200 pb-4">
+                <p className="text-sm font-semibold text-stone-600">
+                  {products.length} {locale === "id" ? "produk ditemukan" : "products found"}
+                </p>
+                <p className="hidden text-xs text-stone-500 sm:block">
+                  {locale === "id" ? "Harga dalam Rupiah Indonesia" : "Prices in Indonesian Rupiah"}
+                </p>
+              </div>
+              <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">
+                {products.map((product, index) => (
+                  <ProductCard key={product.id} product={product} locale={locale} priority={index === 0} />
+                ))}
+              </div>
+            </>
+          ) : (
+            <EmptyState message={dict.common.empty} />
+          )}
+        </section>
+      </div>
     </PageShell>
   );
 }

@@ -10,7 +10,7 @@
 | Cultural articles | `/[locale]/articles`, `/[locale]/articles/[slug]` | article list/detail, `next/image` | blog_posts | Public | Done |
 | Bilingual public metadata | homepage, catalog, product, category, artisan, article routes | `localizedMetadata` | public content models | Public | Done |
 | Local role notifications | `/[locale]/notifications` | notification helper, header bell/count | existing orders/reviews/refunds/verifications | Buyer/Seller/Admin | Done |
-| Modern Nusantara frontend | all UI routes | `SiteHeader`, `RoleShell`, `CatalogFilters`, shared UI, semantic tokens | n/a | All | Done |
+| Hybrid Modern Nusantara frontend | all UI routes | `BrandLogo`, `SiteHeader`, `SiteFooter`, `RoleShell`, `CatalogFilters`, shared UI, semantic tokens | n/a | All | Done |
 | System light/dark theme | all UI routes | CSS `prefers-color-scheme`, semantic color tokens | n/a | All | Done |
 | Buyer auth | `/login`, `/register` | `LoginForm`, auth actions | users, carts | Buyer | Done |
 | Cart | `/cart` | cart actions | carts, cart_items | Buyer | Done |

@@ -26,7 +26,7 @@ Gunakan password `Password123!` untuk seluruh akun demo.
 
 1. Buka `/id`, lalu tunjukkan homepage, produk, asal daerah, badge verifikasi, dan cerita budaya.
 2. Gunakan tombol `ID / EN` untuk membuktikan routing bilingual mempertahankan halaman.
-3. Tunjukkan komposisi editorial, filter katalog responsif, dan tema yang mengikuti pengaturan sistem.
+3. Tunjukkan logo loom, tipografi editorial, koleksi asimetris, kartu produk image-first, filter katalog responsif, dan tema yang mengikuti pengaturan sistem.
 4. Buka detail produk Batik Parang Klasik dan tunjukkan ulasan approved.
 5. Buka Cerita Budaya, pilih artikel, lalu ganti bahasa untuk menunjukkan slug tetap sama.
 6. Jelaskan bahwa draft artikel tidak muncul dan tidak dapat dibuka melalui route publik.
