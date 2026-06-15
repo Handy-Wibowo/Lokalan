@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { deleteSellerProduct } from "@/features/seller/actions";
-import { SellerNav } from "@/components/seller-nav";
-import { Card, EmptyState, PageShell, SectionHeader, VerificationBadge } from "@/components/ui";
+import { RoleShell } from "@/components/role-shell";
+import { Card, EmptyState, SectionHeader, VerificationBadge } from "@/components/ui";
 import { formatCurrency } from "@/lib/format";
 import { getDictionary, getLocaleFromParams, localize, withLocale } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
@@ -20,8 +20,7 @@ export default async function SellerProductsPage({ params }: { params: Promise<{
   });
 
   return (
-    <PageShell>
-      <SellerNav locale={locale} />
+    <RoleShell locale={locale} role="seller">
       <SectionHeader
         title={locale === "id" ? "Produk Seller" : "Seller Products"}
         action={<Link className="btn-primary" href={withLocale(locale, "/seller/products/new")}>{locale === "id" ? "Tambah Produk" : "Add Product"}</Link>}
@@ -33,7 +32,7 @@ export default async function SellerProductsPage({ params }: { params: Promise<{
               <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div>
                   <div className="mb-2 flex flex-wrap gap-2">
-                    <VerificationBadge status={product.verificationStatus} />
+                    <VerificationBadge status={product.verificationStatus} locale={locale} />
                   </div>
                   <h2 className="font-black text-stone-950">{localize(locale, product, "name")}</h2>
                   <p className="mt-1 text-sm text-stone-600">{localize(locale, product.category, "name")} · {formatCurrency(product.price)} · {dict.common.stock}: {product.stock}</p>
@@ -53,6 +52,6 @@ export default async function SellerProductsPage({ params }: { params: Promise<{
       ) : (
         <EmptyState message={dict.common.empty} />
       )}
-    </PageShell>
+    </RoleShell>
   );
 }

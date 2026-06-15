@@ -1,6 +1,6 @@
 import { verifyProduct } from "@/features/admin/actions";
-import { AdminNav } from "@/components/admin-nav";
-import { Card, PageShell, SectionHeader, VerificationBadge } from "@/components/ui";
+import { RoleShell } from "@/components/role-shell";
+import { Card, SectionHeader, VerificationBadge } from "@/components/ui";
 import { formatCurrency } from "@/lib/format";
 import { getDictionary, getLocaleFromParams, localize } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
@@ -16,15 +16,14 @@ export default async function AdminProductsPage({ params }: { params: Promise<{ 
     orderBy: { createdAt: "desc" },
   });
   return (
-    <PageShell>
-      <AdminNav locale={locale} />
+    <RoleShell locale={locale} role="admin">
       <SectionHeader title={locale === "id" ? "Verifikasi Produk" : "Product Verification"} />
       <div className="space-y-4">
         {products.map((product) => (
           <Card key={product.id} className="p-5">
             <div className="grid gap-4 lg:grid-cols-[1fr_520px]">
               <div>
-                <div className="mb-2 flex flex-wrap gap-2"><VerificationBadge status={product.verificationStatus} /></div>
+                <div className="mb-2 flex flex-wrap gap-2"><VerificationBadge status={product.verificationStatus} locale={locale} /></div>
                 <h2 className="font-black text-stone-950">{localize(locale, product, "name")}</h2>
                 <p className="mt-1 text-sm text-stone-600">
                   {product.seller.storeName} · {localize(locale, product.category, "name")} · {formatCurrency(product.price)}
@@ -53,6 +52,6 @@ export default async function AdminProductsPage({ params }: { params: Promise<{ 
           </Card>
         ))}
       </div>
-    </PageShell>
+    </RoleShell>
   );
 }

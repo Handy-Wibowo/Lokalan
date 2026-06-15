@@ -8,8 +8,8 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
       <SectionHeader title={locale === "id" ? "Kebijakan Privasi" : "Privacy Policy"} />
       <Card className="p-6 leading-7 text-stone-700">
         {locale === "id"
-          ? "Placeholder kebijakan privasi untuk MVP. Versi legal final harus ditinjau sebelum peluncuran produksi."
-          : "Privacy policy placeholder for the MVP. Final legal copy should be reviewed before production launch."}
+          ? "Placeholder kebijakan privasi untuk prototype akademik. Gunakan hanya data demonstrasi dan jangan memasukkan data pribadi atau pembayaran nyata."
+          : "Privacy policy placeholder for the academic prototype. Use demonstration data only and do not enter real personal or payment information."}
       </Card>
     </PageShell>
   );

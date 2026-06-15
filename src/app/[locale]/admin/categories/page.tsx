@@ -1,6 +1,6 @@
 import { createCategory } from "@/features/admin/actions";
-import { AdminNav } from "@/components/admin-nav";
-import { Card, PageShell, SectionHeader } from "@/components/ui";
+import { RoleShell } from "@/components/role-shell";
+import { Card, SectionHeader } from "@/components/ui";
 import { getDictionary, getLocaleFromParams, localize } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
@@ -11,8 +11,7 @@ export default async function AdminCategoriesPage({ params }: { params: Promise<
   await requireUser(locale, ["ADMIN"]);
   const categories = await prisma.category.findMany({ orderBy: { nameEn: "asc" } });
   return (
-    <PageShell>
-      <AdminNav locale={locale} />
+    <RoleShell locale={locale} role="admin">
       <SectionHeader title={locale === "id" ? "Kelola Kategori" : "Manage Categories"} />
       <div className="grid gap-6 lg:grid-cols-[1fr_420px]">
         <div className="space-y-3">
@@ -36,6 +35,6 @@ export default async function AdminCategoriesPage({ params }: { params: Promise<
           </form>
         </Card>
       </div>
-    </PageShell>
+    </RoleShell>
   );
 }

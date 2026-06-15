@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { removeCartItem, updateCartItem } from "@/features/cart/actions";
+import { SubmitButton } from "@/components/submit-button";
 import { Card, EmptyState, PageShell, SectionHeader } from "@/components/ui";
 import { formatCurrency } from "@/lib/format";
 import { getDictionary, getLocaleFromParams, localize, withLocale } from "@/lib/i18n";
@@ -35,11 +37,15 @@ export default async function CartPage({ params }: { params: Promise<{ locale: s
             {items.map((item) => (
               <Card key={item.id} className="p-4">
                 <div className="flex flex-col gap-4 sm:flex-row">
-                  <img
-                    src={item.product.images[0]?.url ?? defaultProductImage}
-                    alt={localize(locale, item.product, "name")}
-                    className="aspect-[4/3] w-full rounded-lg object-cover sm:w-40"
-                  />
+                  <div className="relative aspect-[4/3] w-full shrink-0 sm:w-40">
+                    <Image
+                      src={item.product.images[0]?.url ?? defaultProductImage}
+                      alt={localize(locale, item.product, "name")}
+                      fill
+                      sizes="(min-width: 640px) 160px, 100vw"
+                      className="rounded-lg object-cover"
+                    />
+                  </div>
                   <div className="flex-1">
                     <Link
                       href={withLocale(locale, `/products/${item.product.slug}`)}
@@ -53,13 +59,21 @@ export default async function CartPage({ params }: { params: Promise<{ locale: s
                       <form action={updateCartItem} className="flex gap-2">
                         <input type="hidden" name="locale" value={locale} />
                         <input type="hidden" name="itemId" value={item.id} />
-                        <input className="form-input w-24" type="number" name="quantity" min="1" max={item.product.stock} defaultValue={item.quantity} />
-                        <button className="btn-secondary" type="submit">{dict.common.save}</button>
+                        <input
+                          className="form-input w-24"
+                          type="number"
+                          name="quantity"
+                          min="1"
+                          max={item.product.stock}
+                          defaultValue={item.quantity}
+                          aria-label={locale === "id" ? "Jumlah produk" : "Product quantity"}
+                        />
+                        <SubmitButton className="btn-secondary" pendingLabel={dict.common.saving}>{dict.common.save}</SubmitButton>
                       </form>
                       <form action={removeCartItem}>
                         <input type="hidden" name="locale" value={locale} />
                         <input type="hidden" name="itemId" value={item.id} />
-                        <button className="btn-secondary" type="submit">{dict.common.delete}</button>
+                        <SubmitButton className="btn-secondary" pendingLabel={dict.common.processing}>{dict.common.delete}</SubmitButton>
                       </form>
                     </div>
                   </div>
@@ -67,8 +81,8 @@ export default async function CartPage({ params }: { params: Promise<{ locale: s
               </Card>
             ))}
           </div>
-          <Card className="h-fit p-5">
-            <h2 className="text-lg font-black text-stone-950">{dict.cart.summary}</h2>
+          <Card className="h-fit p-5 lg:sticky lg:top-24">
+            <h2 className="text-lg font-extrabold text-stone-950">{dict.cart.summary}</h2>
             <div className="mt-4 flex justify-between text-sm">
               <span>Subtotal</span>
               <strong>{formatCurrency(subtotal)}</strong>

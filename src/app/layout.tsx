@@ -1,8 +1,27 @@
 import type { Metadata } from "next";
+import { Libre_Caslon_Text, Plus_Jakarta_Sans } from "next/font/google";
+import { siteUrl } from "@/lib/metadata";
 import "./globals.css";
 
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-plus-jakarta",
+});
+
+const libreCaslon = Libre_Caslon_Text({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+  variable: "--font-libre-caslon",
+});
+
 export const metadata: Metadata = {
-  title: "PasarKriya",
+  metadataBase: siteUrl,
+  title: {
+    default: "Lokalan",
+    template: "%s | Lokalan",
+  },
   description:
     "Bilingual MVP marketplace for verified Indonesian local handicrafts.",
 };
@@ -14,7 +33,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id">
-      <body>{children}</body>
+      <body className={`${plusJakartaSans.variable} ${libreCaslon.variable}`}>{children}</body>
     </html>
   );
 }

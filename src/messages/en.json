@@ -1,5 +1,5 @@
 {
-  "brand": "PasarKriya",
+  "brand": "Lokalan",
   "tagline": "Verified Indonesian local handicraft marketplace.",
   "nav": {
     "home": "Home",
@@ -12,17 +12,18 @@
     "admin": "Admin",
     "login": "Log in",
     "register": "Register",
-    "logout": "Log out"
+    "logout": "Log out",
+    "notifications": "Notifications"
   },
   "home": {
-    "heroTitle": "Indonesian local crafts, with the stories of where they come from.",
-    "heroSubtitle": "Discover authentic batik, woven craft, wood carving, ceramics, and souvenirs from local artisans/UMKM with product verification and safe mock transactions.",
-    "browse": "Browse Products",
+    "heroTitle": "Nusantara heritage, curated for you.",
+    "heroSubtitle": "Discover authentic craft, regional origins, and artisan stories in one bilingual marketplace.",
+    "browse": "Explore Collections",
     "sell": "Become a Seller",
     "featuredProducts": "Featured Products",
     "categories": "Categories",
     "featuredArtisans": "Featured Artisans",
-    "platformIntro": "PasarKriya helps buyers understand cultural value, origin region, and authenticity before purchasing."
+    "platformIntro": "Lokalan helps buyers understand cultural value, origin region, and authenticity before purchasing."
   },
   "common": {
     "search": "Search",
@@ -44,6 +45,8 @@
     "create": "Create",
     "edit": "Edit",
     "delete": "Delete",
+    "saving": "Saving...",
+    "processing": "Processing...",
     "status": "Status",
     "total": "Total",
     "empty": "No data yet.",
@@ -55,7 +58,7 @@
     "name": "Name",
     "buyerRegister": "Buyer Registration",
     "sellerRegister": "Seller/UMKM Registration",
-    "loginTitle": "Log in to PasarKriya",
+    "loginTitle": "Log in to Lokalan",
     "demoHint": "Demo: buyer@example.com, seller@example.com, admin@example.com / Password123!"
   },
   "cart": {
@@ -71,6 +74,18 @@
     "voucher": "Voucher/Promo",
     "placeOrder": "Create Mock Order"
   },
+  "postPurchase": {
+    "tracking": "Mock Tracking Number",
+    "writeReview": "Write a Review",
+    "reviewComment": "Tell us about your experience with this product.",
+    "submitReview": "Submit Review",
+    "reviewPending": "The review becomes public after admin approval.",
+    "refundTitle": "Complaint / Mock Refund",
+    "refundReason": "Describe the reason for your request.",
+    "submitRefund": "Submit Mock Refund",
+    "refundNotice": "This request is a simulation and does not return real money.",
+    "adminNote": "Admin Note"
+  },
   "dashboard": {
     "sellerTitle": "Seller Dashboard",
     "adminTitle": "Admin Dashboard",
@@ -80,5 +95,14 @@
     "commission": "Commission",
     "users": "Users",
     "sellers": "Sellers"
+  },
+  "analytics": {
+    "grossSales": "Mock Gross Sales",
+    "netRevenue": "Mock Net Revenue",
+    "refunds": "Mock Refunds",
+    "salesTrend": "Sales Trend",
+    "orderStatus": "Order Status Distribution",
+    "filteredOrders": "Filtered Orders",
+    "activeProducts": "Active Products"
   }
 }

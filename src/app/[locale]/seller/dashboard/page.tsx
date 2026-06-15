@@ -1,31 +1,34 @@
-import { SellerNav } from "@/components/seller-nav";
-import { PageShell, SectionHeader, StatCard } from "@/components/ui";
-import { formatCurrency } from "@/lib/format";
+import { SellerAnalyticsView } from "@/components/analytics";
+import { RoleShell } from "@/components/role-shell";
+import { parseAnalyticsFilters } from "@/lib/analytics";
 import { getDictionary, getLocaleFromParams } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 
-export default async function SellerDashboardPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function SellerDashboardPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const locale = await getLocaleFromParams(params);
   const dict = getDictionary(locale);
   const user = await requireUser(locale, ["SELLER"]);
   const seller = await prisma.seller.findUnique({ where: { userId: user.id } });
   if (!seller) return null;
-  const [productCount, orderCount, revenue] = await Promise.all([
-    prisma.product.count({ where: { sellerId: seller.id, isActive: true } }),
-    prisma.order.count({ where: { sellerId: seller.id } }),
-    prisma.order.aggregate({ where: { sellerId: seller.id }, _sum: { total: true } }),
-  ]);
+  const filters = parseAnalyticsFilters(await searchParams);
 
   return (
-    <PageShell>
-      <SellerNav locale={locale} />
-      <SectionHeader title={dict.dashboard.sellerTitle} description={seller.storeName} />
-      <div className="grid gap-4 md:grid-cols-3">
-        <StatCard label={dict.dashboard.products} value={productCount} />
-        <StatCard label={dict.dashboard.orders} value={orderCount} />
-        <StatCard label={dict.dashboard.revenue} value={formatCurrency(revenue._sum.total ?? 0)} />
-      </div>
-    </PageShell>
+    <RoleShell locale={locale} role="seller">
+      <SellerAnalyticsView
+        locale={locale}
+        sellerId={seller.id}
+        storeName={seller.storeName}
+        filters={filters}
+        basePath="/seller/dashboard"
+        title={dict.dashboard.sellerTitle}
+      />
+    </RoleShell>
   );
 }

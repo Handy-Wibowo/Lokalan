@@ -1,4 +1,5 @@
 import { createMockCheckout } from "@/features/checkout/actions";
+import { SubmitButton } from "@/components/submit-button";
 import { Card, PageShell, SectionHeader } from "@/components/ui";
 import { formatCurrency } from "@/lib/format";
 import { getDictionary, getLocaleFromParams, localize } from "@/lib/i18n";
@@ -77,14 +78,14 @@ export default async function CheckoutPage({ params }: { params: Promise<{ local
               {dict.checkout.voucher}
               <input className="form-input" name="voucherCode" placeholder="LOKAL10" />
             </label>
-            <button className="btn-primary md:col-span-2" type="submit" disabled={!items.length}>
+            <SubmitButton className="btn-primary md:col-span-2" pendingLabel={dict.common.processing} disabled={!items.length}>
               {dict.checkout.placeOrder}
-            </button>
+            </SubmitButton>
           </form>
         </Card>
 
-        <Card className="h-fit p-5">
-          <h2 className="text-lg font-black text-stone-950">{dict.cart.summary}</h2>
+        <Card className="h-fit p-5 lg:sticky lg:top-24">
+          <h2 className="text-lg font-extrabold text-stone-950">{dict.cart.summary}</h2>
           <div className="mt-4 space-y-3 text-sm">
             {items.map((item) => (
               <div key={item.id} className="flex justify-between gap-3">

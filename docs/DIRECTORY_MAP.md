@@ -4,14 +4,23 @@
 - `src/app/[locale]`: bilingual routed UI for `/id` and `/en`.
 - `src/app/api/auth/[...nextauth]`: Auth.js route handler.
 - `src/app/api/locale`: language switch cookie redirect.
-- `src/components`: shared UI, navigation, product/artisan cards, forms.
+- `src/components`: shared UI, navigation, product/artisan cards, forms, and accessible analytics views.
+- `PRODUCT.md`: product intent, audience, experience principles, and visual design read.
+- `DESIGN.md`: Modern Nusantara tokens, typography, layout, responsive, theme, accessibility, and motion rules.
 - `src/features`: server actions grouped by auth, cart, checkout, seller, and admin.
-- `src/lib`: Prisma client, auth config, permissions, i18n, formatting, slug and URL helpers.
+- `src/lib`: Prisma client, auth config, permissions, i18n, formatting, analytics, metadata, notification, slug, and URL helpers.
 - `src/messages`: Indonesian and English UI dictionaries.
 - `src/types`: NextAuth TypeScript session/JWT augmentation.
 - `prisma/schema.prisma`: database schema.
-- `prisma/seed.js`: demo accounts, products, sellers, orders, and reviews.
+- `prisma/seed.js`: demo accounts, products, sellers, cultural articles, notification queues, reviews, and dated order/refund scenarios.
 - `prisma/init.sql`: SQL bootstrap used by `npm run db:reset`.
-- `public/assets`: generated demo bitmap assets.
+- `public/assets`: local generated product, artisan, hero, and article bitmap assets.
 - `docs`: implementation and product documentation.
+- `docs/INSTALLATION_GUIDE.md`: beginner Windows setup, run, update, reset, and troubleshooting guide.
+- `docs/PRESENTATION_SCENARIO.md`: repeatable buyer, seller, and admin demonstration sequence.
 - `scripts/reset-db.js`: local SQLite reset helper.
+- `scripts/run-next.js`: selects port `3010` or fallback `3001` and starts Next.js.
+- `scripts/reset-test-db.mjs`: recreates isolated `prisma/test.db` for Playwright.
+- `scripts/run-e2e.mjs`: selects a free Lokalan port, detects local Edge on Windows, and runs each Playwright specification with a fresh test database and server.
+- `tests/e2e`: critical role, business-flow, accessibility, locale, and responsive browser tests.
+- `playwright.config.ts`: single-worker Chromium configuration for deterministic SQLite tests.

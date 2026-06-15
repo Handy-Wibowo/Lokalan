@@ -1,5 +1,5 @@
-import { AdminNav } from "@/components/admin-nav";
-import { Card, PageShell, SectionHeader } from "@/components/ui";
+import { RoleShell } from "@/components/role-shell";
+import { Card, SectionHeader } from "@/components/ui";
 import { formatDate } from "@/lib/format";
 import { getLocaleFromParams } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
@@ -10,8 +10,7 @@ export default async function AdminUsersPage({ params }: { params: Promise<{ loc
   await requireUser(locale, ["ADMIN"]);
   const users = await prisma.user.findMany({ orderBy: { createdAt: "desc" } });
   return (
-    <PageShell>
-      <AdminNav locale={locale} />
+    <RoleShell locale={locale} role="admin">
       <SectionHeader title={locale === "id" ? "Kelola Pengguna" : "Manage Users"} />
       <Card className="overflow-x-auto p-4">
         <table className="w-full text-left text-sm">
@@ -23,6 +22,6 @@ export default async function AdminUsersPage({ params }: { params: Promise<{ loc
           </tbody>
         </table>
       </Card>
-    </PageShell>
+    </RoleShell>
   );
 }

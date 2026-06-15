@@ -1,5 +1,5 @@
-import { SellerNav } from "@/components/seller-nav";
-import { Card, EmptyState, PageShell, SectionHeader } from "@/components/ui";
+import { RoleShell } from "@/components/role-shell";
+import { Card, EmptyState, SectionHeader } from "@/components/ui";
 import { getDictionary, getLocaleFromParams, localize } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
@@ -10,13 +10,15 @@ export default async function SellerReviewsPage({ params }: { params: Promise<{ 
   const user = await requireUser(locale, ["SELLER"]);
   const seller = await prisma.seller.findUnique({ where: { userId: user.id } });
   const reviews = await prisma.review.findMany({
-    where: { product: { sellerId: seller?.id } },
+    where: {
+      moderationStatus: "APPROVED",
+      product: { sellerId: seller?.id },
+    },
     include: { buyer: true, product: true },
     orderBy: { createdAt: "desc" },
   });
   return (
-    <PageShell>
-      <SellerNav locale={locale} />
+    <RoleShell locale={locale} role="seller">
       <SectionHeader title={locale === "id" ? "Ulasan Produk" : "Product Reviews"} />
       {reviews.length ? (
         <div className="grid gap-4 md:grid-cols-2">
@@ -32,6 +34,6 @@ export default async function SellerReviewsPage({ params }: { params: Promise<{ 
       ) : (
         <EmptyState message={dict.common.empty} />
       )}
-    </PageShell>
+    </RoleShell>
   );
 }

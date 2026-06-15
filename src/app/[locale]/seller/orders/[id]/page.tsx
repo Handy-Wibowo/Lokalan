@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { SellerNav } from "@/components/seller-nav";
-import { Card, PageShell, SectionHeader, StatusBadge } from "@/components/ui";
+import { RoleShell } from "@/components/role-shell";
+import { Card, SectionHeader, StatusBadge } from "@/components/ui";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { getLocaleFromParams, localize } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
@@ -22,12 +22,11 @@ export default async function SellerOrderDetailPage({
   if (!order) notFound();
 
   return (
-    <PageShell>
-      <SellerNav locale={locale} />
+    <RoleShell locale={locale} role="seller">
       <SectionHeader title={`${locale === "id" ? "Pesanan" : "Order"} #${order.id.slice(-8)}`} />
       <div className="grid gap-6 lg:grid-cols-[1fr_360px]">
         <Card className="p-5">
-          <StatusBadge status={order.status} />
+          <StatusBadge status={order.status} locale={locale} />
           <div className="mt-4 divide-y divide-stone-200">
             {order.items.map((item) => (
               <div key={item.id} className="flex justify-between gap-4 py-4">
@@ -45,6 +44,11 @@ export default async function SellerOrderDetailPage({
           <p>{order.buyer.name}</p>
           <p>{order.shippingPhone}</p>
           <p>{order.shippingAddress}, {order.shippingCity}</p>
+          {order.trackingNumber ? (
+            <p className="mt-3 font-bold text-emerald-800">
+              {locale === "id" ? "Resi mock" : "Mock tracking"}: {order.trackingNumber}
+            </p>
+          ) : null}
           <p className="mt-4 text-lg font-black text-emerald-800">{formatCurrency(order.total)}</p>
           <h2 className="mt-5 font-black text-stone-950">History</h2>
           {order.statusHistory.map((history) => (
@@ -54,6 +58,6 @@ export default async function SellerOrderDetailPage({
           ))}
         </Card>
       </div>
-    </PageShell>
+    </RoleShell>
   );
 }

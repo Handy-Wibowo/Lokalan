@@ -2,6 +2,8 @@ import Link from "next/link";
 import { clsx } from "clsx";
 import type { ReactNode } from "react";
 import type { OrderStatus, VerificationStatus } from "@prisma/client";
+import type { Locale } from "@/lib/i18n";
+import { orderStatusLabel } from "@/lib/format";
 
 export function PageShell({
   children,
@@ -11,7 +13,11 @@ export function PageShell({
   className?: string;
 }) {
   return (
-    <main className={clsx("mx-auto w-full max-w-7xl px-4 py-8 lg:px-6", className)}>
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className={clsx("mx-auto w-full max-w-7xl px-4 py-9 md:py-12 lg:px-6", className)}
+    >
       {children}
     </main>
   );
@@ -22,25 +28,29 @@ export function SectionHeader({
   title,
   description,
   action,
+  editorial = false,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   action?: ReactNode;
+  editorial?: boolean;
 }) {
   return (
-    <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <div className="page-heading mb-8 flex flex-col gap-5 border-b border-stone-200 pb-6 md:flex-row md:items-end md:justify-between">
       <div>
         {eyebrow ? (
-          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-emerald-700">
+          <p className="mb-2 text-xs font-bold text-terracotta">
             {eyebrow}
           </p>
         ) : null}
-        <h1 className="text-2xl font-black tracking-tight text-stone-950 md:text-3xl">
+        <h1 className={clsx("text-3xl text-stone-950 md:text-4xl", editorial ? "font-editorial" : "font-extrabold")}>
           {title}
         </h1>
         {description ? (
-          <p className="mt-2 max-w-3xl text-sm leading-6 text-stone-600">{description}</p>
+          <p className="mt-2 max-w-3xl text-sm leading-6 text-stone-600 md:text-base">
+            {description}
+          </p>
         ) : null}
       </div>
       {action}
@@ -56,7 +66,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <div className={clsx("rounded-lg border border-stone-200 bg-white shadow-sm", className)}>
+    <div className={clsx("surface rounded-xl", className)}>
       {children}
     </div>
   );
@@ -76,19 +86,31 @@ export function Badge({
     rose: "border-rose-200 bg-rose-50 text-rose-800",
   };
   return (
-    <span className={clsx("inline-flex rounded-md border px-2 py-1 text-xs font-bold", tones[tone])}>
+    <span className={clsx("inline-flex rounded-full border px-2.5 py-1 text-xs font-bold", tones[tone])}>
       {children}
     </span>
   );
 }
 
-export function VerificationBadge({ status }: { status: VerificationStatus }) {
-  if (status === "APPROVED") return <Badge tone="emerald">Verified</Badge>;
-  if (status === "REJECTED") return <Badge tone="rose">Rejected</Badge>;
-  return <Badge tone="amber">Pending</Badge>;
+export function VerificationBadge({
+  status,
+  locale = "en",
+}: {
+  status: VerificationStatus;
+  locale?: Locale;
+}) {
+  if (status === "APPROVED") return <Badge tone="emerald">{locale === "id" ? "Terverifikasi" : "Verified"}</Badge>;
+  if (status === "REJECTED") return <Badge tone="rose">{locale === "id" ? "Ditolak" : "Rejected"}</Badge>;
+  return <Badge tone="amber">{locale === "id" ? "Menunggu" : "Pending"}</Badge>;
 }
 
-export function StatusBadge({ status }: { status: OrderStatus }) {
+export function StatusBadge({
+  status,
+  locale = "en",
+}: {
+  status: OrderStatus;
+  locale?: Locale;
+}) {
   const tone =
     status === "COMPLETED"
       ? "emerald"
@@ -97,7 +119,7 @@ export function StatusBadge({ status }: { status: OrderStatus }) {
         : status === "WAITING_PAYMENT"
           ? "amber"
           : "stone";
-  return <Badge tone={tone}>{status.replaceAll("_", " ")}</Badge>;
+  return <Badge tone={tone}>{orderStatusLabel(status, locale)}</Badge>;
 }
 
 export function StatCard({
@@ -108,16 +130,20 @@ export function StatCard({
   value: string | number;
 }) {
   return (
-    <div className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm">
-      <p className="text-sm font-semibold text-stone-500">{label}</p>
-      <p className="mt-2 text-2xl font-black text-stone-950">{value}</p>
+    <div className="stat-block rounded-xl bg-white px-5 py-4">
+      <p className="text-xs font-semibold text-stone-500">{label}</p>
+      <p className="mt-2 text-2xl font-extrabold text-stone-950">{value}</p>
     </div>
   );
 }
 
 export function EmptyState({ message }: { message: string }) {
   return (
-    <div className="rounded-lg border border-dashed border-stone-300 bg-stone-50 p-8 text-center text-sm text-stone-600">
+    <div
+      className="empty-state rounded-xl border border-dashed border-stone-300 bg-stone-50 p-10 text-center text-sm leading-6 text-stone-600"
+      role="status"
+      aria-live="polite"
+    >
       {message}
     </div>
   );
@@ -131,7 +157,7 @@ export function InlineLink({
   children: ReactNode;
 }) {
   return (
-    <Link href={href} className="font-bold text-emerald-800 hover:text-emerald-950">
+    <Link href={href} className="font-bold text-emerald-800 underline decoration-emerald-300 underline-offset-4 hover:text-emerald-950">
       {children}
     </Link>
   );

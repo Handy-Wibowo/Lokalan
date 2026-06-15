@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import type { Seller } from "@prisma/client";
 import { VerificationBadge } from "@/components/ui";
 import { localize, type Locale, withLocale } from "@/lib/i18n";
@@ -12,31 +14,43 @@ export function ArtisanCard({
   locale: Locale;
 }) {
   return (
-    <article className="rounded-lg border border-stone-200 bg-white p-5 shadow-sm">
-      <div className="flex items-start gap-4">
-        <img
+    <article className="artisan-card group">
+      <Link
+        href={withLocale(locale, `/artisans/${seller.slug}`)}
+        className="media-zoom relative block aspect-[4/5] overflow-hidden rounded-xl bg-stone-100"
+      >
+        <Image
           src={seller.logoUrl ?? defaultSellerLogo}
           alt={seller.storeName}
-          className="size-16 rounded-lg object-cover"
+          fill
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          className="object-cover"
         />
-        <div className="min-w-0 flex-1">
-          <div className="mb-2 flex flex-wrap items-center gap-2">
-            <h3 className="font-black text-stone-950">{seller.storeName}</h3>
-            <VerificationBadge status={seller.verificationStatus} />
+        <span className="absolute left-3 top-3">
+          <VerificationBadge status={seller.verificationStatus} locale={locale} />
+        </span>
+      </Link>
+      <div className="pt-4">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h3 className="font-editorial text-xl text-stone-950">{seller.storeName}</h3>
+            <p className="mt-1 text-sm font-semibold text-stone-600">{seller.artisanName}</p>
           </div>
-          <p className="text-sm font-semibold text-stone-600">
-            {seller.artisanName} · {seller.originRegion}
-          </p>
-          <p className="mt-2 line-clamp-2 text-sm leading-6 text-stone-600">
-            {localize(locale, seller, "description")}
-          </p>
           <Link
             href={withLocale(locale, `/artisans/${seller.slug}`)}
-            className="mt-3 inline-block text-sm font-bold text-emerald-800 hover:text-emerald-950"
+            className="icon-link"
+            aria-label={locale === "id" ? `Lihat ${seller.storeName}` : `View ${seller.storeName}`}
           >
-            {locale === "id" ? "Lihat profil" : "View profile"}
+            <ArrowUpRight className="size-4" aria-hidden />
           </Link>
         </div>
+        <p className="mt-3 line-clamp-2 text-sm leading-6 text-stone-600">
+          {localize(locale, seller, "description")}
+        </p>
+        <p className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-stone-500">
+          <MapPin className="size-3.5" aria-hidden />
+          {seller.originRegion}
+        </p>
       </div>
     </article>
   );

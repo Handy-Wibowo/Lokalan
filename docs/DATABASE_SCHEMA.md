@@ -22,7 +22,7 @@ Main schema lives in `prisma/schema.prisma`.
 
 - `Cart`: one active buyer cart.
 - `CartItem`: product quantity per cart.
-- `Order`: buyer, seller, shipping snapshot, voucher, subtotal, shipping fee, discount, total, and order status.
+- `Order`: buyer, seller, shipping snapshot, voucher, totals, status, mock tracking number, and shipped date.
 - `OrderItem`: product snapshot at purchase time.
 - `OrderStatusHistory`: auditable status tracking for buyer/seller/admin views.
 
@@ -31,6 +31,10 @@ Main schema lives in `prisma/schema.prisma`.
 - `Transaction`: mock payment method/reference/status/amount.
 - `Commission`: stored commission per order.
 - `CommissionSetting`: default marketplace commission rate.
-- `Review`: product review linked to buyer, order, and order item.
-- `RefundRequest`: placeholder for complaint/refund flow.
-- `BlogPost`: bilingual placeholder article model for future SEO content.
+- `Review`: one review per order item, submitted as pending and included in product rating only after admin approval.
+- `RefundRequest`: one request per order with buyer reason, admin note, reviewer, reviewed date, and mock status.
+- `BlogPost`: bilingual title, excerpt, full content, local image URL, publication status, and publication date. Public routes query only `PUBLISHED` records.
+
+All payment, shipping, commission, and refund records are local academic-demo data. The schema does not imply a connection to production providers.
+
+Notifications do not use a database model. Active items are calculated at request time from existing role-owned orders, reviews, refunds, products, sellers, and verification statuses.

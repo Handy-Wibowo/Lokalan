@@ -25,22 +25,22 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
               <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
                 <div>
                   <div className="mb-2 flex flex-wrap items-center gap-2">
-                    <StatusBadge status={order.status} />
+                    <StatusBadge status={order.status} locale={locale} />
                     <span className="text-xs font-bold text-stone-500">
                       {formatDate(order.createdAt, locale)}
                     </span>
                   </div>
                   <Link
                     href={withLocale(locale, `/orders/${order.id}`)}
-                    className="font-black text-stone-950 hover:text-emerald-800"
+                    className="font-extrabold text-stone-950 hover:text-emerald-800"
                   >
                     {locale === "id" ? "Pesanan" : "Order"} #{order.id.slice(-8)}
                   </Link>
                   <p className="mt-1 text-sm text-stone-600">
-                    {order.seller.storeName} · {order.items.length} item · {orderStatusLabel(order.status, locale)}
+                    {order.seller.storeName} - {order.items.length} item - {orderStatusLabel(order.status, locale)}
                   </p>
                 </div>
-                <p className="text-lg font-black text-emerald-800">{formatCurrency(order.total)}</p>
+                <p className="text-lg font-extrabold text-emerald-800">{formatCurrency(order.total)}</p>
               </div>
             </Card>
           ))}

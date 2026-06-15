@@ -10,6 +10,11 @@ import { prisma } from "@/lib/prisma";
 import { slugify } from "@/lib/slug";
 import { defaultProductImage } from "@/lib/urls";
 
+export type SellerProfileActionState = {
+  status: "idle" | "success" | "error";
+  message: string;
+};
+
 const productSchema = z.object({
   locale: z.enum(["id", "en"]),
   productId: z.string().optional(),
@@ -29,6 +34,22 @@ const productSchema = z.object({
   imageUrl: z.string().optional(),
 });
 
+const sellerProfileSchema = z.object({
+  locale: z.enum(["id", "en"]),
+  storeName: z.string().trim().min(2).max(80),
+  artisanName: z.string().trim().min(2).max(80),
+  location: z.string().trim().min(2).max(120),
+  originRegion: z.string().trim().min(2).max(80),
+  descriptionId: z.string().trim().min(20).max(1200),
+  descriptionEn: z.string().trim().min(20).max(1200),
+  logoUrl: z
+    .string()
+    .trim()
+    .refine((value) => !value || value.startsWith("/"), {
+      message: "Logo must use a local path.",
+    }),
+});
+
 async function requireSeller(locale: Locale) {
   const session = await getSession();
   if (!session?.user?.id) redirect(`/${locale}/login`);
@@ -39,6 +60,69 @@ async function requireSeller(locale: Locale) {
   });
   if (!seller) redirect(`/${locale}/seller/register`);
   return { user: session.user, seller };
+}
+
+export async function updateSellerProfile(
+  _previousState: SellerProfileActionState,
+  formData: FormData,
+): Promise<SellerProfileActionState> {
+  const locale = String(formData.get("locale")) === "en" ? "en" : "id";
+  const result = sellerProfileSchema.safeParse(Object.fromEntries(formData));
+  if (!result.success) {
+    return {
+      status: "error",
+      message:
+        locale === "id"
+          ? "Periksa kembali semua kolom. Deskripsi minimal 20 karakter dan logo harus berupa path lokal."
+          : "Check every field. Descriptions require at least 20 characters and the logo must use a local path.",
+    };
+  }
+
+  const { seller } = await requireSeller(result.data.locale);
+
+  try {
+    await prisma.seller.update({
+      where: { id: seller.id },
+      data: {
+        storeName: result.data.storeName,
+        artisanName: result.data.artisanName,
+        location: result.data.location,
+        originRegion: result.data.originRegion,
+        descriptionId: result.data.descriptionId,
+        descriptionEn: result.data.descriptionEn,
+        logoUrl: result.data.logoUrl || null,
+        verificationStatus: "PENDING",
+        verifications: {
+          create: {
+            status: "PENDING",
+            notes: "Seller updated public profile and requested reverification.",
+          },
+        },
+      },
+    });
+  } catch {
+    return {
+      status: "error",
+      message:
+        locale === "id"
+          ? "Profil belum dapat disimpan. Coba kembali."
+          : "The profile could not be saved. Try again.",
+    };
+  }
+
+  for (const currentLocale of ["id", "en"] as const) {
+    revalidatePath(`/${currentLocale}/seller/profile`);
+    revalidatePath(`/${currentLocale}/artisans/${seller.slug}`);
+    revalidatePath(`/${currentLocale}/admin/sellers`);
+  }
+
+  return {
+    status: "success",
+    message:
+      locale === "id"
+        ? "Profil tersimpan dan menunggu verifikasi ulang admin."
+        : "Profile saved and awaiting admin reverification.",
+  };
 }
 
 export async function saveProduct(formData: FormData) {
@@ -140,25 +224,47 @@ export async function updateSellerOrderStatus(formData: FormData) {
   const locale = String(formData.get("locale")) === "en" ? "en" : "id";
   const orderId = String(formData.get("orderId"));
   const status = String(formData.get("status")) as OrderStatus;
+  const trackingNumber = String(formData.get("trackingNumber") ?? "").trim();
   const { user, seller } = await requireSeller(locale);
   const order = await prisma.order.findFirst({ where: { id: orderId, sellerId: seller.id } });
   if (!order) redirect(`/${locale}/seller/orders`);
+
+  const transitions: Partial<Record<OrderStatus, OrderStatus[]>> = {
+    PAID: ["PROCESSING", "CANCELLED"],
+    PROCESSING: ["SHIPPED", "CANCELLED"],
+    SHIPPED: ["COMPLETED"],
+  };
+  if (!transitions[order.status]?.includes(status)) {
+    revalidatePath(`/${locale}/seller/orders/${order.id}`);
+    return;
+  }
+  if (status === "SHIPPED" && (trackingNumber.length < 6 || trackingNumber.length > 40)) {
+    revalidatePath(`/${locale}/seller/orders/${order.id}`);
+    return;
+  }
 
   // Status history keeps order tracking auditable for buyer, seller, and admin views.
   await prisma.order.update({
     where: { id: order.id },
     data: {
       status,
+      trackingNumber: status === "SHIPPED" ? trackingNumber : order.trackingNumber,
+      shippedAt: status === "SHIPPED" ? new Date() : order.shippedAt,
       statusHistory: {
         create: {
           fromStatus: order.status,
           toStatus: status,
           changedById: user.id,
-          note: "Seller updated order status.",
+          note:
+            status === "SHIPPED"
+              ? `Mock shipment created with tracking ${trackingNumber}.`
+              : "Seller updated order status.",
         },
       },
     },
   });
   revalidatePath(`/${locale}/seller/orders`);
+  revalidatePath(`/${locale}/seller/orders/${order.id}`);
   revalidatePath(`/${locale}/orders/${order.id}`);
+  revalidatePath(`/${locale}/admin/orders`);
 }
