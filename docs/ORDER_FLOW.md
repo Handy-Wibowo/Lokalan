@@ -4,8 +4,27 @@
 
 1. Buyer adds a product to cart from the product detail page.
 2. Cart stores product quantities in `CartItem`.
-3. Checkout collects shipping address, mock shipping option, mock payment method, voucher placeholder, and order summary.
-4. `LOKAL10` applies a demo discount.
+3. Buyer explicitly selects domestic Indonesia or international delivery.
+4. Checkout collects a structured destination, compatible mock courier/payment options, voucher, and a live order summary.
+5. The server validates scope, country, carrier, and payment against allowlists and looks up the fixed shipping fee. Values posted by the browser are not trusted.
+6. Product availability and stock are checked again inside the database transaction; a mismatch rolls back the complete checkout and keeps the cart intact.
+7. `LOKAL10` applies a demo discount.
+
+## Mock Shipping Options
+
+Domestic delivery locks the country to Indonesia and requires address, city/regency, province, postal code, and phone:
+
+- JNE Regular Mock: Rp25,000.
+- J&T Express Mock: Rp45,000.
+- Payment: bank transfer, card, or e-wallet mock.
+
+International delivery requires a country other than Indonesia plus address, city, state/province, postal code, and phone:
+
+- Pos Indonesia International Mock: Rp350,000.
+- DHL Express International Mock: Rp650,000.
+- Payment: card or PayPal mock.
+
+Shipping fees, discounts, commissions, transactions, refunds, and seller order splitting are calculated in IDR. English pages display the equivalent USD amount using the fixed academic rate `Rp17,500 = $1.00`.
 
 ## Mock Payment Behavior
 

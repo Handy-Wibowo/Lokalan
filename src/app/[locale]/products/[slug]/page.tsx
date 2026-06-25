@@ -82,7 +82,7 @@ export default async function ProductDetailPage({
               {name}
             </h1>
             <p className="mt-4 text-xl font-extrabold text-emerald-800 md:text-2xl">
-              {formatCurrency(product.price)}
+              {formatCurrency(product.price, locale)}
             </p>
           </div>
           <p className="max-w-xl leading-7 text-stone-700">{localize(locale, product, "description")}</p>

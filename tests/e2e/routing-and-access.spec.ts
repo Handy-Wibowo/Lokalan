@@ -5,9 +5,9 @@ test("defaults to Indonesian and preserves the page when switching language", as
   await page.goto("/");
   await expect(page).toHaveURL(/\/id$/);
 
-  await page.goto("/id/products?q=batik");
+  await page.goto("/id/products?q=batik&min=175000");
   await page.getByRole("link", { name: "English" }).click();
-  await expect(page).toHaveURL(/\/en\/products\?q=batik$/);
+  await expect(page).toHaveURL(/\/en\/products\?q=batik&min=10$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
 
   await page.goto("/");

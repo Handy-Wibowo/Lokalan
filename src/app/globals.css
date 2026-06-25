@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
-:root {
+:root,
+:root[data-theme="light"] {
   color-scheme: light;
   --canvas: #f8f8f7;
   --surface: #ffffff;
@@ -29,33 +30,31 @@
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --canvas: #111412;
-    --surface: #181d1a;
-    --surface-subtle: #222824;
-    --surface-raised: #1d231f;
-    --text: #edf3ef;
-    --text-muted: #a9b6ae;
-    --border: #313c35;
-    --border-strong: #4b5b51;
-    --brand: #7ac9a9;
-    --brand-strong: #9bdabc;
-    --brand-fill: #176448;
-    --brand-fill-hover: #0f513b;
-    --brand-soft: #183d2c;
-    --accent: #ff9a6f;
-    --accent-soft: #47291f;
-    --focus: #f3b84b;
-    --footer: #0b0f0d;
-    --danger: #ff899b;
-    --danger-soft: #4a2028;
-    --warning: #f2bd5a;
-    --warning-soft: #493719;
-    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.2), 0 8px 20px rgb(0 0 0 / 0.16);
-    --shadow-md: 0 2px 4px rgb(0 0 0 / 0.24), 0 16px 38px rgb(0 0 0 / 0.22);
-  }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #111412;
+  --surface: #181d1a;
+  --surface-subtle: #222824;
+  --surface-raised: #1d231f;
+  --text: #edf3ef;
+  --text-muted: #a9b6ae;
+  --border: #313c35;
+  --border-strong: #4b5b51;
+  --brand: #7ac9a9;
+  --brand-strong: #9bdabc;
+  --brand-fill: #176448;
+  --brand-fill-hover: #0f513b;
+  --brand-soft: #183d2c;
+  --accent: #ff9a6f;
+  --accent-soft: #47291f;
+  --focus: #f3b84b;
+  --footer: #0b0f0d;
+  --danger: #ff899b;
+  --danger-soft: #4a2028;
+  --warning: #f2bd5a;
+  --warning-soft: #493719;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.2), 0 8px 20px rgb(0 0 0 / 0.16);
+  --shadow-md: 0 2px 4px rgb(0 0 0 / 0.24), 0 16px 38px rgb(0 0 0 / 0.22);
 }
 
 @theme inline {
@@ -276,6 +275,32 @@ summary {
     background-color 180ms var(--ease-out);
 }
 
+.theme-toggle {
+  display: grid;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--text-muted);
+  transition:
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.theme-toggle:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+
+.theme-toggle:active {
+  transform: scale(0.98);
+}
+
 .notification-button:hover {
   border-color: var(--brand);
   background: var(--brand-soft);
@@ -477,6 +502,61 @@ summary {
 .form-textarea {
   min-height: 7rem;
   resize: vertical;
+}
+
+.checkout-scope-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.checkout-scope-option {
+  display: grid;
+  min-height: 5.5rem;
+  cursor: pointer;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  padding: 1rem;
+  color: var(--text-muted);
+  transition:
+    border-color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out);
+}
+
+.checkout-scope-option:hover {
+  border-color: var(--brand);
+}
+
+.checkout-scope-option[data-selected="true"] {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-strong);
+}
+
+.checkout-scope-option input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--brand-fill);
+}
+
+.checkout-scope-option span {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.checkout-scope-option strong {
+  color: var(--text);
+  font-size: 0.875rem;
+}
+
+.checkout-scope-option small {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
 }
 
 .surface {
@@ -876,6 +956,10 @@ summary {
 }
 
 @media (min-width: 768px) {
+  .checkout-scope-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .collection-grid {
     grid-template-columns: minmax(0, 1.45fr) minmax(16rem, 0.8fr);
     grid-template-rows: repeat(2, minmax(13rem, 1fr));
@@ -903,7 +987,7 @@ summary {
   }
 }
 
-@media (prefers-color-scheme: dark) {
+:root[data-theme="dark"] {
   .bg-white,
   .bg-stone-50 {
     background-color: var(--surface) !important;

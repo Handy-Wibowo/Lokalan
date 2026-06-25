@@ -1,5 +1,29 @@
 # Changelog
 
+## 2026-06-24
+
+### Changed
+
+- Replaced the seller product image URL field with a validated JPEG/PNG/WebP file picker, local preview, and local storage under `public/uploads/products`.
+- Added bilingual field-level seller product errors, pending state, and text-value preservation without exposing Zod failures through the route error boundary.
+- Added checkout field feedback, transactional stock checks, rollback behavior, and localized database failure handling.
+- Stabilized credentials login with a single same-origin locale redirect so immediate post-login navigation is not overwritten by a refresh race.
+- Replaced the homepage academic-simulation trust item with domestic/international delivery messaging.
+- Added E2E coverage for invalid/oversized product photos, local photo persistence, edit retention, and out-of-stock checkout rollback.
+
+## 2026-06-15
+
+### Changed
+
+- Added an explicit Light/Dark header selector, Light first-visit default, one-year `lokalan-theme` cookie, and server-rendered `data-theme`.
+- Replaced system-only dark mode with accessible explicit theme tokens across public and role interfaces.
+- Added locale-aware currency formatting: `/id` displays IDR and `/en` displays USD using the fixed demonstration rate `Rp17,500 = $1.00`.
+- Kept all database values, checkout calculations, discounts, transactions, commissions, and refunds in integer IDR.
+- Added domestic and international checkout modes with structured destination snapshots, compatible mock carriers/payments, and live totals.
+- Added server-side option allowlists and fixed fee lookup so browser-posted shipping amounts cannot control order totals.
+- Added complete shipping scope, country, region, postal code, address, carrier, and payment details to buyer, seller, admin, and invoice views.
+- Added a seeded international order and expanded the passing E2E suite from 12 to 16 scenarios.
+
 ## 2026-06-14
 
 ### Changed

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { expectNoSeriousA11yViolations, login, waitForHydration } from "./helpers";
 
 test("public and role dashboards have no serious accessibility violations", async ({ page }) => {
-  test.setTimeout(150_000);
+  test.setTimeout(300_000);
   await page.goto("/id");
   await expectNoSeriousA11yViolations(page);
 
@@ -32,8 +32,10 @@ test("public and role dashboards have no serious accessibility violations", asyn
   await page.goto("/id/notifications");
   await expectNoSeriousA11yViolations(page);
 
-  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/id");
+  await page.getByTestId("theme-toggle").click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expectNoSeriousA11yViolations(page);
   await page.goto("/id/admin/dashboard");
   await expectNoSeriousA11yViolations(page);

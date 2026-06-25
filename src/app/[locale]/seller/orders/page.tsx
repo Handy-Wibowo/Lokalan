@@ -3,6 +3,7 @@ import { updateSellerOrderStatus } from "@/features/seller/actions";
 import { RoleShell } from "@/components/role-shell";
 import { SubmitButton } from "@/components/submit-button";
 import { Card, EmptyState, SectionHeader, StatusBadge } from "@/components/ui";
+import { shippingScopeLabel } from "@/lib/checkout-options";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { getDictionary, getLocaleFromParams, withLocale } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
@@ -43,7 +44,11 @@ export default async function SellerOrdersPage({ params }: { params: Promise<{ l
                   <Link className="font-black text-stone-950" href={withLocale(locale, `/seller/orders/${order.id}`)}>
                     #{order.id.slice(-8)} · {order.buyer.name}
                   </Link>
-                  <p className="mt-1 text-sm text-stone-600">{order.items.length} item · {formatCurrency(order.total)}</p>
+                  <p className="mt-1 text-sm text-stone-600">{order.items.length} item · {formatCurrency(order.total, locale)}</p>
+                  <p className="mt-1 text-xs font-semibold text-stone-500">
+                    {shippingScopeLabel(order.shippingScope, locale)} ·{" "}
+                    {order.shippingCountry}
+                  </p>
                   {order.trackingNumber ? (
                     <p className="mt-1 text-sm font-semibold text-emerald-800">
                       {locale === "id" ? "Resi mock" : "Mock tracking"}: {order.trackingNumber}

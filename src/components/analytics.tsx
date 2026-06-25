@@ -75,7 +75,7 @@ export function SalesTrendChart({
           <li
             key={point.label}
             className="grid gap-2 sm:grid-cols-[7rem_1fr_9rem] sm:items-center"
-            aria-label={`${point.label}: ${formatCurrency(point.value)}`}
+            aria-label={`${point.label}: ${formatCurrency(point.value, locale)}`}
           >
             <span className="text-sm font-semibold text-stone-600">{point.label}</span>
               <span className="h-2 overflow-hidden rounded-sm bg-stone-100" aria-hidden="true">
@@ -85,7 +85,7 @@ export function SalesTrendChart({
               />
             </span>
             <span className="text-sm font-extrabold text-stone-900 sm:text-right">
-              {formatCurrency(point.value)}
+              {formatCurrency(point.value, locale)}
             </span>
           </li>
         ))}
@@ -170,12 +170,12 @@ export async function SellerAnalyticsView({
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <StatCard label={dict.analytics.activeProducts} value={analytics.productCount} />
         <StatCard label={dict.analytics.filteredOrders} value={analytics.orderCount} />
-        <StatCard label={dict.analytics.grossSales} value={formatCurrency(analytics.grossSales)} />
-        <StatCard label={dict.dashboard.commission} value={formatCurrency(analytics.commission)} />
-        <StatCard label={dict.analytics.netRevenue} value={formatCurrency(analytics.netRevenue)} />
+        <StatCard label={dict.analytics.grossSales} value={formatCurrency(analytics.grossSales, locale)} />
+        <StatCard label={dict.dashboard.commission} value={formatCurrency(analytics.commission, locale)} />
+        <StatCard label={dict.analytics.netRevenue} value={formatCurrency(analytics.netRevenue, locale)} />
         <StatCard
           label={dict.analytics.refunds}
-          value={`${analytics.refundCount} - ${formatCurrency(analytics.refundAmount)}`}
+          value={`${analytics.refundCount} - ${formatCurrency(analytics.refundAmount, locale)}`}
         />
       </div>
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(18rem,1fr)]">
@@ -227,12 +227,12 @@ export async function AdminAnalyticsView({
         <StatCard label={dict.dashboard.sellers} value={analytics.sellers} />
         <StatCard label={dict.dashboard.products} value={analytics.products} />
         <StatCard label={dict.analytics.filteredOrders} value={analytics.orderCount} />
-        <StatCard label={dict.analytics.grossSales} value={formatCurrency(analytics.grossSales)} />
-        <StatCard label={dict.dashboard.commission} value={formatCurrency(analytics.commission)} />
-        <StatCard label={dict.analytics.netRevenue} value={formatCurrency(analytics.netRevenue)} />
+        <StatCard label={dict.analytics.grossSales} value={formatCurrency(analytics.grossSales, locale)} />
+        <StatCard label={dict.dashboard.commission} value={formatCurrency(analytics.commission, locale)} />
+        <StatCard label={dict.analytics.netRevenue} value={formatCurrency(analytics.netRevenue, locale)} />
         <StatCard
           label={dict.analytics.refunds}
-          value={`${analytics.refundCount} - ${formatCurrency(analytics.refundAmount)}`}
+          value={`${analytics.refundCount} - ${formatCurrency(analytics.refundAmount, locale)}`}
         />
       </div>
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(18rem,1fr)]">

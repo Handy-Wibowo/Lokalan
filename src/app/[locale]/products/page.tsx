@@ -4,6 +4,7 @@ import { Search } from "lucide-react";
 import { CatalogFilters } from "@/components/catalog-filters";
 import { ProductCard } from "@/components/product-card";
 import { EmptyState, PageShell, SectionHeader } from "@/components/ui";
+import { priceInputToIdr } from "@/lib/format";
 import { getDictionary, getLocaleFromParams, localize, type Locale, withLocale } from "@/lib/i18n";
 import { prisma } from "@/lib/prisma";
 import { localizedMetadata } from "@/lib/metadata";
@@ -37,8 +38,8 @@ async function getProducts(locale: Locale, searchParams: SearchParams) {
   const q = value(searchParams, "q")?.trim();
   const category = value(searchParams, "category");
   const region = value(searchParams, "region")?.trim();
-  const min = Number(value(searchParams, "min") ?? 0);
-  const max = Number(value(searchParams, "max") ?? 0);
+  const min = priceInputToIdr(value(searchParams, "min"), locale);
+  const max = priceInputToIdr(value(searchParams, "max"), locale);
   const rating = Number(value(searchParams, "rating") ?? 0);
   const verified = value(searchParams, "verified") === "on";
 
@@ -128,11 +129,25 @@ export default async function ProductsPage({
             <div className="grid grid-cols-2 gap-3">
               <label className="form-label">
                 {locale === "id" ? "Harga min." : "Min. price"}
-                <input className="form-input" type="number" name="min" defaultValue={value(query, "min")} />
+                <input
+                  className="form-input"
+                  type="number"
+                  min="0"
+                  step={locale === "id" ? "1000" : "0.01"}
+                  name="min"
+                  defaultValue={value(query, "min")}
+                />
               </label>
               <label className="form-label">
                 {locale === "id" ? "Harga maks." : "Max. price"}
-                <input className="form-input" type="number" name="max" defaultValue={value(query, "max")} />
+                <input
+                  className="form-input"
+                  type="number"
+                  min="0"
+                  step={locale === "id" ? "1000" : "0.01"}
+                  name="max"
+                  defaultValue={value(query, "max")}
+                />
               </label>
             </div>
             <label className="form-label">
@@ -166,7 +181,9 @@ export default async function ProductsPage({
                   {products.length} {locale === "id" ? "produk ditemukan" : "products found"}
                 </p>
                 <p className="hidden text-xs text-stone-500 sm:block">
-                  {locale === "id" ? "Harga dalam Rupiah Indonesia" : "Prices in Indonesian Rupiah"}
+                  {locale === "id"
+                    ? "Harga dalam Rupiah Indonesia"
+                    : "Prices in US Dollars at the fixed demo rate"}
                 </p>
               </div>
               <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2 xl:grid-cols-3">

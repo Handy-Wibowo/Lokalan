@@ -64,9 +64,9 @@ export default async function AdminRefundsPage({
                   </p>
                   <p className="mt-2 text-sm leading-6 text-stone-700">{refund.reason}</p>
                   <div className="mt-3 text-sm text-stone-600">
-                    <p>{locale === "id" ? "Nilai pesanan" : "Order value"}: {formatCurrency(refund.order.total)}</p>
+                    <p>{locale === "id" ? "Nilai pesanan" : "Order value"}: {formatCurrency(refund.order.total, locale)}</p>
                     <p>{locale === "id" ? "Transaksi" : "Transaction"}: {refund.order.transaction?.status ?? "-"}</p>
-                    <p>{locale === "id" ? "Komisi" : "Commission"}: {formatCurrency(refund.order.commission?.amount ?? 0)}</p>
+                    <p>{locale === "id" ? "Komisi" : "Commission"}: {formatCurrency(refund.order.commission?.amount ?? 0, locale)}</p>
                   </div>
                   {refund.adminNote ? (
                     <p className="mt-3 rounded-lg bg-stone-50 p-3 text-sm text-stone-700">

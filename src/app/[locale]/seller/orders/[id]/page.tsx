@@ -1,6 +1,10 @@
 import { notFound } from "next/navigation";
 import { RoleShell } from "@/components/role-shell";
 import { Card, SectionHeader, StatusBadge } from "@/components/ui";
+import {
+  shippingOptionLabel,
+  shippingScopeLabel,
+} from "@/lib/checkout-options";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { getLocaleFromParams, localize } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
@@ -32,9 +36,9 @@ export default async function SellerOrderDetailPage({
               <div key={item.id} className="flex justify-between gap-4 py-4">
                 <div>
                   <p className="font-bold">{localize(locale, item.product, "name")}</p>
-                  <p className="text-sm text-stone-600">{item.quantity} x {formatCurrency(item.unitPrice)}</p>
+                  <p className="text-sm text-stone-600">{item.quantity} x {formatCurrency(item.unitPrice, locale)}</p>
                 </div>
-                <strong>{formatCurrency(item.total)}</strong>
+                <strong>{formatCurrency(item.total, locale)}</strong>
               </div>
             ))}
           </div>
@@ -43,13 +47,21 @@ export default async function SellerOrderDetailPage({
           <h2 className="font-black text-stone-950">Buyer</h2>
           <p>{order.buyer.name}</p>
           <p>{order.shippingPhone}</p>
-          <p>{order.shippingAddress}, {order.shippingCity}</p>
+          <p>
+            {shippingScopeLabel(order.shippingScope, locale)} ·{" "}
+            {shippingOptionLabel(order.shippingOption, locale)}
+          </p>
+          <p>
+            {order.shippingAddress}, {order.shippingCity},{" "}
+            {order.shippingRegion} {order.shippingPostalCode},{" "}
+            {order.shippingCountry}
+          </p>
           {order.trackingNumber ? (
             <p className="mt-3 font-bold text-emerald-800">
               {locale === "id" ? "Resi mock" : "Mock tracking"}: {order.trackingNumber}
             </p>
           ) : null}
-          <p className="mt-4 text-lg font-black text-emerald-800">{formatCurrency(order.total)}</p>
+          <p className="mt-4 text-lg font-black text-emerald-800">{formatCurrency(order.total, locale)}</p>
           <h2 className="mt-5 font-black text-stone-950">History</h2>
           {order.statusHistory.map((history) => (
             <p key={history.id} className="mt-2 text-xs text-stone-600">

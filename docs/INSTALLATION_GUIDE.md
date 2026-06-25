@@ -151,7 +151,7 @@ Menghapus perubahan data lokal dan mengembalikan seed:
 npm run db:reset
 ```
 
-Peringatan: reset database menghapus perubahan data yang dibuat melalui website.
+Peringatan: reset database menghapus perubahan data yang dibuat melalui website serta foto produk yang diunggah seller ke `public/uploads/products`.
 
 ## 10. Pemeriksaan Sebelum Membagikan Perubahan
 

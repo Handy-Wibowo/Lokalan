@@ -17,7 +17,7 @@ export default async function AdminCommissionsPage({ params }: { params: Promise
     <RoleShell locale={locale} role="admin">
       <SectionHeader title={locale === "id" ? "Komisi Transaksi" : "Transaction Commission"} />
       <div className="grid gap-6 md:grid-cols-2">
-        <StatCard label={locale === "id" ? "Total Komisi" : "Total Commission"} value={formatCurrency(commission._sum.amount ?? 0)} />
+        <StatCard label={locale === "id" ? "Total Komisi" : "Total Commission"} value={formatCurrency(commission._sum.amount ?? 0, locale)} />
         <Card className="p-5">
           <h2 className="font-black text-stone-950">{locale === "id" ? "Rate Default" : "Default Rate"}</h2>
           <form action={updateCommissionRate} className="mt-4 flex gap-2">

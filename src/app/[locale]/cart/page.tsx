@@ -54,7 +54,7 @@ export default async function CartPage({ params }: { params: Promise<{ locale: s
                       {localize(locale, item.product, "name")}
                     </Link>
                     <p className="mt-1 text-sm text-stone-600">{item.product.seller.storeName}</p>
-                    <p className="mt-2 font-black text-emerald-800">{formatCurrency(item.product.price)}</p>
+                    <p className="mt-2 font-black text-emerald-800">{formatCurrency(item.product.price, locale)}</p>
                     <div className="mt-4 flex flex-wrap gap-2">
                       <form action={updateCartItem} className="flex gap-2">
                         <input type="hidden" name="locale" value={locale} />
@@ -85,7 +85,7 @@ export default async function CartPage({ params }: { params: Promise<{ locale: s
             <h2 className="text-lg font-extrabold text-stone-950">{dict.cart.summary}</h2>
             <div className="mt-4 flex justify-between text-sm">
               <span>Subtotal</span>
-              <strong>{formatCurrency(subtotal)}</strong>
+              <strong>{formatCurrency(subtotal, locale)}</strong>
             </div>
             <p className="mt-3 text-xs leading-5 text-stone-500">
               {locale === "id"

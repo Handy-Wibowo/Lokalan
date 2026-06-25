@@ -48,7 +48,7 @@ Lokalan is an academic, local-first prototype. The roadmap prioritizes demonstra
 
 ## Milestone 6 - Modern Nusantara Frontend
 
-- Added semantic design tokens, Plus Jakarta Sans, and automatic system light/dark themes. Done.
+- Added semantic design tokens, Plus Jakarta Sans, and accessible light/dark palettes. Done.
 - Reworked public pages with a photographic editorial hierarchy while preserving all routes and workflows. Done.
 - Added compact public navigation and responsive catalog filtering. Done.
 - Added task-focused seller/admin shells with desktop sidebars and mobile role menus. Done.
@@ -59,9 +59,20 @@ Lokalan is an academic, local-first prototype. The roadmap prioritizes demonstra
 - Added the loom identity, dual-font system, collection collage, image-first catalog, editorial product/artisan stories, and truthful footer navigation. Done.
 - Kept IDR, bilingual routes, database content, role menus, and academic mock flows unchanged. Done.
 
+## Milestone 7 - Theme, Currency, And International Shipping
+
+- Added an explicit Light/Dark header selector with a one-year cookie and server-rendered no-flash theme. Done.
+- Added IDR display for Indonesian routes and fixed-rate USD display for English routes while retaining integer IDR storage. Done.
+- Added domestic and international checkout modes with structured address snapshots. Done.
+- Added allowlisted mock couriers, compatible mock payment methods, fixed server-controlled fees, and live totals. Done.
+- Added buyer, seller, admin, and invoice shipping destination details plus a seeded international order. Done.
+- Added automated theme persistence, currency, checkout validation, database, Axe, and responsive coverage. Done.
+- Added validated local seller photo uploads without cloud storage or external image URLs. Done.
+- Hardened seller product validation and transactional checkout stock handling. Done.
+
 ## Final Submission
 
-- Review and merge the Milestone 6 branch.
+- Review and merge the Milestone 7 branch.
 - Repeat the clean-clone installation check on a group member's Windows machine.
 - Rehearse the bilingual buyer, seller, admin, article, notification, and responsive navigation sequence.
 - Prepare the course report and final presentation material.
@@ -71,5 +82,5 @@ Lokalan is an academic, local-first prototype. The roadmap prioritizes demonstra
 - Real payment gateway, banking, settlement, or webhook integration.
 - Real logistics API, courier booking, or live parcel tracking.
 - Production cloud uploads, transactional email/SMS, or buyer-seller chat service.
-- Production loyalty, advertising, B2B quotation, multi-currency settlement, analytics, or legal compliance.
+- Production loyalty, advertising, B2B quotation, foreign-currency settlement, live exchange rates, analytics, or legal compliance.
 - Production scaling, monitoring, and security certification.

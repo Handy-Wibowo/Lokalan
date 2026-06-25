@@ -28,6 +28,11 @@ enum OrderStatus {
   CANCELLED
 }
 
+enum ShippingScope {
+  DOMESTIC
+  INTERNATIONAL
+}
+
 enum TransactionStatus {
   PENDING
   PAID
@@ -197,8 +202,11 @@ model Order {
   shippingPhone   String
   shippingAddress String
   shippingCity    String
+  shippingRegion  String
+  shippingPostalCode String
   shippingCountry String               @default("Indonesia")
-  shippingOption  String               @default("Mock regular shipping")
+  shippingScope   ShippingScope
+  shippingOption  String
   voucherCode     String?
   subtotal        Int
   shippingFee     Int

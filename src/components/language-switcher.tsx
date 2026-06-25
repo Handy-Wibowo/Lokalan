@@ -1,13 +1,13 @@
 "use client";
 
 import { usePathname, useSearchParams } from "next/navigation";
+import { convertPriceQueryValue } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
 import { locales } from "@/lib/i18n";
 
 export function LanguageSwitcher({ locale }: { locale: Locale }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
-  const query = searchParams.toString();
 
   function localizedPath(nextLocale: Locale) {
     const parts = pathname.split("/");
@@ -17,6 +17,19 @@ export function LanguageSwitcher({ locale }: { locale: Locale }) {
       parts.splice(1, 0, nextLocale);
     }
     const nextPath = parts.join("/") || `/${nextLocale}`;
+    const nextSearchParams = new URLSearchParams(searchParams.toString());
+    if (nextLocale !== locale) {
+      for (const key of ["min", "max"]) {
+        const value = nextSearchParams.get(key);
+        if (value) {
+          nextSearchParams.set(
+            key,
+            convertPriceQueryValue(value, locale, nextLocale),
+          );
+        }
+      }
+    }
+    const query = nextSearchParams.toString();
     return query ? `${nextPath}?${query}` : nextPath;
   }
 

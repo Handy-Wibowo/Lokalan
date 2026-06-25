@@ -16,10 +16,32 @@ export default async function EditProductPage({
   const user = await requireUser(locale, ["SELLER"]);
   const seller = await prisma.seller.findUnique({ where: { userId: user.id } });
   const [categories, product] = await Promise.all([
-    prisma.category.findMany({ orderBy: { nameEn: "asc" } }),
+    prisma.category.findMany({
+      orderBy: { nameEn: "asc" },
+      select: { id: true, nameId: true, nameEn: true },
+    }),
     prisma.product.findFirst({
       where: { id: route.id, sellerId: seller?.id },
-      include: { images: true },
+      select: {
+        id: true,
+        categoryId: true,
+        nameId: true,
+        nameEn: true,
+        descriptionId: true,
+        descriptionEn: true,
+        price: true,
+        materialId: true,
+        materialEn: true,
+        size: true,
+        stock: true,
+        originRegion: true,
+        culturalStoryId: true,
+        culturalStoryEn: true,
+        images: {
+          orderBy: { sortOrder: "asc" },
+          select: { url: true },
+        },
+      },
     }),
   ]);
   if (!product) notFound();

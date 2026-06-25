@@ -1,5 +1,9 @@
 import { RoleShell } from "@/components/role-shell";
 import { Card, SectionHeader, StatusBadge } from "@/components/ui";
+import {
+  shippingOptionLabel,
+  shippingScopeLabel,
+} from "@/lib/checkout-options";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { getLocaleFromParams } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
@@ -23,6 +27,11 @@ export default async function AdminOrdersPage({ params }: { params: Promise<{ lo
                 <div className="mb-2 flex gap-2"><StatusBadge status={order.status} locale={locale} /></div>
                 <p className="font-black">#{order.id.slice(-8)} · {order.buyer.name} → {order.seller.storeName}</p>
                 <p className="text-sm text-stone-600">{formatDate(order.createdAt, locale)}</p>
+                <p className="mt-1 text-sm text-stone-600">
+                  {shippingScopeLabel(order.shippingScope, locale)} ·{" "}
+                  {order.shippingCountry} ·{" "}
+                  {shippingOptionLabel(order.shippingOption, locale)}
+                </p>
                 {order.trackingNumber ? (
                   <p className="mt-1 text-sm text-stone-600">
                     {locale === "id" ? "Resi mock" : "Mock tracking"}: {order.trackingNumber}
@@ -34,7 +43,7 @@ export default async function AdminOrdersPage({ params }: { params: Promise<{ lo
                   </p>
                 ) : null}
               </div>
-              <strong className="text-emerald-800">{formatCurrency(order.total)}</strong>
+              <strong className="text-emerald-800">{formatCurrency(order.total, locale)}</strong>
             </div>
           </Card>
         ))}

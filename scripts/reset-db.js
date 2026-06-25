@@ -10,4 +10,22 @@ for (const file of dbFiles) {
   }
 }
 
-console.log("Local SQLite database reset.");
+const productUploadDirectory = path.join(
+  __dirname,
+  "..",
+  "public",
+  "uploads",
+  "products",
+);
+if (fs.existsSync(productUploadDirectory)) {
+  for (const entry of fs.readdirSync(productUploadDirectory)) {
+    if (entry !== ".gitkeep") {
+      fs.rmSync(path.join(productUploadDirectory, entry), {
+        recursive: true,
+        force: true,
+      });
+    }
+  }
+}
+
+console.log("Local SQLite database and product uploads reset.");

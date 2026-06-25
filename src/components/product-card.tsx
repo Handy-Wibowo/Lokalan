@@ -54,7 +54,7 @@ export function ProductCard({
           >
             {name}
           </Link>
-          <p className="shrink-0 text-sm font-extrabold text-emerald-800">{formatCurrency(product.price)}</p>
+          <p className="shrink-0 text-sm font-extrabold text-emerald-800">{formatCurrency(product.price, locale)}</p>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-stone-500">
           <Link

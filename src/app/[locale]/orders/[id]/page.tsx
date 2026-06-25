@@ -11,6 +11,11 @@ import {
   refundStatusLabel,
   reviewStatusLabel,
 } from "@/lib/format";
+import {
+  paymentOptionLabel,
+  shippingOptionLabel,
+  shippingScopeLabel,
+} from "@/lib/checkout-options";
 import { getDictionary, getLocaleFromParams, localize, withLocale } from "@/lib/i18n";
 import { requireUser } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
@@ -68,9 +73,9 @@ export default async function OrderDetailPage({
                   ) : null}
                   <div className="flex-1">
                     <p className="font-bold text-stone-950">{localize(locale, item.product, "name")}</p>
-                    <p className="text-sm text-stone-600">{item.quantity} x {formatCurrency(item.unitPrice)}</p>
+                    <p className="text-sm text-stone-600">{item.quantity} x {formatCurrency(item.unitPrice, locale)}</p>
                   </div>
-                  <strong>{formatCurrency(item.total)}</strong>
+                  <strong>{formatCurrency(item.total, locale)}</strong>
                   </div>
                   {item.review ? (
                     <div className="mt-4 rounded-lg bg-stone-50 p-4 text-sm">
@@ -191,18 +196,38 @@ export default async function OrderDetailPage({
           <h2 className="text-lg font-black text-stone-950">{locale === "id" ? "Ringkasan" : "Summary"}</h2>
           <div className="mt-4 space-y-3 text-sm">
             <p><strong>{locale === "id" ? "Seller" : "Seller"}:</strong> {order.seller.storeName}</p>
-            <p><strong>{locale === "id" ? "Alamat" : "Address"}:</strong> {order.shippingAddress}, {order.shippingCity}</p>
-            <p><strong>{locale === "id" ? "Pengiriman" : "Shipping"}:</strong> {order.shippingOption}</p>
+            <p>
+              <strong>{locale === "id" ? "Tujuan" : "Destination"}:</strong>{" "}
+              {shippingScopeLabel(order.shippingScope, locale)}
+            </p>
+            <p>
+              <strong>{locale === "id" ? "Alamat" : "Address"}:</strong>{" "}
+              {order.shippingAddress}, {order.shippingCity},{" "}
+              {order.shippingRegion} {order.shippingPostalCode},{" "}
+              {order.shippingCountry}
+            </p>
+            <p>
+              <strong>{locale === "id" ? "Pengiriman" : "Shipping"}:</strong>{" "}
+              {shippingOptionLabel(order.shippingOption, locale)}
+            </p>
             {order.trackingNumber ? (
               <p><strong>{dict.postPurchase.tracking}:</strong> {order.trackingNumber}</p>
             ) : null}
-            <p><strong>{locale === "id" ? "Pembayaran" : "Payment"}:</strong> {order.transaction?.paymentMethod}</p>
+            <p>
+              <strong>{locale === "id" ? "Pembayaran" : "Payment"}:</strong>{" "}
+              {paymentOptionLabel(order.transaction?.paymentMethod, locale)}
+            </p>
             <div className="border-t border-stone-200 pt-3">
-              <div className="flex justify-between"><span>Subtotal</span><strong>{formatCurrency(order.subtotal)}</strong></div>
-              <div className="flex justify-between"><span>Shipping</span><strong>{formatCurrency(order.shippingFee)}</strong></div>
-              <div className="flex justify-between"><span>Discount</span><strong>-{formatCurrency(order.discount)}</strong></div>
-              <div className="mt-2 flex justify-between text-base"><span>Total</span><strong>{formatCurrency(order.total)}</strong></div>
+              <div className="flex justify-between"><span>Subtotal</span><strong>{formatCurrency(order.subtotal, locale)}</strong></div>
+              <div className="flex justify-between"><span>Shipping</span><strong>{formatCurrency(order.shippingFee, locale)}</strong></div>
+              <div className="flex justify-between"><span>Discount</span><strong>-{formatCurrency(order.discount, locale)}</strong></div>
+              <div className="mt-2 flex justify-between text-base"><span>Total</span><strong>{formatCurrency(order.total, locale)}</strong></div>
             </div>
+            {locale === "en" ? (
+              <p className="text-xs leading-5 text-stone-500">
+                USD values use the fixed academic rate of IDR 17,500 per USD.
+              </p>
+            ) : null}
           </div>
         </Card>
       </div>

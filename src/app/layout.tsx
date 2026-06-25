@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Libre_Caslon_Text, Plus_Jakarta_Sans } from "next/font/google";
 import { siteUrl } from "@/lib/metadata";
+import { getThemePreference } from "@/lib/theme-server";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -26,13 +27,15 @@ export const metadata: Metadata = {
     "Bilingual MVP marketplace for verified Indonesian local handicrafts.",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const theme = await getThemePreference();
+
   return (
-    <html lang="id">
+    <html lang="id" data-theme={theme}>
       <body className={`${plusJakartaSans.variable} ${libreCaslon.variable}`}>{children}</body>
     </html>
   );

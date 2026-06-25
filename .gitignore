@@ -32,6 +32,10 @@
 # production
 /build
 
+# local product uploads
+/public/uploads/products/*
+!/public/uploads/products/.gitkeep
+
 # misc
 .DS_Store
 *.pem

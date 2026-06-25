@@ -12,11 +12,13 @@ Lokalan is designed for local demonstration and coursework evaluation, not for p
 
 - Public homepage, product catalog, product filters, product detail, artisan profile, category pages, and three bilingual cultural articles.
 - Buyer registration/login, cart, mock checkout/payment, order tracking, invoice, moderated reviews, and mock complaint/refund requests.
-- Seller registration/login, editable bilingual profile, product CRUD, constrained order status updates, mock tracking, reviews, and filtered sales analytics.
+- Seller registration/login, editable bilingual profile, product CRUD with validated local photo upload, constrained order status updates, mock tracking, reviews, and filtered sales analytics.
 - Admin login, marketplace analytics, user/seller/product/category/order/review/refund/commission pages, verification, review moderation, and mock refund decisions.
 - Read-only local notifications calculated from existing buyer, seller, and admin data, with no email, SMS, or push provider.
 - Bilingual metadata for the main public pages and local generated images served from `public/assets`.
-- Hybrid Modern Nusantara visual system with a geometric loom logo, Libre Caslon Text for editorial storytelling, Plus Jakarta Sans for functional UI, responsive public pages, task-focused role dashboards, and automatic light/dark themes.
+- Hybrid Modern Nusantara visual system with a geometric loom logo, Libre Caslon Text for editorial storytelling, Plus Jakarta Sans for functional UI, responsive public pages, task-focused role dashboards, and a persisted Light/Dark selector.
+- Locale-aware prices: Indonesian pages display IDR, while English pages display USD at the fixed academic rate `Rp17,500 = $1.00`. Stored values and calculations remain IDR.
+- Domestic and international mock checkout with structured destinations, compatible courier/payment options, live totals, and server-controlled fixed shipping fees.
 - Role-based access control with password hashing.
 
 ## User Roles
@@ -68,7 +70,7 @@ The launcher uses `http://127.0.0.1:3010` by default. If port `3010` is unavaila
 
 All internal links use relative routes, and logout returns to the active origin so authentication redirects stay on the selected Lokalan port.
 
-SQLite does not require MySQL, XAMPP, or a separate database server. `npm run db:reset` creates the local database at `prisma/dev.db`.
+SQLite does not require MySQL, XAMPP, or a separate database server. `npm run db:reset` creates the local database at `prisma/dev.db` and clears seller-uploaded product photos from `public/uploads/products`.
 
 ## Seed Demo Data
 
@@ -93,7 +95,7 @@ npm run test:e2e:install
 npm run test:e2e
 ```
 
-`npm run verify` runs typecheck, lint, and a production build. The E2E launcher uses an isolated `prisma/test.db`, selects port `3010` or fallback `3001`, and runs each specification with a fresh Windows-compatible Webpack server and database. Axe checks cover light and dark themes, and responsive tests cover mobile, tablet, and desktop layouts. On Windows the runner automatically uses an installed Microsoft Edge executable when Playwright Chromium is unavailable.
+`npm run verify` runs typecheck, lint, and a production build. The E2E launcher uses an isolated `prisma/test.db`, selects port `3010` or fallback `3001`, and runs each specification with a fresh Windows-compatible Webpack server and database. Axe checks cover the explicit Light and Dark themes, and responsive tests cover mobile, tablet, and desktop layouts. On Windows the runner automatically uses an installed Microsoft Edge executable when Playwright Chromium is unavailable.
 
 Use `npm run test:e2e:headed` to watch the tests. Set `PLAYWRIGHT_EXECUTABLE_PATH` only when a different compatible browser executable is required.
 

@@ -4,9 +4,11 @@ import { BrandLogo } from "@/components/brand-logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { LogoutButton } from "@/components/logout-button";
 import { SiteNavigation } from "@/components/site-navigation";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { getDictionary, type Locale, withLocale } from "@/lib/i18n";
 import { getOptionalUser } from "@/lib/permissions";
 import { getNotificationsForUser } from "@/lib/notifications";
+import { getThemePreference } from "@/lib/theme-server";
 
 export async function SiteHeader({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
@@ -14,6 +16,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
   const notificationCount = user
     ? (await getNotificationsForUser(user, locale)).length
     : 0;
+  const theme = await getThemePreference();
 
   return (
     <header className="site-header sticky top-0 z-40 border-b border-stone-200 backdrop-blur-md">
@@ -24,6 +27,7 @@ export async function SiteHeader({ locale }: { locale: Locale }) {
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher locale={locale} />
+          <ThemeToggle initialTheme={theme} locale={locale} />
           <SiteNavigation locale={locale}>
               <Link className="nav-link" href={withLocale(locale, "/products")}>
                 {dict.nav.products}

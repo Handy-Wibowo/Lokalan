@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Globe2, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Globe2, ShieldCheck, Sparkles, Truck } from "lucide-react";
 import { ArtisanCard } from "@/components/artisan-card";
 import { ProductCard } from "@/components/product-card";
 import { PageShell } from "@/components/ui";
@@ -94,7 +94,7 @@ export default async function HomePage({
           {[
             { icon: ShieldCheck, text: locale === "id" ? "Verifikasi produk dan perajin" : "Product and artisan verification" },
             { icon: Globe2, text: locale === "id" ? "Cerita tersedia dalam dua bahasa" : "Stories available in two languages" },
-            { icon: CheckCircle2, text: locale === "id" ? "Transaksi aman untuk simulasi akademik" : "Safe academic transaction simulation" },
+            { icon: Truck, text: locale === "id" ? "Pengiriman dalam dan luar negeri" : "Domestic and international delivery" },
           ].map((item, index) => (
             <div
               key={item.text}

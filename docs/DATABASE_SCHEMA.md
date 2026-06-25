@@ -22,7 +22,7 @@ Main schema lives in `prisma/schema.prisma`.
 
 - `Cart`: one active buyer cart.
 - `CartItem`: product quantity per cart.
-- `Order`: buyer, seller, shipping snapshot, voucher, totals, status, mock tracking number, and shipped date.
+- `Order`: buyer, seller, shipping snapshot, voucher, totals, status, mock tracking number, and shipped date. The shipping snapshot includes `ShippingScope` (`DOMESTIC` or `INTERNATIONAL`), address, city, region/state, postal code, country, phone, selected mock carrier, and fixed shipping fee.
 - `OrderItem`: product snapshot at purchase time.
 - `OrderStatusHistory`: auditable status tracking for buyer/seller/admin views.
 
@@ -36,5 +36,7 @@ Main schema lives in `prisma/schema.prisma`.
 - `BlogPost`: bilingual title, excerpt, full content, local image URL, publication status, and publication date. Public routes query only `PUBLISHED` records.
 
 All payment, shipping, commission, and refund records are local academic-demo data. The schema does not imply a connection to production providers.
+
+All monetary columns remain integer IDR. English pages convert values only for display using the fixed rate `IDR_PER_USD = 17_500`; there are no USD database columns or foreign-currency transactions.
 
 Notifications do not use a database model. Active items are calculated at request time from existing role-owned orders, reviews, refunds, products, sellers, and verification statuses.

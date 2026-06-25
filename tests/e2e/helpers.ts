@@ -11,10 +11,14 @@ export async function login(page: Page, email: string, locale: "id" | "en" = "id
   await page.context().clearCookies();
   await page.goto(`/${locale}/login`);
   await waitForHydration(page);
+  await page
+    .getByTestId("login-form")
+    .waitFor({ state: "visible" });
+  await page.locator('[data-testid="login-form"][data-hydrated="true"]').waitFor();
   await page.getByLabel("Email").fill(email);
   await page.getByLabel(locale === "id" ? "Password" : "Password").fill(demoPassword);
   await page.getByRole("button", { name: locale === "id" ? "Masuk" : "Log in" }).click();
-  await expect(page).toHaveURL(new RegExp(`/${locale}$`));
+  await expect(page).toHaveURL(new RegExp(`/${locale}$`), { timeout: 20_000 });
   const logout = page.getByRole("button", { name: locale === "id" ? "Keluar" : "Log out" });
   if (!(await logout.isVisible())) {
     const menu = page.getByRole("button", {

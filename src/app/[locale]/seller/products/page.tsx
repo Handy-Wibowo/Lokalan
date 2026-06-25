@@ -35,7 +35,7 @@ export default async function SellerProductsPage({ params }: { params: Promise<{
                     <VerificationBadge status={product.verificationStatus} locale={locale} />
                   </div>
                   <h2 className="font-black text-stone-950">{localize(locale, product, "name")}</h2>
-                  <p className="mt-1 text-sm text-stone-600">{localize(locale, product.category, "name")} · {formatCurrency(product.price)} · {dict.common.stock}: {product.stock}</p>
+                  <p className="mt-1 text-sm text-stone-600">{localize(locale, product.category, "name")} · {formatCurrency(product.price, locale)} · {dict.common.stock}: {product.stock}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Link className="btn-secondary" href={withLocale(locale, `/seller/products/${product.id}/edit`)}>{dict.common.edit}</Link>

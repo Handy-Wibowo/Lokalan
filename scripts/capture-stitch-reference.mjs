@@ -70,6 +70,15 @@ async function capture(browser, {
     reducedMotion: "reduce",
     deviceScaleFactor: 1,
   });
+  if (colorScheme === "dark") {
+    await context.addCookies([
+      {
+        name: "lokalan-theme",
+        value: "dark",
+        url: baseUrl,
+      },
+    ]);
+  }
   const page = await context.newPage();
   page.setDefaultTimeout(20_000);
 

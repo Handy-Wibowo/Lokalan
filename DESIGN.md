@@ -8,11 +8,13 @@ Public pages feel like a curated craft journal with a commerce layer. Buyer, sel
 
 ## Theme
 
-- Default mode follows `prefers-color-scheme`.
+- The first visit defaults to Light. A header icon switches Light/Dark instantly and stores `lokalan-theme` for one year.
+- The server reads the theme cookie and sets `data-theme` on `<html>` so the selected palette is present on the first rendered frame.
 - Light canvas is a near-neutral white, not a beige luxury theme.
 - Dark canvas is charcoal with green-tinted elevated surfaces.
 - Emerald is reserved for primary actions, selected navigation, links, and positive state.
 - Terracotta is a restrained editorial accent. Amber remains reserved for focus and pending/warning states.
+- Both themes must retain visible focus and WCAG-readable text, control, border, status, and disabled-state contrast.
 
 ## Typography
 

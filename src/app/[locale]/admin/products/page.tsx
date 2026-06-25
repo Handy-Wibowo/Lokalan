@@ -26,7 +26,7 @@ export default async function AdminProductsPage({ params }: { params: Promise<{ 
                 <div className="mb-2 flex flex-wrap gap-2"><VerificationBadge status={product.verificationStatus} locale={locale} /></div>
                 <h2 className="font-black text-stone-950">{localize(locale, product, "name")}</h2>
                 <p className="mt-1 text-sm text-stone-600">
-                  {product.seller.storeName} · {localize(locale, product.category, "name")} · {formatCurrency(product.price)}
+                  {product.seller.storeName} · {localize(locale, product.category, "name")} · {formatCurrency(product.price, locale)}
                 </p>
                 <p className="mt-2 text-sm leading-6 text-stone-700">{localize(locale, product, "culturalStory")}</p>
               </div>

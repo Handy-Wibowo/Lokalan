@@ -25,7 +25,9 @@ test.describe.serial("critical mock commerce flow", () => {
 
     await page.getByLabel("Telepon").fill("081234567890");
     await page.getByLabel("Alamat Pengiriman").fill("Jl. Pengujian Lokalan No. 3");
-    await page.getByLabel("Kota").fill("Bandung");
+    await page.getByLabel("Kota/Kabupaten").fill("Bandung");
+    await page.getByLabel("Provinsi").fill("Jawa Barat");
+    await page.getByLabel("Kode pos").fill("40111");
     await page.getByLabel("Voucher/Promo").fill("LOKAL10");
     await page.getByRole("button", { name: "Buat Pesanan Mock" }).click();
     await expect(page).toHaveURL(/\/id\/orders\/[^/]+$/);
@@ -40,6 +42,10 @@ test.describe.serial("critical mock commerce flow", () => {
     expect(createdOrder?.transaction?.status).toBe("PAID");
     expect(createdOrder?.commission?.amount).toBeGreaterThan(0);
     expect(createdOrder?.statusHistory).toHaveLength(2);
+    expect(createdOrder?.shippingScope).toBe("DOMESTIC");
+    expect(createdOrder?.shippingRegion).toBe("Jawa Barat");
+    expect(createdOrder?.shippingPostalCode).toBe("40111");
+    expect(createdOrder?.shippingFee).toBe(25000);
 
     await login(page, "seller@example.com");
     await page.goto("/id/seller/orders");

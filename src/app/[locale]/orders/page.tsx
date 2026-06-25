@@ -40,7 +40,7 @@ export default async function OrdersPage({ params }: { params: Promise<{ locale:
                     {order.seller.storeName} - {order.items.length} item - {orderStatusLabel(order.status, locale)}
                   </p>
                 </div>
-                <p className="text-lg font-extrabold text-emerald-800">{formatCurrency(order.total)}</p>
+                <p className="text-lg font-extrabold text-emerald-800">{formatCurrency(order.total, locale)}</p>
               </div>
             </Card>
           ))}

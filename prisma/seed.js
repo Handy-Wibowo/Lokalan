@@ -10,6 +10,12 @@ const daysAgo = (days, hour = 10) => {
   date.setDate(date.getDate() - days);
   return date;
 };
+const domesticDestination = {
+  shippingScope: "DOMESTIC",
+  shippingRegion: "DKI Jakarta",
+  shippingPostalCode: "10110",
+  shippingCountry: "Indonesia",
+};
 
 async function main() {
   const passwordHash = await bcrypt.hash("Password123!", 12);
@@ -442,8 +448,8 @@ async function main() {
       shippingPhone: "+628123456789",
       shippingAddress: "Jl. Demo Nusantara No. 1",
       shippingCity: "Jakarta",
-      shippingCountry: "Indonesia",
-      shippingOption: "Mock regular shipping",
+      ...domesticDestination,
+      shippingOption: "jne-regular-mock",
       voucherCode: "LOKAL10",
       subtotal: firstProduct.price,
       shippingFee: 25000,
@@ -477,7 +483,7 @@ async function main() {
       },
       transaction: {
         create: {
-          paymentMethod: "Mock bank transfer",
+          paymentMethod: "mock-bank-transfer",
           mockReference: "MOCK-DEMO-0001",
           status: "PAID",
           amount: firstProduct.price + 25000 - 10000,
@@ -524,8 +530,8 @@ async function main() {
       shippingPhone: "+628123456789",
       shippingAddress: "Jl. Demo Nusantara No. 1",
       shippingCity: "Jakarta",
-      shippingCountry: "Indonesia",
-      shippingOption: "Mock express shipping",
+      ...domesticDestination,
+      shippingOption: "jnt-express-mock",
       subtotal: reviewProduct.price,
       shippingFee: 45000,
       discount: 0,
@@ -558,7 +564,7 @@ async function main() {
       },
       transaction: {
         create: {
-          paymentMethod: "Mock e-wallet",
+          paymentMethod: "mock-ewallet",
           mockReference: "MOCK-DEMO-0002",
           status: "PAID",
           amount: reviewProduct.price + 45000,
@@ -607,8 +613,8 @@ async function main() {
       shippingPhone: "+628123456789",
       shippingAddress: "Jl. Demo Nusantara No. 1",
       shippingCity: "Jakarta",
-      shippingCountry: "Indonesia",
-      shippingOption: "Mock regular shipping",
+      ...domesticDestination,
+      shippingOption: "jne-regular-mock",
       subtotal: refundProduct.price,
       shippingFee: 25000,
       discount: 0,
@@ -640,7 +646,7 @@ async function main() {
       },
       transaction: {
         create: {
-          paymentMethod: "Mock bank transfer",
+          paymentMethod: "mock-bank-transfer",
           mockReference: "MOCK-DEMO-0003",
           status: "PAID",
           amount: refundProduct.price + 25000,
@@ -668,8 +674,8 @@ async function main() {
       shippingPhone: "+628123456789",
       shippingAddress: "Jl. Demo Nusantara No. 1",
       shippingCity: "Jakarta",
-      shippingCountry: "Indonesia",
-      shippingOption: "Mock regular shipping",
+      ...domesticDestination,
+      shippingOption: "jne-regular-mock",
       subtotal: actionProduct.price,
       shippingFee: 25000,
       discount: 0,
@@ -697,7 +703,7 @@ async function main() {
       },
       transaction: {
         create: {
-          paymentMethod: "Mock bank transfer",
+          paymentMethod: "mock-bank-transfer",
           mockReference: "MOCK-DEMO-ACTION",
           status: "PAID",
           amount: actionProduct.price + 25000,
@@ -710,6 +716,78 @@ async function main() {
           ratePercent: 10,
           amount: Math.round((actionProduct.price + 25000) * 0.1),
           createdAt: actionOrderDate,
+        },
+      },
+    },
+  });
+
+  const internationalProduct = createdProducts[3];
+  const internationalOrderDate = daysAgo(4);
+  const internationalShippingFee = 650000;
+  await prisma.order.create({
+    data: {
+      buyerId: buyer.id,
+      sellerId: sellers[0].id,
+      shippingName: "Maya Buyer",
+      shippingPhone: "+6591234567",
+      shippingAddress: "10 Bayfront Avenue",
+      shippingCity: "Singapore",
+      shippingRegion: "Central Region",
+      shippingPostalCode: "018956",
+      shippingCountry: "Singapore",
+      shippingScope: "INTERNATIONAL",
+      shippingOption: "dhl-express-international-mock",
+      subtotal: internationalProduct.price,
+      shippingFee: internationalShippingFee,
+      discount: 0,
+      total: internationalProduct.price + internationalShippingFee,
+      status: "PAID",
+      createdAt: internationalOrderDate,
+      items: {
+        create: {
+          productId: internationalProduct.id,
+          productNameId: internationalProduct.nameId,
+          productNameEn: internationalProduct.nameEn,
+          productImageUrl: internationalProduct.images[0]?.url,
+          unitPrice: internationalProduct.price,
+          quantity: 1,
+          total: internationalProduct.price,
+        },
+      },
+      statusHistory: {
+        createMany: {
+          data: [
+            {
+              toStatus: "WAITING_PAYMENT",
+              changedById: buyer.id,
+              note: "International demo order created.",
+            },
+            {
+              fromStatus: "WAITING_PAYMENT",
+              toStatus: "PAID",
+              changedById: buyer.id,
+              note: "Mock PayPal payment completed.",
+            },
+          ],
+        },
+      },
+      transaction: {
+        create: {
+          paymentMethod: "mock-paypal",
+          mockReference: "MOCK-DEMO-INTL",
+          status: "PAID",
+          amount: internationalProduct.price + internationalShippingFee,
+          paidAt: internationalOrderDate,
+          createdAt: internationalOrderDate,
+        },
+      },
+      commission: {
+        create: {
+          ratePercent: 10,
+          amount: Math.round(
+            (internationalProduct.price + internationalShippingFee) * 0.1,
+          ),
+          createdAt: internationalOrderDate,
         },
       },
     },
@@ -762,8 +840,8 @@ async function main() {
       shippingPhone: "+628123456789",
       shippingAddress: "Jl. Demo Nusantara No. 1",
       shippingCity: "Jakarta",
-      shippingCountry: "Indonesia",
-      shippingOption: "Mock regular shipping",
+      ...domesticDestination,
+      shippingOption: "jne-regular-mock",
       subtotal: firstProduct.price,
       shippingFee: 25000,
       discount: 0,
@@ -796,7 +874,7 @@ async function main() {
       },
       transaction: {
         create: {
-          paymentMethod: "Mock bank transfer",
+          paymentMethod: "mock-bank-transfer",
           mockReference: "MOCK-DEMO-REFUNDED",
           status: "REFUNDED",
           amount: refundedTotal,

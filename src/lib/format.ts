@@ -6,12 +6,36 @@ import type {
 } from "@prisma/client";
 import type { Locale } from "@/lib/i18n";
 
-export function formatCurrency(amount: number) {
-  return new Intl.NumberFormat("id-ID", {
+export const IDR_PER_USD = 17_500;
+
+export function formatCurrency(amountIdr: number, locale: Locale) {
+  const isEnglish = locale === "en";
+  return new Intl.NumberFormat(isEnglish ? "en-US" : "id-ID", {
     style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(amount);
+    currency: isEnglish ? "USD" : "IDR",
+    minimumFractionDigits: isEnglish ? 2 : 0,
+    maximumFractionDigits: isEnglish ? 2 : 0,
+  }).format(isEnglish ? amountIdr / IDR_PER_USD : amountIdr);
+}
+
+export function priceInputToIdr(value: string | undefined, locale: Locale) {
+  const amount = Number(value ?? 0);
+  if (!Number.isFinite(amount) || amount <= 0) return 0;
+  return Math.round(locale === "en" ? amount * IDR_PER_USD : amount);
+}
+
+export function convertPriceQueryValue(
+  value: string,
+  fromLocale: Locale,
+  toLocale: Locale,
+) {
+  const amount = Number(value);
+  if (!Number.isFinite(amount) || fromLocale === toLocale) return value;
+  const converted =
+    fromLocale === "id" ? amount / IDR_PER_USD : amount * IDR_PER_USD;
+  return toLocale === "en"
+    ? String(Number(converted.toFixed(2)))
+    : String(Math.round(converted));
 }
 
 export function formatDate(date: Date, locale: Locale) {
