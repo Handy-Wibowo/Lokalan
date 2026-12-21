@@ -98,3 +98,7 @@ npm run test:e2e
 Use `npm run test:e2e:headed` to watch the tests. Set `PLAYWRIGHT_EXECUTABLE_PATH` only when a different compatible browser executable is required.
 
 Note: `npm run db:push` is mapped to the SQL bootstrap because Prisma `db push` had a local schema-engine issue in this Windows workspace. Use `npm run db:reset` for a fresh local database.
+
+## License
+
+MIT + NO CLAUDE License (MITNC-1.0) — see [LICENSE](LICENSE).
